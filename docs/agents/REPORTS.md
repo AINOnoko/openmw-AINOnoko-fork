@@ -202,3 +202,8 @@ Next step (see `docs/agents/OPEN_QUESTIONS.md`, Q15): measure the frame time wit
 
 - Added a short paragraph about `./setup.sh` (quick way on Linux, with `--install`) before the Debian/Ubuntu dependency command in the build section of all six READMEs. The paragraph links to `BUILD.md`.
 - The fenced blocks and the RTL wrapper of the Arabic README are unchanged.
+
+## 16. README: quick start with setup.sh
+
+- The one-sentence paragraph from section 15 became a "Quick start on Linux" block in all six READMEs: the git clone, `./setup.sh`, and `./setup.sh --install`, then the main flags (`--dry-run`, `--install --prefix ~/.local`, `--skip-deps`) and a link to BUILD.md.
+- BUILD.md was not changed: it already has the "Quick setup: setup.sh" section.

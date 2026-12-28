@@ -66,7 +66,16 @@ OpenMW 还附带 OpenMW-CS，它是 Bethesda 的 Construction Set（构建器）
 
 要求：CMake 3.28 或更高版本、支持 C++20 的编译器（GCC 或 Clang）以及 Git。
 
-Linux 下的快捷方式：在仓库根目录运行 `./setup.sh`。脚本会检测发行版、安装依赖并编译项目；加上 `--install` 还会把游戏安装到系统中。详情见 [BUILD.md](BUILD.md)。
+Linux 快速开始：
+
+```
+git clone https://github.com/OpenMW/openmw.git
+cd openmw
+./setup.sh             # 安装依赖并在 build/ 中编译
+./setup.sh --install   # 另外安装到 /usr/local（需要 sudo）
+```
+
+脚本会检测发行版（Debian、Ubuntu、Fedora、Arch 及其衍生版）并安装所需软件包。常用选项：`--dry-run`（只显示命令，不执行）、`--install --prefix ~/.local`（无需 root 即可安装）、`--skip-deps`（不安装软件包）。详情见 [BUILD.md](BUILD.md)。
 
 安装依赖项（以下为 Debian/Ubuntu 的软件包名称，其他发行版可能不同）：
 

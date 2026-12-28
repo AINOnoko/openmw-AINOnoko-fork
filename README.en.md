@@ -66,7 +66,16 @@ Building from source
 
 Requirements: CMake 3.28 or newer, a C++20 compiler (GCC or Clang), and Git.
 
-Quick way on Linux: run `./setup.sh` from the repository root. The script detects your distribution, installs the dependencies and builds the project. Add `--install` to install the game system-wide. Details are in [BUILD.md](BUILD.md).
+Quick start on Linux:
+
+```
+git clone https://github.com/OpenMW/openmw.git
+cd openmw
+./setup.sh             # dependencies and build in build/
+./setup.sh --install   # also install to /usr/local (asks for sudo)
+```
+
+The script detects your distribution (Debian, Ubuntu, Fedora, Arch and derivatives) and installs the packages it needs. Useful flags: `--dry-run` (print the commands without running them), `--install --prefix ~/.local` (install without root), `--skip-deps` (do not install packages). Details are in [BUILD.md](BUILD.md).
 
 Install the dependencies (Debian/Ubuntu package names; they may differ on other distributions):
 

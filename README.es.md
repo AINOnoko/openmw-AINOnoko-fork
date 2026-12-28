@@ -66,7 +66,16 @@ Compilación desde el código fuente
 
 Requisitos: CMake 3.28 o posterior, un compilador compatible con C++20 (GCC o Clang) y Git.
 
-Forma rápida en Linux: desde la raíz del repositorio, ejecute `./setup.sh`. El script detecta su distribución, instala las dependencias y compila el proyecto. La opción `--install` instala además el juego en el sistema. Detalles en [BUILD.md](BUILD.md).
+Inicio rápido en Linux:
+
+```
+git clone https://github.com/OpenMW/openmw.git
+cd openmw
+./setup.sh             # dependencias y compilación en build/
+./setup.sh --install   # además instala en /usr/local (pide sudo)
+```
+
+El script detecta su distribución (Debian, Ubuntu, Fedora, Arch y derivadas) e instala los paquetes necesarios. Opciones útiles: `--dry-run` (mostrar los comandos sin ejecutarlos), `--install --prefix ~/.local` (instalar sin root), `--skip-deps` (no instalar paquetes). Detalles en [BUILD.md](BUILD.md).
 
 Instala las dependencias (nombres de paquetes para Debian/Ubuntu; pueden variar en otras distribuciones):
 
