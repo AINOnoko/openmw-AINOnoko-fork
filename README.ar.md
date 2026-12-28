@@ -51,6 +51,41 @@ OpenMW هو محرك ألعاب أدوار مفتوح المصدر بعالم م
 * [الإبلاغ عن خطأ](https://gitlab.com/OpenMW/openmw/issues) — اقرأ [الإرشادات](https://wiki.openmw.org/index.php?title=Bug_Reporting_Guidelines) قبل إرسال أول خطأ لك!
 * [المشكلات المعروفة](https://gitlab.com/OpenMW/openmw/issues?label_name%5B%5D=Bug)
 
+البناء من المصدر
+----------------
+
+المتطلبات: CMake 3.28 أو أحدث، ومترجم يدعم C++20 (GCC أو Clang)، وGit.
+
+ثبّت الاعتماديات (أسماء الحزم لـ Debian/Ubuntu، وقد تختلف في توزيعات أخرى):
+
+```
+sudo apt-get install build-essential cmake git pkg-config \
+  libboost-program-options-dev libboost-system-dev libboost-iostreams-dev \
+  libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
+  libsdl2-dev libqt6opengl6-dev qt6-tools-dev qt6-tools-dev-tools libopenal-dev \
+  libunshield-dev libtinyxml-dev libbullet-dev liblz4-dev libpng-dev libjpeg-dev \
+  libluajit-5.1-dev librecast-dev libsqlite3-dev libicu-dev libyaml-cpp-dev \
+  libqt6svg6 libqt6svg6-dev libmygui-dev libopenscenegraph-dev libcollada-dom-dev
+```
+
+البناء:
+
+```
+git clone https://github.com/OpenMW/openmw.git
+cd openmw
+cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build build --parallel
+```
+
+يستخدم البناء الإعداد `RelWithDebInfo`. لاختيار الأجزاء التي تُبنى، مرّر الخيارات في خطوة الإعداد:
+
+```
+cmake -S . -B build -DBUILD_OPENCS=OFF -DBUILD_LAUNCHER=OFF   # only the game
+cmake -S . -B build -DOPENMW_UNITY_BUILD=ON                       # faster compilation
+```
+
+من الخيارات المفيدة الأخرى: `BUILD_OPENMW_TESTS` (اختبارات الوحدات)، و`BUILD_DOCS` (التوثيق، وهو معطّل افتراضيًا)، و`OPENMW_LTO_BUILD` (تحسين وقت الربط، ويحتاج نحو 2 غيغابايت من الذاكرة). لنظامي Windows وmacOS، راجع دليل [إعداد بيئة التطوير](https://wiki.openmw.org/index.php?title=Development_Environment_Setup).
+
 المساهمة
 --------
 

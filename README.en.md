@@ -49,6 +49,41 @@ Getting Started
 * [Report a bug](https://gitlab.com/OpenMW/openmw/issues) - read the [guidelines](https://wiki.openmw.org/index.php?title=Bug_Reporting_Guidelines) before submitting your first bug!
 * [Known issues](https://gitlab.com/OpenMW/openmw/issues?label_name%5B%5D=Bug)
 
+Building from source
+--------------------
+
+Requirements: CMake 3.28 or newer, a C++20 compiler (GCC or Clang), and Git.
+
+Install the dependencies (Debian/Ubuntu package names; they may differ on other distributions):
+
+```
+sudo apt-get install build-essential cmake git pkg-config \
+  libboost-program-options-dev libboost-system-dev libboost-iostreams-dev \
+  libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
+  libsdl2-dev libqt6opengl6-dev qt6-tools-dev qt6-tools-dev-tools libopenal-dev \
+  libunshield-dev libtinyxml-dev libbullet-dev liblz4-dev libpng-dev libjpeg-dev \
+  libluajit-5.1-dev librecast-dev libsqlite3-dev libicu-dev libyaml-cpp-dev \
+  libqt6svg6 libqt6svg6-dev libmygui-dev libopenscenegraph-dev libcollada-dom-dev
+```
+
+Build:
+
+```
+git clone https://github.com/OpenMW/openmw.git
+cd openmw
+cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build build --parallel
+```
+
+The build uses the `RelWithDebInfo` configuration. To change which parts are built, pass options to the configure step:
+
+```
+cmake -S . -B build -DBUILD_OPENCS=OFF -DBUILD_LAUNCHER=OFF   # only the game
+cmake -S . -B build -DOPENMW_UNITY_BUILD=ON                       # faster compilation
+```
+
+Other useful options include `BUILD_OPENMW_TESTS` (unit tests), `BUILD_DOCS` (documentation, off by default), and `OPENMW_LTO_BUILD` (link-time optimization, needs about 2 GB of RAM). For Windows and macOS, see the [development environment setup](https://wiki.openmw.org/index.php?title=Development_Environment_Setup) guide.
+
 Contributing
 ------------
 

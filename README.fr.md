@@ -49,6 +49,41 @@ Pour commencer
 * [Signaler un bug](https://gitlab.com/OpenMW/openmw/issues) — lisez les [consignes](https://wiki.openmw.org/index.php?title=Bug_Reporting_Guidelines) avant de signaler votre premier bug !
 * [Problèmes connus](https://gitlab.com/OpenMW/openmw/issues?label_name%5B%5D=Bug)
 
+Compilation depuis les sources
+------------------------------
+
+Prérequis : CMake 3.28 ou plus récent, un compilateur compatible C++20 (GCC ou Clang) et Git.
+
+Installez les dépendances (noms de paquets pour Debian/Ubuntu ; ils peuvent différer sur d'autres distributions) :
+
+```
+sudo apt-get install build-essential cmake git pkg-config \
+  libboost-program-options-dev libboost-system-dev libboost-iostreams-dev \
+  libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
+  libsdl2-dev libqt6opengl6-dev qt6-tools-dev qt6-tools-dev-tools libopenal-dev \
+  libunshield-dev libtinyxml-dev libbullet-dev liblz4-dev libpng-dev libjpeg-dev \
+  libluajit-5.1-dev librecast-dev libsqlite3-dev libicu-dev libyaml-cpp-dev \
+  libqt6svg6 libqt6svg6-dev libmygui-dev libopenscenegraph-dev libcollada-dom-dev
+```
+
+Compilation :
+
+```
+git clone https://github.com/OpenMW/openmw.git
+cd openmw
+cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build build --parallel
+```
+
+La compilation utilise la configuration `RelWithDebInfo`. Pour choisir les parties à compiler, passez des options lors de l'étape de configuration :
+
+```
+cmake -S . -B build -DBUILD_OPENCS=OFF -DBUILD_LAUNCHER=OFF   # only the game
+cmake -S . -B build -DOPENMW_UNITY_BUILD=ON                       # faster compilation
+```
+
+Autres options utiles : `BUILD_OPENMW_TESTS` (tests unitaires), `BUILD_DOCS` (documentation, désactivée par défaut) et `OPENMW_LTO_BUILD` (optimisation à l'édition des liens, environ 2 Go de RAM nécessaires). Pour Windows et macOS, consultez le guide de [configuration de l'environnement de développement](https://wiki.openmw.org/index.php?title=Development_Environment_Setup).
+
 Contribuer
 ----------
 

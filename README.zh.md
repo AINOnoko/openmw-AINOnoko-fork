@@ -49,6 +49,41 @@ OpenMW 还附带 OpenMW-CS，它是 Bethesda 的 Construction Set（构建器）
 * [报告错误](https://gitlab.com/OpenMW/openmw/issues) —— 提交第一个错误报告前请阅读[指南](https://wiki.openmw.org/index.php?title=Bug_Reporting_Guidelines)！
 * [已知问题](https://gitlab.com/OpenMW/openmw/issues?label_name%5B%5D=Bug)
 
+从源代码构建
+------
+
+要求：CMake 3.28 或更高版本、支持 C++20 的编译器（GCC 或 Clang）以及 Git。
+
+安装依赖项（以下为 Debian/Ubuntu 的软件包名称，其他发行版可能不同）：
+
+```
+sudo apt-get install build-essential cmake git pkg-config \
+  libboost-program-options-dev libboost-system-dev libboost-iostreams-dev \
+  libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
+  libsdl2-dev libqt6opengl6-dev qt6-tools-dev qt6-tools-dev-tools libopenal-dev \
+  libunshield-dev libtinyxml-dev libbullet-dev liblz4-dev libpng-dev libjpeg-dev \
+  libluajit-5.1-dev librecast-dev libsqlite3-dev libicu-dev libyaml-cpp-dev \
+  libqt6svg6 libqt6svg6-dev libmygui-dev libopenscenegraph-dev libcollada-dom-dev
+```
+
+构建：
+
+```
+git clone https://github.com/OpenMW/openmw.git
+cd openmw
+cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build build --parallel
+```
+
+构建使用 `RelWithDebInfo` 配置。若要选择构建的组件，请在配置步骤中传入选项：
+
+```
+cmake -S . -B build -DBUILD_OPENCS=OFF -DBUILD_LAUNCHER=OFF   # only the game
+cmake -S . -B build -DOPENMW_UNITY_BUILD=ON                       # faster compilation
+```
+
+其他常用选项：`BUILD_OPENMW_TESTS`（单元测试）、`BUILD_DOCS`（文档，默认关闭）和 `OPENMW_LTO_BUILD`（链接时优化，约需 2 GB 内存）。Windows 和 macOS 的说明请参阅 [开发环境设置](https://wiki.openmw.org/index.php?title=Development_Environment_Setup) 维基页面。
+
 参与贡献
 ----
 

@@ -49,6 +49,41 @@ OpenMW — это open-source игровой движок для RPG с откр
 * [Сообщить об ошибке](https://gitlab.com/OpenMW/openmw/issues) — перед первым сообщением прочитайте [правила](https://wiki.openmw.org/index.php?title=Bug_Reporting_Guidelines)!
 * [Известные проблемы](https://gitlab.com/OpenMW/openmw/issues?label_name%5B%5D=Bug)
 
+Сборка из исходного кода
+------------------------
+
+Требования: CMake 3.28 или новее, компилятор с поддержкой C++20 (GCC или Clang) и Git.
+
+Установите зависимости (имена пакетов для Debian/Ubuntu; в других дистрибутивах они могут отличаться):
+
+```
+sudo apt-get install build-essential cmake git pkg-config \
+  libboost-program-options-dev libboost-system-dev libboost-iostreams-dev \
+  libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev \
+  libsdl2-dev libqt6opengl6-dev qt6-tools-dev qt6-tools-dev-tools libopenal-dev \
+  libunshield-dev libtinyxml-dev libbullet-dev liblz4-dev libpng-dev libjpeg-dev \
+  libluajit-5.1-dev librecast-dev libsqlite3-dev libicu-dev libyaml-cpp-dev \
+  libqt6svg6 libqt6svg6-dev libmygui-dev libopenscenegraph-dev libcollada-dom-dev
+```
+
+Сборка:
+
+```
+git clone https://github.com/OpenMW/openmw.git
+cd openmw
+cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build build --parallel
+```
+
+Сборка использует конфигурацию `RelWithDebInfo`. Чтобы выбрать, какие части собирать, передайте опции на этапе конфигурации:
+
+```
+cmake -S . -B build -DBUILD_OPENCS=OFF -DBUILD_LAUNCHER=OFF   # only the game
+cmake -S . -B build -DOPENMW_UNITY_BUILD=ON                       # faster compilation
+```
+
+Другие полезные опции: `BUILD_OPENMW_TESTS` (модульные тесты), `BUILD_DOCS` (документация, по умолчанию выключена) и `OPENMW_LTO_BUILD` (оптимизация на этапе компоновки, нужно около 2 ГБ оперативной памяти). Инструкции для Windows и macOS см. в руководстве по [настройке среды разработки](https://wiki.openmw.org/index.php?title=Development_Environment_Setup).
+
 Участие в разработке
 --------------------
 
