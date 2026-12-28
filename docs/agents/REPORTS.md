@@ -97,6 +97,11 @@ Link to `BUILD.md` added to the build section of every README.
 - `settingswindow.layout` already had a duplicate `name` attribute on `ScriptBox`. It has not been fixed.
 - The human-facing files (README, BUILD.md, CONTRIBUTING.md, CODESTYLE.md) are not in English.
 
+## 8. AGENTS.md for a 64k-context model (`ba3c60537d`)
+
+- `AGENTS.md` rewritten: context budget rules (search registers with grep, never read whole registers), register lookup table, project map, working rules, code rules condensed from `CODESTYLE.md`, check commands, report and language rules, current-branch status.
+- Registers sizes noted: `FILES.md` about 190 KB and `structure.md` about 94 KB are too large to load whole. A compact register may be needed later.
+
 ## Procedure at merge or fork
 
 1. Move `docs/agents/REPORTS.md` to `docs/agents/<branch-name>/REPORTS.md`.
