@@ -52,6 +52,8 @@ namespace MWRender
 
         void setTextureNormals(osg::ref_ptr<osg::Texture> tex) { mTextureNormals = tex; }
 
+        void setTextureMaterials(osg::ref_ptr<osg::Texture> tex) { mTextureMaterials = tex; }
+
         void setTextureDistortion(osg::ref_ptr<osg::Texture> tex) { mTextureDistortion = tex; }
 
         void setCalculateAvgLum(bool enabled) { mAvgLum = enabled; }
@@ -75,6 +77,7 @@ namespace MWRender
         osg::ref_ptr<osg::Texture> mTextureScene;
         osg::ref_ptr<osg::Texture> mTextureDepth;
         osg::ref_ptr<osg::Texture> mTextureNormals;
+        osg::ref_ptr<osg::Texture> mTextureMaterials;
         osg::ref_ptr<osg::Texture> mTextureDistortion;
 
         mutable bool mDirty = false;

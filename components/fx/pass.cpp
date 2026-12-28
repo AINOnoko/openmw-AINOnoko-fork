@@ -92,6 +92,7 @@ uniform @builtinSampler omw_SamplerLastShader;
 uniform @builtinSampler omw_SamplerLastPass;
 uniform @builtinSampler omw_SamplerDepth;
 uniform @builtinSampler omw_SamplerNormals;
+uniform @builtinSampler omw_SamplerMaterials;
 uniform @builtinSampler omw_SamplerDistortion;
 
 uniform vec4 omw_PointLights[@pointLightCount];
@@ -205,6 +206,15 @@ mat4 omw_InvProjectionMatrix()
     vec3 omw_GetNormalsWorldSpace(vec2 uv)
     {
         return (vec4(omw_GetNormals(uv), 0.0) * omw.viewMatrix).rgb;
+    }
+
+    vec4 omw_GetMaterial(vec2 uv)
+    {
+#if OMW_MULTIVIEW
+        return omw_Texture2DArray(omw_SamplerMaterials, vec3(uv, gl_ViewID_OVR));
+#else
+        return omw_Texture2D(omw_SamplerMaterials, uv);
+#endif
     }
 
     vec3 omw_GetWorldPosFromUV(vec2 uv)

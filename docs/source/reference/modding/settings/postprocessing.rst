@@ -5,7 +5,7 @@ Post-Processing Settings
    :title: enabled
    :type: boolean
    :range: true, false
-   :default: false
+   :default: true
    :location: :bdg-success:`Launcher > Settings> Visuals > Post Processing` :bdg-info:`In Game > Options > Video`
 
    Enable or disable post-processing effects.

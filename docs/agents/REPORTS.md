@@ -207,3 +207,14 @@ Next step (see `docs/agents/OPEN_QUESTIONS.md`, Q15): measure the frame time wit
 
 - The one-sentence paragraph from section 15 became a "Quick start on Linux" block in all six READMEs: the git clone, `./setup.sh`, and `./setup.sh --install`, then the main flags (`--dry-run`, `--install --prefix ~/.local`, `--skip-deps`) and a link to BUILD.md.
 - BUILD.md was not changed: it already has the "Quick setup: setup.sh" section.
+
+## 17. Material MRT and modern post-processing chain
+
+- Material MRT: new `Tex_Material` (RGBA8, `R = roughness`, `G = metallic`, `B = specular strength`, `A = validity`) bound as `COLOR_BUFFER2` in the primary, multisample, first-person and intercept FBOs. Enabled by the existing `pass_normals` / `mNormals` flag, with no new technique key.
+- `disableMaterials` global define (default `"1"`) is switched by the post-processor together with `disableNormals`. Scene shaders (`bs/default`, `bs/nolighting`, `objects`, `terrain`, `groundcover`, `water`) write `gl_FragData[2]` when materials are enabled. Alpha-blended geometry masks color attachment 2 with `ColorMaski(2, false, ...)`; soft particles disable both normals and materials.
+- New post-processing builtin `omw_GetMaterial(uv)` (multiview-aware) in `components/fx/pass.cpp`. `PingPongCanvas` binds the material texture to `Unit_Materials`.
+- New `files/data/shaders/modern_graphics.omwfx`: TAA, ACES tonemapping, SSAO, material-gated SSR, DOF, motion blur, FXAA, sharpening, lens flare, god rays, chromatic aberration, vignette and film grain. SSR weights roughness, specular strength, Fresnel and normal detail from the material MRT, with a sky fallback.
+- Default settings changed: post-processing enabled, default chain `bloomlinear, modern_graphics`.
+- Verified: `ninja -C build openmw` passes; isolated Xvfb smoke runs with the default chain render without shader errors; SSR on/off differences are localized to specular surfaces.
+- Known issue: intermittent `GL_INVALID_OPERATION in glTexStorage2D(immutable)` warning from a `bloomlinear` 240x135 RGB16F target on Mesa 26.3.3. It also appears without the material changes (pre-existing, non-fatal).
+- Not done: full PBR, HDR RGBA16F scene buffer, volumetric clouds/fog, motion-vector TAA, FSR/DLSS, ray tracing. GPU performance was not measured.

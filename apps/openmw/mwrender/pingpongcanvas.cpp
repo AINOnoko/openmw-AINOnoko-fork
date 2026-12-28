@@ -269,6 +269,9 @@ namespace MWRender
             if (mTextureNormals)
                 node.mRootStateSet->setTextureAttribute(PostProcessor::TextureUnits::Unit_Normals, mTextureNormals);
 
+            if (mTextureMaterials)
+                node.mRootStateSet->setTextureAttribute(PostProcessor::TextureUnits::Unit_Materials, mTextureMaterials);
+
             if (mTextureDistortion)
                 node.mRootStateSet->setTextureAttribute(
                     PostProcessor::TextureUnits::Unit_Distortion, mTextureDistortion);

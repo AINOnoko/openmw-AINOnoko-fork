@@ -331,6 +331,7 @@ namespace MWRender
 
         mCanvases[frameId]->setPostProcessing(mUsePostProcessing);
         mCanvases[frameId]->setTextureNormals(mNormals ? getTexture(Tex_Normal, frameId) : nullptr);
+        mCanvases[frameId]->setTextureMaterials(mNormals ? getTexture(Tex_Material, frameId) : nullptr);
         mCanvases[frameId]->setMask(mUnderwater, mExteriorFlag);
         mCanvases[frameId]->setCalculateAvgLum(mHDR);
 
@@ -455,6 +456,7 @@ namespace MWRender
                     = MWBase::Environment::get().getResourceSystem()->getSceneManager()->getShaderManager();
                 auto defines = shaderManager.getGlobalDefines();
                 defines["disableNormals"] = mNormals ? "0" : "1";
+                defines["disableMaterials"] = mNormals ? "0" : "1";
                 shaderManager.setGlobalDefines(defines);
             }
 
@@ -532,8 +534,12 @@ namespace MWRender
         fbos[FBO_Primary]->setAttachment(
             osg::Camera::COLOR_BUFFER0, Stereo::createMultiviewCompatibleAttachment(textures[Tex_Scene]));
         if (mNormals && mNormalsSupported)
+        {
             fbos[FBO_Primary]->setAttachment(
                 osg::Camera::COLOR_BUFFER1, Stereo::createMultiviewCompatibleAttachment(textures[Tex_Normal]));
+            fbos[FBO_Primary]->setAttachment(
+                osg::Camera::COLOR_BUFFER2, Stereo::createMultiviewCompatibleAttachment(textures[Tex_Material]));
+        }
         fbos[FBO_Primary]->setAttachment(
             osg::Camera::PACKED_DEPTH_STENCIL_BUFFER, Stereo::createMultiviewCompatibleAttachment(textures[Tex_Depth]));
 
@@ -554,10 +560,18 @@ namespace MWRender
             {
                 auto normalRB = createFrameBufferAttachmentFromTemplate(
                     Usage::RENDER_BUFFER, width, height, textures[Tex_Normal], mSamples);
+                auto materialRB = createFrameBufferAttachmentFromTemplate(
+                    Usage::RENDER_BUFFER, width, height, textures[Tex_Material], mSamples);
                 fbos[FBO_Multisample]->setAttachment(osg::FrameBufferObject::BufferComponent::COLOR_BUFFER1, normalRB);
+                fbos[FBO_Multisample]->setAttachment(
+                    osg::FrameBufferObject::BufferComponent::COLOR_BUFFER2, materialRB);
                 fbos[FBO_FirstPerson]->setAttachment(osg::FrameBufferObject::BufferComponent::COLOR_BUFFER1, normalRB);
+                fbos[FBO_FirstPerson]->setAttachment(
+                    osg::FrameBufferObject::BufferComponent::COLOR_BUFFER2, materialRB);
                 fbos[FBO_Intercept]->setAttachment(osg::FrameBufferObject::BufferComponent::COLOR_BUFFER1,
                     Stereo::createMultiviewCompatibleAttachment(textures[Tex_Normal]));
+                fbos[FBO_Intercept]->setAttachment(osg::FrameBufferObject::BufferComponent::COLOR_BUFFER2,
+                    Stereo::createMultiviewCompatibleAttachment(textures[Tex_Material]));
             }
             auto depthRB = createFrameBufferAttachmentFromTemplate(
                 Usage::RENDER_BUFFER, width, height, textures[Tex_Depth], mSamples);
@@ -574,8 +588,12 @@ namespace MWRender
             fbos[FBO_FirstPerson]->setAttachment(osg::FrameBufferObject::BufferComponent::COLOR_BUFFER0,
                 Stereo::createMultiviewCompatibleAttachment(textures[Tex_Scene]));
             if (mNormals && mNormalsSupported)
+            {
                 fbos[FBO_FirstPerson]->setAttachment(osg::FrameBufferObject::BufferComponent::COLOR_BUFFER1,
                     Stereo::createMultiviewCompatibleAttachment(textures[Tex_Normal]));
+                fbos[FBO_FirstPerson]->setAttachment(osg::FrameBufferObject::BufferComponent::COLOR_BUFFER2,
+                    Stereo::createMultiviewCompatibleAttachment(textures[Tex_Material]));
+            }
         }
 
         fbos[FBO_OpaqueDepth] = new osg::FrameBufferObject;
@@ -642,7 +660,10 @@ namespace MWRender
             node.mRootStateSet->addUniform(new osg::Uniform("omw_SamplerDistortion", Unit_Distortion));
 
             if (mNormals)
+            {
                 node.mRootStateSet->addUniform(new osg::Uniform("omw_SamplerNormals", Unit_Normals));
+                node.mRootStateSet->addUniform(new osg::Uniform("omw_SamplerMaterials", Unit_Materials));
+            }
 
             if (technique->getHDR())
                 node.mRootStateSet->addUniform(new osg::Uniform("omw_EyeAdaptation", Unit_EyeAdaptation));

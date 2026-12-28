@@ -90,5 +90,12 @@ void main()
     gl_FragData[1].xyz = viewNormal * 0.5 + 0.5;
 #endif
 
+#if !defined(FORCE_OPAQUE) && !@disableMaterials
+    float materialRoughness = 1.0 - clamp(sqrt(max(material.shininess, 1.0) / 128.0), 0.0, 1.0);
+    vec3 materialSpecColor = getSpecularColor(material, passColor).xyz;
+    float materialSpecular = clamp(max(materialSpecColor.r, max(materialSpecColor.g, materialSpecColor.b)) * material.specStrength, 0.0, 1.0);
+    gl_FragData[2] = vec4(materialRoughness, 0.0, materialSpecular, 1.0);
+#endif
+
     applyShadowDebugOverlay();
 }

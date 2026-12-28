@@ -215,26 +215,26 @@ vec2 screenCoords = gl_FragCoord.xy / screenRes;
 
 #endif
 
+    float materialShininess = material.shininess;
+    vec3 materialSpecColor = getSpecularColor(material, passColor).xyz;
+#if @specularMap
+    vec4 materialSpecTex = texture2D(specularMap, specularMapUV);
+    materialShininess = materialSpecTex.a * 255.0;
+    materialSpecColor = materialSpecTex.xyz;
+#endif
+
     float shadowing = unshadowedLightRatio(-passViewPos.z);
     vec3 lighting, specular;
 #if !PER_PIXEL_LIGHTING
     lighting = mix(shadedLighting, passLighting, shadowing);
     specular = mix(shadedSpecular, passSpecular, shadowing);
 #else
-#if @specularMap
-    vec4 specTex = texture2D(specularMap, specularMapUV);
-    float shininess = specTex.a * 255.0;
-    vec3 specularColor = specTex.xyz;
-#else
-    float shininess = material.shininess;
-    vec3 specularColor = getSpecularColor(material, passColor).xyz;
-#endif
     vec3 diffuseLight, ambientLight, specularLight;
 
-    doLighting(gl_FragCoord.xy, passViewPos, viewNormal, shininess, shadowing, diffuseLight, ambientLight, specularLight);
+    doLighting(gl_FragCoord.xy, passViewPos, viewNormal, materialShininess, shadowing, diffuseLight, ambientLight, specularLight);
 
     lighting = diffuseColor.xyz * diffuseLight + getAmbientColor(material, passColor).xyz * ambientLight + getEmissionColor(material, passColor).xyz * material.emissiveMult;
-    specular = specularColor * specularLight * material.specStrength;
+    specular = materialSpecColor * specularLight * material.specStrength;
     clampLighting(lighting);
 #endif
 
@@ -275,6 +275,12 @@ vec2 screenCoords = gl_FragCoord.xy / screenRes;
 
 #if !defined(FORCE_OPAQUE) && !@disableNormals
     gl_FragData[1].xyz = viewNormal * 0.5 + 0.5;
+#endif
+
+#if !defined(FORCE_OPAQUE) && !@disableMaterials
+    float materialRoughness = 1.0 - clamp(sqrt(max(materialShininess, 1.0) / 128.0), 0.0, 1.0);
+    float materialSpecular = clamp(max(materialSpecColor.r, max(materialSpecColor.g, materialSpecColor.b)) * material.specStrength, 0.0, 1.0);
+    gl_FragData[2] = vec4(materialRoughness, 0.0, materialSpecular, 1.0);
 #endif
 
     applyShadowDebugOverlay();

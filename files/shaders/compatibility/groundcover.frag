@@ -91,5 +91,10 @@ void main()
     gl_FragData[1].xyz = viewNormal * 0.5 + 0.5;
 #endif
 
+#if !@disableMaterials
+    float materialRoughness = 1.0 - clamp(sqrt(max(material.shininess, 1.0) / 128.0), 0.0, 1.0);
+    gl_FragData[2] = vec4(materialRoughness, 0.0, 0.0, 1.0);
+#endif
+
     applyShadowDebugOverlay();
 }

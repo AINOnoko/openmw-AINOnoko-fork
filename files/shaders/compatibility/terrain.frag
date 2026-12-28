@@ -82,23 +82,23 @@ void main()
     vec3 viewNormal = normalize(gl_NormalMatrix * passNormal);
 #endif
 
+    float materialShininess = material.shininess;
+    vec3 materialSpecColor = getSpecularColor(material, passColor).xyz;
+#if @specularMap
+    materialShininess = 128.0; // TODO: make configurable
+    materialSpecColor = vec3(diffuseTex.a);
+#endif
+
     float shadowing = unshadowedLightRatio(linearDepth);
     vec3 lighting, specular;
 #if !PER_PIXEL_LIGHTING
     lighting = mix(shadedLighting, passLighting, shadowing);
     specular = mix(shadedSpecular, passSpecular, shadowing);
 #else
-#if @specularMap
-    float shininess = 128.0; // TODO: make configurable
-    vec3 specularColor = vec3(diffuseTex.a);
-#else
-    float shininess = material.shininess;
-    vec3 specularColor = getSpecularColor(material, passColor).xyz;
-#endif
     vec3 diffuseLight, ambientLight, specularLight;
-    doLighting(gl_FragCoord.xy, passViewPos, viewNormal, shininess, shadowing, diffuseLight, ambientLight, specularLight);
+    doLighting(gl_FragCoord.xy, passViewPos, viewNormal, materialShininess, shadowing, diffuseLight, ambientLight, specularLight);
     lighting = diffuseColor.xyz * diffuseLight + getAmbientColor(material, passColor).xyz * ambientLight + getEmissionColor(material, passColor).xyz;
-    specular = specularColor * specularLight;
+    specular = materialSpecColor * specularLight;
     clampLighting(lighting);
 #endif
 
@@ -109,6 +109,12 @@ void main()
 #if !@disableNormals
     // Terrain normals are now additively blended the same way as terrain color is, thus using color's alpha.
     gl_FragData[1] = vec4(viewNormal * 0.5 + 0.5, gl_FragData[0].a);
+#endif
+
+#if !@disableMaterials
+    float materialRoughness = 1.0 - clamp(sqrt(max(materialShininess, 1.0) / 128.0), 0.0, 1.0);
+    float materialSpecular = clamp(max(materialSpecColor.r, max(materialSpecColor.g, materialSpecColor.b)), 0.0, 1.0);
+    gl_FragData[2] = vec4(materialRoughness, 0.0, materialSpecular, 1.0);
 #endif
 
     applyShadowDebugOverlay();

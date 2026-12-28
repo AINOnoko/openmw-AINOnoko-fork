@@ -59,7 +59,7 @@ namespace MWRender
     {
     public:
         using FBOArray = std::array<osg::ref_ptr<osg::FrameBufferObject>, 6>;
-        using TextureArray = std::array<osg::ref_ptr<osg::Texture>, 7>;
+        using TextureArray = std::array<osg::ref_ptr<osg::Texture>, 8>;
         using TechniqueList = std::vector<std::shared_ptr<Fx::Technique>>;
 
         enum TextureIndex
@@ -69,6 +69,7 @@ namespace MWRender
             Tex_Depth,
             Tex_OpaqueDepth,
             Tex_Normal,
+            Tex_Material,
             Tex_Distortion,
             Tex_OpaqueColor,
         };
@@ -90,6 +91,7 @@ namespace MWRender
             Unit_Depth,
             Unit_EyeAdaptation,
             Unit_Normals,
+            Unit_Materials,
             Unit_Distortion,
             Unit_NextFree
         };

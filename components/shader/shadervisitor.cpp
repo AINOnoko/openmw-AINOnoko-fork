@@ -624,10 +624,16 @@ namespace Shader
         if (reqs.mAlphaBlend && mSupportsNormalsRT)
         {
             if (reqs.mSoftParticles)
+            {
                 defineMap["disableNormals"] = "1";
+                defineMap["disableMaterials"] = "1";
+            }
             auto colorMask = new osg::ColorMaski(1, false, false, false, false);
             writableStateSet->setAttribute(colorMask);
             addedState->setAttribute(colorMask);
+            auto materialColorMask = new osg::ColorMaski(2, false, false, false, false);
+            writableStateSet->setAttribute(materialColorMask);
+            addedState->setAttribute(materialColorMask);
         }
 
         if (reqs.mSoftParticles)
