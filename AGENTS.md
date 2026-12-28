@@ -28,6 +28,7 @@ Use the directory registers. They are small, one per directory.
 | Search every file name | `grep -n "<name>" docs/agents/registers/FILES.md \| head` (about 190 KB, use `grep`, never read whole). |
 | Index of all registers | `docs/agents/REGISTERS.md` (short, safe to read). |
 | Earlier work on this branch | `docs/agents/REPORTS.md` (read the first 60 lines, then search). |
+| Name and status of the current branch | Section 9 of this file. |
 
 Example: to find where `mwrender/renderingmanager.cpp` is, open `tree/index.md`, then `tree/apps/index.md`, then `tree/apps/openmw/index.md`, then `tree/apps/openmw/mwrender/index.md`. Each step is a short file.
 
@@ -52,7 +53,7 @@ Never edit a generated register by hand. Run the generator instead (see section 
 
 1. Read the code before you change it. Check `REPORTS.md` for decisions already made.
 2. Stay in scope. Do not fix unrelated bugs or reformat unrelated code. Mention them in the report instead.
-3. Branches: do not commit to `master`. Do not create a new branch without explicit user confirmation. Work in the current branch, `feature/global-illumination`.
+3. Branches: do not commit to `master`. Do not create a new branch without explicit user confirmation. Work in the current branch (section 9). Before you commit, check it with `git branch --show-current`. Branch changes follow section 10.
 4. Commit with a short imperative message, then push to `origin` with the current branch name.
 5. Ask the user when the task is ambiguous, when it would change behaviour the user has not mentioned, or when a choice cannot be undone. Do not guess.
 6. Say what you did not verify. The sandbox cannot build OpenMW (missing dependencies), so state clearly when code is not compiled.
@@ -126,8 +127,52 @@ After every change, update `docs/agents/REPORTS.md`:
 
 ## 9. Current branch: `feature/global-illumination`
 
+This is the only place that names the current branch. Update it when the branch changes (section 10).
+
 - Done: GI-lite. Hemispheric ambient light and shadow-modulated ambient light. The shader library is `files/shaders/lib/light/gi.glsl`. Settings are in `files/settings-default.cfg` and in the in-game settings window (Lights tab). The C++ side is in `components/sceneutil/lightmanager.{hpp,cpp}` and `apps/openmw/mwrender/renderingmanager.cpp`.
 - Not compiled. Not tested in the game.
 - Known issue: `files/data/mygui/openmw_settings_window.layout` has a duplicate `name` attribute on `ScriptBox`. It already existed in `master`. Do not change it without a task that needs it.
 - Done: README in six UN languages (Russian main), build sections, `BUILD.md`.
 - Details: `docs/agents/REPORTS.md`.
+
+## 10. Branch changes: new branch, fork, merge
+
+Branch information lives in these places. Every branch change must update all of them:
+
+| Place | What it holds |
+|---|---|
+| `AGENTS.md`, section 9 | Name and status of the current branch. |
+| `docs/agents/REPORTS.md` | The report of the current branch. |
+| `docs/agents/registers/reports.md` | The register of reports: the current report and every archived report. |
+| `docs/agents/<branch-name>/REPORTS.md` | Archived reports of merged or forked branches. |
+| `docs/agents/registers/tree/` and category registers | Generated. Refresh them with `generate.py`. |
+
+Check them all with `git grep -n "<old-branch-name>"` before you finish. The only allowed matches are archived reports and commit history.
+
+### 10.1 New branch (only after explicit user confirmation)
+
+1. Ask the user for the branch name and the base branch. Wait for the answer.
+2. Create the branch: `git checkout -b <new-branch>` from the base the user chose.
+3. Archive the old report. Move `docs/agents/REPORTS.md` to `docs/agents/<old-branch>/REPORTS.md`. Create a new `docs/agents/REPORTS.md` with the header `# Report for branch \`<new-branch>\``, the base commit, and empty sections.
+4. In `reports.md`, change the row for the current report to the new branch. Add a row for the archived report.
+5. In `AGENTS.md`, section 9: set the new branch name, its status and its base.
+6. Run `python3 docs/agents/registers/generate.py`.
+7. Commit: `agents: start branch <new-branch>`. Push with `git push -u origin <new-branch>`.
+
+### 10.2 Fork (a new branch from a branch that is still active)
+
+Steps 1 to 7 of 10.1, with one addition: the report of the source branch is archived as `docs/agents/<source-branch>/REPORTS.md`, and the new branch gets a new report.
+
+### 10.3 Merge (after explicit user confirmation)
+
+1. Ask the user to confirm the merge and the target branch.
+2. In the branch that will be merged, make the last commit before the merge: `agents: close branch <branch>`. In it:
+   - Move `docs/agents/REPORTS.md` to `docs/agents/<branch>/REPORTS.md`. Add a "Merged into <target>" line with the date and the target commit when it is known.
+   - Replace `docs/agents/REPORTS.md` with a placeholder that says there is no active branch report. It must stay a valid file.
+   - Update the row in `reports.md`: the current report is now the placeholder, and the archived report is listed.
+   - Update section 9 to say the branch is merged, or to name the next branch if the user has chosen one.
+   - Run `generate.py`.
+3. Merge into the target branch as the user asked. Do not commit directly to `master`.
+4. After the merge, check `git grep` for the old branch name as described above.
+
+If a step fails, stop and tell the user what is left to do. Do not leave the branch half-updated without saying so.

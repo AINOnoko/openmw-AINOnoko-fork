@@ -11,7 +11,7 @@ This directory holds everything that AI agents need to work with this repository
 ## Branch reports
 
 - Each branch keeps a report in `docs/agents/REPORTS.md`. The report lists everything that was done in the branch: commits, changes, decisions made by the user, and open items.
-- When a branch is merged or forked, move the report to `docs/agents/<branch-name>/REPORTS.md`. A branch name with a slash, such as `feature/global-illumination`, creates nested directories: `docs/agents/feature/global-illumination/REPORTS.md`.
+- When a branch is merged or forked, move the report to `docs/agents/<branch-name>/REPORTS.md`. The full steps for new branches, forks and merges are in `AGENTS.md`, section 10. A branch name with a slash, such as `feature/global-illumination`, creates nested directories: `docs/agents/feature/global-illumination/REPORTS.md`.
 - Put an empty `docs/agents/REPORTS.md` in its place.
 
 ## Language

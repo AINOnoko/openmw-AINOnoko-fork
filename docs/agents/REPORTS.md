@@ -103,6 +103,10 @@ Link to `BUILD.md` added to the build section of every README.
 - Directory registers added: `docs/agents/registers/tree/<dir>/index.md`, one per directory at every depth (289 registers, the largest under 7 KB). Generated register files are excluded from the registers, so the count is stable: 3900 project files. Earlier counts (3901, 3912, 3913) included generated registers and drifted.. Each lists its subdirectories with links and its files. Category registers are now indexes that link to them. `FILES.md` and `structure.md` stay as large grep-only files.
 - Registers sizes noted: `FILES.md` about 190 KB and `structure.md` about 94 KB are too large to load whole. A compact register may be needed later.
 
+## 9. Branch-change procedure (`AGENTS.md`, section 10)
+
+New branch, fork and merge each update every place that names a branch: `AGENTS.md` section 9, this report, `registers/reports.md`, and the archived report folder. Generated registers are refreshed with `generate.py`.
+
 ## Procedure at merge or fork
 
 1. Move `docs/agents/REPORTS.md` to `docs/agents/<branch-name>/REPORTS.md`.
