@@ -146,6 +146,7 @@ Branch information lives in these places. Every branch change must update all of
 | `docs/agents/REPORTS.md` | The report of the current branch. |
 | `docs/agents/registers/reports.md` | The register of reports: the current report and every archived report. |
 | `docs/agents/<branch-name>/REPORTS.md` | Archived reports of merged or forked branches. |
+| `README.md`, `README.en.md`, `README.fr.md`, `README.es.md`, `README.zh.md`, `README.ar.md` | The "Fork" section (in each language). It names the branch and says whether it is merged into `master`. |
 | `docs/agents/registers/tree/` and category registers | Generated. Refresh them with `generate.py`. |
 
 Check them all with `git grep -n "<old-branch-name>"` before you finish. The only allowed matches are archived reports and commit history.
@@ -156,7 +157,7 @@ Check them all with `git grep -n "<old-branch-name>"` before you finish. The onl
 2. Create the branch: `git checkout -b <new-branch>` from the base the user chose.
 3. Archive the old report. Move `docs/agents/REPORTS.md` to `docs/agents/<old-branch>/REPORTS.md`. Create a new `docs/agents/REPORTS.md` with the header `# Report for branch \`<new-branch>\``, the base commit, and empty sections.
 4. In `reports.md`, change the row for the current report to the new branch. Add a row for the archived report.
-5. In `AGENTS.md`, section 9: set the new branch name, its status and its base.
+5. In `AGENTS.md`, section 9: set the new branch name, its status and its base. In the "Fork" section of all six READMEs: set the branch name and keep the "not merged into `master`" wording.
 6. Run `python3 docs/agents/registers/generate.py`.
 7. Commit: `agents: start branch <new-branch>`. Push with `git push -u origin <new-branch>`.
 
@@ -172,6 +173,7 @@ Steps 1 to 7 of 10.1, with one addition: the report of the source branch is arch
    - Replace `docs/agents/REPORTS.md` with a placeholder that says there is no active branch report. It must stay a valid file.
    - Update the row in `reports.md`: the current report is now the placeholder, and the archived report is listed.
    - Update section 9 to say the branch is merged, or to name the next branch if the user has chosen one.
+   - Update the "Fork" section of all six READMEs. Replace the "not merged into `master`" wording with the merge state, and name the next branch if the user has chosen one.
    - Run `generate.py`.
 3. Merge into the target branch as the user asked. Do not commit directly to `master`.
 4. After the merge, check `git grep` for the old branch name as described above.

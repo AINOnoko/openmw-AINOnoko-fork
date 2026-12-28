@@ -148,7 +148,7 @@ Still open: findings 2 (not compiled), 4 (vertex path has no shadow term; not ye
 
 ## 9. Branch-change procedure (`AGENTS.md`, section 10)
 
-New branch, fork and merge each update every place that names a branch: `AGENTS.md` section 9, this report, `registers/reports.md`, and the archived report folder. Generated registers are refreshed with `generate.py`.
+New branch, fork and merge each update every place that names a branch: `AGENTS.md` section 9, this report, `registers/reports.md`, the archived report folder, and the "Fork" section of the six READMEs. Generated registers are refreshed with `generate.py`.
 
 ## Procedure at merge or fork
 
