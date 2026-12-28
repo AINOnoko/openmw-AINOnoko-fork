@@ -21,6 +21,18 @@ Licencias de las fuentes:
 * DemonicLetters.ttf: SIL Open Font License (consulta [files/data/fonts/DemonicLettersFontLicense.txt](https://gitlab.com/OpenMW/openmw/-/raw/master/files/data/fonts/DemonicLettersFontLicense.txt) para más información)
 * MysticCards.ttf: SIL Open Font License (consulta [files/data/fonts/MysticCardsFontLicense.txt](https://gitlab.com/OpenMW/openmw/-/raw/master/files/data/fonts/MysticCardsFontLicense.txt) para más información)
 
+Fork
+----
+
+Esta es una bifurcación (fork) del proyecto [OpenMW](https://gitlab.com/OpenMW/openmw). El proyecto original fue iniciado por Nicolay Korslund en 2008 y lo desarrolla el equipo de OpenMW. Los autores aparecen en [AUTHORS.md](AUTHORS.md). La licencia es la misma: GPLv3.
+
+Los cambios de esta bifurcación están en la rama `feature/global-illumination` y todavía no se han fusionado en `master`:
+* GI-lite: iluminación ambiental hemisférica y sombreado de la luz ambiental (aún no compilado ni probado);
+* README en los seis idiomas oficiales de la ONU, e instrucciones de compilación en [BUILD.md](BUILD.md);
+* archivos para agentes de IA: [AGENTS.md](AGENTS.md) y `docs/agents/`.
+
+Repositorio de la bifurcación: https://github.com/AINOnoko/openmw-AINOnoko-fork
+
 Estado actual
 -------------
 

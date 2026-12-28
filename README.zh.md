@@ -21,6 +21,18 @@ OpenMW 还附带 OpenMW-CS，它是 Bethesda 的 Construction Set（构建器）
 * DemonicLetters.ttf：SIL Open Font License（详见 [files/data/fonts/DemonicLettersFontLicense.txt](https://gitlab.com/OpenMW/openmw/-/raw/master/files/data/fonts/DemonicLettersFontLicense.txt)）
 * MysticCards.ttf：SIL Open Font License（详见 [files/data/fonts/MysticCardsFontLicense.txt](https://gitlab.com/OpenMW/openmw/-/raw/master/files/data/fonts/MysticCardsFontLicense.txt)）
 
+关于本分支
+--------
+
+本项目是 [OpenMW](https://gitlab.com/OpenMW/openmw) 的一个分支（fork）。原项目由 Nicolay Korslund 于 2008 年发起，目前由 OpenMW 团队开发。作者名单见 [AUTHORS.md](AUTHORS.md)。许可证相同，为 GPLv3。
+
+本分支的改动位于 `feature/global-illumination` 分支，尚未合并到 `master`：
+* GI-lite：半球环境光照，以及对环境光的阴影处理（尚未编译和测试）；
+* 六种联合国官方语言的 README，以及 [BUILD.md](BUILD.md) 中的编译说明；
+* 面向 AI 智能体的文件：[AGENTS.md](AGENTS.md) 和 `docs/agents/`。
+
+分支仓库：https://github.com/AINOnoko/openmw-AINOnoko-fork
+
 当前状态
 ----
 

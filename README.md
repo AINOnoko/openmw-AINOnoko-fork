@@ -21,6 +21,18 @@ OpenMW — это open-source игровой движок для RPG с откр
 * DemonicLetters.ttf: SIL Open Font License (подробнее см. [files/data/fonts/DemonicLettersFontLicense.txt](https://gitlab.com/OpenMW/openmw/-/raw/master/files/data/fonts/DemonicLettersFontLicense.txt))
 * MysticCards.ttf: SIL Open Font License (подробнее см. [files/data/fonts/MysticCardsFontLicense.txt](https://gitlab.com/OpenMW/openmw/-/raw/master/files/data/fonts/MysticCardsFontLicense.txt))
 
+Форк
+----
+
+Это форк проекта [OpenMW](https://gitlab.com/OpenMW/openmw). Оригинальный проект основал Nicolay Korslund в 2008 году; его развивает команда OpenMW. Авторы перечислены в [AUTHORS.md](AUTHORS.md). Лицензия та же — GPLv3.
+
+Изменения форка находятся в ветке `feature/global-illumination` и пока не слиты в `master`:
+* GI-lite — гемисферное фоновое освещение и затенение фонового света (ещё не проверено сборкой);
+* README на шести языках ООН и инструкции сборки в [BUILD.md](BUILD.md);
+* файлы для ИИ-агентов: [AGENTS.md](AGENTS.md) и `docs/agents/`.
+
+Репозиторий форка: https://github.com/AINOnoko/openmw-AINOnoko-fork
+
 Текущее состояние
 -----------------
 

@@ -154,3 +154,10 @@ New branch, fork and merge each update every place that names a branch: `AGENTS.
 
 1. Move `docs/agents/REPORTS.md` to `docs/agents/<branch-name>/REPORTS.md`.
 2. Create an empty `docs/agents/REPORTS.md`.
+
+## 11. Fork note in the READMEs
+
+- Added a "Fork" section to all six READMEs (ru, en, fr, es, zh, ar), before the status section.
+- The section says that this is a fork of OpenMW (`https://gitlab.com/OpenMW/openmw`), that the project was started by Nicolay Korslund in 2008 and is developed by the OpenMW team, that the authors are listed in `AUTHORS.md`, and that the license is GPLv3.
+- It lists the changes of this branch and says that they are not merged into `master`. It links the fork repository (`https://github.com/AINOnoko/openmw-AINOnoko-fork`).
+- GI-lite is marked as not yet compiled or tested.
