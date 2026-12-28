@@ -197,3 +197,8 @@ Next step (see `docs/agents/OPEN_QUESTIONS.md`, Q15): measure the frame time wit
 - The generator (`docs/agents/registers/generate.py`) did not know `setup.sh`; it has been added to the build-ci root files.
 - BUILD.md has a new section, "Quick setup: setup.sh", before the Debian/Ubuntu section. README files are not changed.
 
+
+## 15. README: setup.sh in the build section
+
+- Added a short paragraph about `./setup.sh` (quick way on Linux, with `--install`) before the Debian/Ubuntu dependency command in the build section of all six READMEs. The paragraph links to `BUILD.md`.
+- The fenced blocks and the RTL wrapper of the Arabic README are unchanged.

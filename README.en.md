@@ -66,6 +66,8 @@ Building from source
 
 Requirements: CMake 3.28 or newer, a C++20 compiler (GCC or Clang), and Git.
 
+Quick way on Linux: run `./setup.sh` from the repository root. The script detects your distribution, installs the dependencies and builds the project. Add `--install` to install the game system-wide. Details are in [BUILD.md](BUILD.md).
+
 Install the dependencies (Debian/Ubuntu package names; they may differ on other distributions):
 
 ```

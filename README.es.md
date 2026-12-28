@@ -66,6 +66,8 @@ Compilación desde el código fuente
 
 Requisitos: CMake 3.28 o posterior, un compilador compatible con C++20 (GCC o Clang) y Git.
 
+Forma rápida en Linux: desde la raíz del repositorio, ejecute `./setup.sh`. El script detecta su distribución, instala las dependencias y compila el proyecto. La opción `--install` instala además el juego en el sistema. Detalles en [BUILD.md](BUILD.md).
+
 Instala las dependencias (nombres de paquetes para Debian/Ubuntu; pueden variar en otras distribuciones):
 
 ```
