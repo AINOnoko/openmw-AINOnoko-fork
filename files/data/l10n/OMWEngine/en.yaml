@@ -130,7 +130,7 @@ InvertXAxis: "Invert X Axis"
 GlobalIllumination: "Global Illumination"
 GlobalIlluminationTooltip: |-
     Enable GI-lite: hemispherical ambient lighting and shadow-aware ambient light.
-    Adds depth to surfaces without changing the scene's average brightness.
+    Surfaces facing the sky get more ambient light than surfaces facing the ground. Shadows darken ambient light.
 
 GlobalIlluminationHemisphereStrength: "Sky/Ground Ambient Contrast"
 GlobalIlluminationHemisphereStrengthValue: "Sky/Ground Ambient Contrast ({value, number, ::.00})"

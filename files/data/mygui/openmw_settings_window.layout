@@ -1055,7 +1055,7 @@
                         </Widget>
                     </Widget>
 
-                    <Widget name="ScriptBox" type="Widget" align="Stretch" name="ScriptBox">
+                    <Widget type="Widget" align="Stretch" name="ScriptBox">
                         <UserString key="HStretch" value="true"/>
                         <UserString key="VStretch" value="true"/>
 

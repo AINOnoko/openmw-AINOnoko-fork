@@ -130,10 +130,20 @@ Scope: all 13 commits on top of `master`, 24 files changed, about 1700 lines add
 6. **Build docs not checked on real machines.** `BUILD.md` says the MSVC script "prints the build directory at the end". The script ends by printing the current directory, and it was not confirmed that this is the build directory. Also, the build directory name gets an extra suffix in some modes (`_Ninja`, or `_<config>` when only one configuration is given). `BUILD.md` lists only `MSVC2022_64`.
 7. **Unverified claim in `AGENTS.md`.** `pip install clang-format` is said to work without root. It was not tried.
 
+### Fixes after the audit
+
+- Finding 1 (brightness claim): fixed. The config comment, the English and Russian tooltips now say that the sky/ground balance keeps average ambient brightness, and that shadows darken ambient light.
+- Finding 3 (layout XML): fixed. The duplicate `name` on `ScriptBox` was removed. The layout parses as XML. The duplicate was in `master` too.
+- Finding 6 (build docs): fixed. `BUILD.md` lists the build directory names by mode (Visual Studio, `-N`, `-n`, single-config Ninja) and tells the reader how to find the exact name. The claim that the script prints the path was removed.
+- Finding 7 (`pip install clang-format`): fixed. `AGENTS.md` refers to the install instructions in `CODESTYLE.md` instead.
+- Checked: `en.yaml` and `ru.yaml` parse and have the same 206 keys.
+
+Still open: findings 2 (not compiled), 4 (vertex path has no shadow term; not yet documented in the tooltip), and 5 (`giUp` relies on an unscaled view matrix).
+
 ### Open items (unchanged)
 
 - Compile and run GI-lite. Decide whether `global illumination` should default to `true`.
-- Fix findings 1 and 3 above before the next merge.
+- Before the next merge: compile and run GI-lite, and check findings 4 and 5.
 - `BUILD.md` is in Russian only.
 
 ## 9. Branch-change procedure (`AGENTS.md`, section 10)

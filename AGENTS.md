@@ -92,7 +92,7 @@ Shaders and CMake use 4 spaces too (`.editorconfig`).
 
 ## 6. Checks you must run
 
-Formatting. Install clang-format if it is missing (`pip install clang-format` works without root). Then check the files you changed:
+Formatting. If clang-format is missing, install it as described in `CODESTYLE.md`, section "Checking and Fixing Formatting Issues". Then check the files you changed:
 
 ```
 clang-format --dry-run -Werror <file>
@@ -131,7 +131,7 @@ This is the only place that names the current branch. Update it when the branch 
 
 - Done: GI-lite. Hemispheric ambient light and shadow-modulated ambient light. The shader library is `files/shaders/lib/light/gi.glsl`. Settings are in `files/settings-default.cfg` and in the in-game settings window (Lights tab). The C++ side is in `components/sceneutil/lightmanager.{hpp,cpp}` and `apps/openmw/mwrender/renderingmanager.cpp`.
 - Not compiled. Not tested in the game.
-- Known issue: `files/data/mygui/openmw_settings_window.layout` has a duplicate `name` attribute on `ScriptBox`. It already existed in `master`. Do not change it without a task that needs it.
+- Fixed in this branch: `files/data/mygui/openmw_settings_window.layout` had a duplicate `name` attribute on `ScriptBox`, which made the file invalid XML. It already existed in `master`. The layout now parses.
 - Done: README in six UN languages (Russian main), build sections, `BUILD.md`.
 - Details: `docs/agents/REPORTS.md`.
 

@@ -130,7 +130,7 @@ InvertXAxis: "Инвертировать ось X"
 GlobalIllumination: "Глобальное освещение"
 GlobalIlluminationTooltip: |-
     Включает GI-lite: гемисферное фоновое освещение и учёт теней в фоновом свете.
-    Добавляет объём поверхностям, не меняя средней яркости сцены.
+    Поверхности, обращённые к небу, получают больше фонового света, чем обращённые к земле. Тени затемняют фоновый свет.
 
 GlobalIlluminationHemisphereStrength: "Контраст фона небо/земля"
 GlobalIlluminationHemisphereStrengthValue: "Контраст фона небо/земля ({value, number, ::.00})"
