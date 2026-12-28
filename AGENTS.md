@@ -49,6 +49,7 @@ Never edit a generated register by hand. Run the generator instead (see section 
 | `files/` | Data and resources: `shaders/` (GLSL), `data/` (MyGUI layouts, l10n, scripts), `settings-default.cfg`. |
 | `extern/` | Third-party code. Do not edit it. |
 | `CI/`, `cmake/`, `.gitlab-ci.yml` | Build and CI. |
+| `setup.sh` | Linux helper: detects the distribution, installs the packages from BUILD.md, builds (`--install` for a global install). Its package lists must match BUILD.md. |
 | `CODESTYLE.md`, `CONTRIBUTING.md` | Human rules. Read the relevant section when you write code. |
 
 ## 4. Working rules

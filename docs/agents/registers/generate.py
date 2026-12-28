@@ -96,7 +96,7 @@ DOC_ROOT_FILES = {
 BUILD_ROOT_FILES = {
     "CMakeLists.txt", ".gitlab-ci.yml", ".readthedocs.yaml", ".clang-format",
     ".clang-tidy", ".editorconfig", ".gitignore", ".git-blame-ignore-revs",
-    ".resubmitted_merge_requests.txt",
+    ".resubmitted_merge_requests.txt", "setup.sh",
 }
 
 BUILD_DIRS = ("CI/", "scripts/", "cmake/", "docker/", ".github/", ".gitlab/")

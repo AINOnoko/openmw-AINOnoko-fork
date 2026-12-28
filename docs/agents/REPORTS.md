@@ -183,3 +183,17 @@ Next step (see `docs/agents/OPEN_QUESTIONS.md`, Q15): measure the frame time wit
 - New document: `docs/agents/features/global-illumination.md`. It covers the purpose, settings and defaults, the math, the data flow from settings to shaders, the call sites, behaviour when off, known limitations, performance, how to change the feature safely, the files, and the open questions.
 - Correction found while checking the document: an earlier draft said that the scene's ambient light is not modified. The code shows that the cell's ambient colour is the sun ambient term (`RenderingManager::updateAmbient`), so GI does modify it. The document now says so.
 - New register: `docs/agents/registers/features.md`, a manual register of features with status and document. It is linked from `docs/agents/REGISTERS.md`, `docs/agents/registers/registers.md`, `docs/agents/README.md` and `AGENTS.md` (section 2).
+
+## 14. setup.sh: distribution detection, dependencies, build, global install
+
+- New script `setup.sh` in the repository root. It reads `/etc/os-release` and picks apt (Debian, Ubuntu, Linux Mint, Pop), dnf (Fedora) or pacman (Arch, Manjaro, EndeavourOS). It installs the packages listed in BUILD.md, builds in `build/`, and with `--install` installs to a prefix (default `/usr/local`).
+- Flags: `--install`, `--prefix DIR` (absolute, `~` allowed), `--from-source`, `--skip-deps`, `--jobs N`, `--yes`, `--dry-run`, `--help`.
+- Fedora uses the from-source route, as BUILD.md and CI do: `CI/before_script.linux.sh` builds Bullet, OpenSceneGraph, MyGUI and recastnavigation, then the script configures the project itself.
+- Global install: the paths in the binary are fixed at build time (`GLOBAL_DATA_PATH`, `GLOBAL_CONFIG_PATH`, `OPENMW_RESOURCE_FILES`), so the script configures with the prefix before the build. It removes these three cache entries first (`cmake -U`), so a previous configure cannot leave other paths. After configuring, it checks that the cached data path is inside the prefix, and stops with an instruction if it is not.
+- `before_script.linux.sh` hard-codes the relative prefix `install`. The script reconfigures the project after it, so the final prefix is the requested one.
+- Package lists were checked against BUILD.md: apt (33 packages), dnf (42), pacman (29). All three match exactly, in the same order.
+- Checks done without a real build: `bash -n`; dry runs with fake os-release files for Debian, Ubuntu, Linux Mint, Fedora, Arch, Manjaro and an unsupported system (Alpine); a full non-dry-run flow with stub `cmake` and `sudo` into a temporary prefix; a stale-cache rejection; a rejection of CMake older than 3.28.
+- Not checked: the real builds, the from-source route on a real machine (it runs `before_script.linux.sh`), the sudo path for a non-writable prefix, and the "no sudo available" error. `shellcheck` is not installed here.
+- The generator (`docs/agents/registers/generate.py`) did not know `setup.sh`; it has been added to the build-ci root files.
+- BUILD.md has a new section, "Quick setup: setup.sh", before the Debian/Ubuntu section. README files are not changed.
+
