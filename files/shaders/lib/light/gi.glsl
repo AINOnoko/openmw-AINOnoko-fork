@@ -12,8 +12,9 @@ uniform float giHemisphereStrength; // [0, 1]
 uniform float giShadowStrength; // [0, 1]
 
 // Returns a multiplier with an average of 1.0 over the sphere of normals, so overall brightness is preserved.
+// viewNormal must be unit length. All callers pass a normal from normalize() or normalToView(), which normalizes.
 float giHemisphereFactor(vec3 viewNormal) {
-    float sky = dot(normalize(viewNormal), giUp) * 0.5 + 0.5; // 0 = facing down, 1 = facing up
+    float sky = dot(viewNormal, giUp) * 0.5 + 0.5; // 0 = facing down, 1 = facing up
     return mix(1.0 - giHemisphereStrength, 1.0 + giHemisphereStrength, sky);
 }
 

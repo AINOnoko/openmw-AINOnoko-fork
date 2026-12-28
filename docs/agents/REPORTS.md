@@ -161,3 +161,19 @@ New branch, fork and merge each update every place that names a branch: `AGENTS.
 - The section says that this is a fork of OpenMW (`https://gitlab.com/OpenMW/openmw`), that the project was started by Nicolay Korslund in 2008 and is developed by the OpenMW team, that the authors are listed in `AUTHORS.md`, and that the license is GPLv3.
 - It lists the changes of this branch and says that they are not merged into `master`. It links the fork repository (`https://github.com/AINOnoko/openmw-AINOnoko-fork`).
 - GI-lite is marked as not yet compiled or tested.
+
+## 12. Performance of GI-lite
+
+What the feature costs, from reading the code. Nothing was measured: the branch has not been built or run.
+
+- Per fragment, GI-lite adds about ten ALU operations to the sun's ambient term: one dot product, two `mix` calls, one multiply, and the shadow factor. It adds no texture fetches, no render passes, no loops and no branches.
+- Per frame on the CPU, it sets three uniforms (`giUp`, `giHemisphereStrength`, `giShadowStrength`) in the light manager's state set. This is negligible.
+- With `global illumination` set to `false`, the strengths are 0. The shader still runs the same few operations, which return 1.0. The cost is the same as above, and the image does not change.
+
+Change made: `giHemisphereFactor` no longer calls `normalize` on its input. Every caller passes a unit-length normal: `normalToView()` normalizes in `normals.glsl`, and the vertex-path callers pass `normalize(gl_NormalMatrix * passNormal)`. This removes one normalisation per fragment. The saving is small. The function now requires unit-length input, which is documented in `gi.glsl`.
+
+Not done, and why:
+- Compile-time switch to remove the GI code when the setting is off. OpenMW would need a shader variant or define per setting, and that needs a build to check. Without a build the risk of error is higher than the gain.
+- Other micro-optimisations. The cost is already a few operations per fragment, so there is nothing larger to remove from GI-lite itself.
+
+Next step (see `docs/agents/OPEN_QUESTIONS.md`, Q15): measure the frame time with the setting off and on, in the same scene, once the branch builds.

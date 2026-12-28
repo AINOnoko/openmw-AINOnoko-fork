@@ -83,6 +83,12 @@ Branch: `feature/global-illumination`. Details of the audit: `docs/agents/REPORT
 - Unknown: the file was written for a 64k-context model, but it has not been tested with the model.
 - To settle: give the model a small task (for example, "find the file that handles the GI uniforms and list its functions") and check that it uses the registers as described.
 
+### Q15. What does GI-lite cost per frame?
+
+- Unknown: the cost has only been estimated from the shader code (about ten ALU operations per fragment, no texture fetches or passes). It has not been measured.
+- Why it matters: the setting is meant to be cheap enough to leave on. If it is not, the cost needs to be cut, for example with a compile-time switch.
+- To settle: build the branch, pick one scene (an interior and an exterior), and compare the frame time with `global illumination` set to `false` and `true`. Use the same camera position and the same settings otherwise.
+
 ## Resolved
 
 (none yet)
