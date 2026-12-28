@@ -86,6 +86,8 @@ cmake -S . -B build -DOPENMW_UNITY_BUILD=ON                       # faster compi
 
 من الخيارات المفيدة الأخرى: `BUILD_OPENMW_TESTS` (اختبارات الوحدات)، و`BUILD_DOCS` (التوثيق، وهو معطّل افتراضيًا)، و`OPENMW_LTO_BUILD` (تحسين وقت الربط، ويحتاج نحو 2 غيغابايت من الذاكرة). لنظامي Windows وmacOS، راجع دليل [إعداد بيئة التطوير](https://wiki.openmw.org/index.php?title=Development_Environment_Setup).
 
+تعليمات البناء التفصيلية لنظامَي Windows وmacOS ولينكس (Debian/Ubuntu وFedora وArch) موجودة في الملف [BUILD.md](BUILD.md).
+
 المساهمة
 --------
 

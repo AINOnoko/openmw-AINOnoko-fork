@@ -84,6 +84,8 @@ cmake -S . -B build -DOPENMW_UNITY_BUILD=ON                       # faster compi
 
 Autres options utiles : `BUILD_OPENMW_TESTS` (tests unitaires), `BUILD_DOCS` (documentation, désactivée par défaut) et `OPENMW_LTO_BUILD` (optimisation à l'édition des liens, environ 2 Go de RAM nécessaires). Pour Windows et macOS, consultez le guide de [configuration de l'environnement de développement](https://wiki.openmw.org/index.php?title=Development_Environment_Setup).
 
+Des instructions de compilation détaillées pour Windows, macOS et Linux (Debian/Ubuntu, Fedora, Arch) sont disponibles dans [BUILD.md](BUILD.md).
+
 Contribuer
 ----------
 

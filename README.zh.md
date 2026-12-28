@@ -84,6 +84,8 @@ cmake -S . -B build -DOPENMW_UNITY_BUILD=ON                       # faster compi
 
 其他常用选项：`BUILD_OPENMW_TESTS`（单元测试）、`BUILD_DOCS`（文档，默认关闭）和 `OPENMW_LTO_BUILD`（链接时优化，约需 2 GB 内存）。Windows 和 macOS 的说明请参阅 [开发环境设置](https://wiki.openmw.org/index.php?title=Development_Environment_Setup) 维基页面。
 
+适用于 Windows、macOS 和 Linux（Debian/Ubuntu、Fedora、Arch）的详细构建说明见 [BUILD.md](BUILD.md)。
+
 参与贡献
 ----
 
