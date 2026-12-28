@@ -181,4 +181,5 @@ Next step (see `docs/agents/OPEN_QUESTIONS.md`, Q15): measure the frame time wit
 ## 13. Documentation of Global Illumination (GI-lite)
 
 - New document: `docs/agents/features/global-illumination.md`. It covers the purpose, settings and defaults, the math, the data flow from settings to shaders, the call sites, behaviour when off, known limitations, performance, how to change the feature safely, the files, and the open questions.
+- Correction found while checking the document: an earlier draft said that the scene's ambient light is not modified. The code shows that the cell's ambient colour is the sun ambient term (`RenderingManager::updateAmbient`), so GI does modify it. The document now says so.
 - New register: `docs/agents/registers/features.md`, a manual register of features with status and document. It is linked from `docs/agents/REGISTERS.md`, `docs/agents/registers/registers.md`, `docs/agents/README.md` and `AGENTS.md` (section 2).

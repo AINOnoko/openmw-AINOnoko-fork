@@ -63,7 +63,7 @@ With `h = 0` and `s = 0` both factors are exactly 1.0, so the image does not cha
 
 Callers of `doLighting` (per-pixel): `compatibility/objects.frag`, `terrain.frag`, `groundcover.frag`, `bs/default.frag`. Callers of `directionalLighting` (vertex): `compatibility/objects.vert`, `terrain.vert`, `groundcover.vert`.
 
-Point-light ambient is not touched in either path.
+Point-light ambient is added after the GI step in the per-pixel path, and it is not touched in either path. The cell's ambient colour is part of the sun ambient term, so GI does change it.
 
 ## 6. Behaviour when the feature is off
 
@@ -76,7 +76,7 @@ Point-light ambient is not touched in either path.
 - The vertex path has no shadow term. Objects lit per vertex do not get shadowed ambient light (Q5).
 - `giUp` assumes the view matrix has no scale. This holds for an ordinary camera. Check it in a rolled or pitched camera view (Q6).
 - `giHemisphereFactor` requires a unit-length normal. All current callers pass one. A new caller must do the same.
-- The sun ambient term only. Ambient light from point lights and from the scene's fixed ambient is not modified.
+- The sun ambient term only. This term carries the cell's ambient colour: `RenderingManager::updateAmbient` sets the sun light's ambient to `mAmbientColor`, plus the night-eye boost. GI therefore also scales the night-eye boost. Point-light ambient is added after the GI step and is not modified.
 
 ## 8. Performance
 
