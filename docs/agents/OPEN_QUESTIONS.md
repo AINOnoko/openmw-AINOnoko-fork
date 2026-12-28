@@ -83,12 +83,6 @@ Branch: `feature/global-illumination`. Details of the audit: `docs/agents/REPORT
 - Unknown: the file was written for a 64k-context model, but it has not been tested with the model.
 - To settle: give the model a small task (for example, "find the file that handles the GI uniforms and list its functions") and check that it uses the registers as described.
 
-## Environment
-
-### Q14. Can ALT Linux p11 be supported?
-
-- Status: accepted by the user as not configurable in this environment (no root, no containers). Not a task for now.
-
 ## Resolved
 
 (none yet)
