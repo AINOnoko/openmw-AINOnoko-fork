@@ -1,42 +1,131 @@
 # AGENTS.md
 
-Read this file first. It explains the project, the rules for agents, and where the other agent materials are.
+You work on OpenMW, an open-source engine for Morrowind (C++20, CMake). This file is your operating manual. Read it fully once, then follow it.
 
-## 1. Project
+Your context window is small (about 64k tokens). Protect it.
 
-- Project: OpenMW, an open-source engine for the game Morrowind (C++20, CMake).
-- Repository in this workspace: a fork, `AINOnoko/openmw-AINOnoko-fork`, of the upstream `OpenMW/openmw`.
-- Remote: `origin` (SSH). Default branch: `master`.
-- Current working branch: `feature/global-illumination`.
-- Main areas: `apps/openmw` (engine), `apps/opencs` (editor), `components/` (shared code), `files/` (data and shaders), `extern/` (third-party code), `CI/` and `cmake/` (build).
-- Build instructions: `BUILD.md` (human-facing, in Russian). Build commands were taken from the CI scripts. They have not been run in this workspace.
+## 1. Context budget
 
-## 2. Where the agent materials are
+- Never read a whole register. `FILES.md` is about 190 KB, `structure.md` about 94 KB, `components.md` about 55 KB.
+- Search first, then read a small window:
+  - `grep -n "mwrender" docs/agents/registers/engine.md | head -20`
+  - `sed -n 120,160p apps/openmw/mwrender/renderingmanager.cpp`
+- Pipe large outputs through `head`, `cut -c1-200`, or `tail`.
+- Read a source file in ranges of about 150 lines. Use `grep -n` to find the line first.
+- Do not paste large outputs into your reasoning. Keep only the facts you need.
 
-All other materials for agents are in `docs/agents/`. Start here:
+## 2. Find things in the registers
 
-| Path | Purpose |
+| Question | Where to look |
 |---|---|
-| `docs/agents/REGISTERS.md` | Index of all registers. Entry point for finding files. |
-| `docs/agents/registers/FILES.md` | Every project file, grouped by category. |
-| `docs/agents/registers/structure.md` | Directory decomposition of the project, down to level 5. |
-| `docs/agents/registers/<category>.md` | Files of one category (engine, editor, tools, tests, components, shaders, data, third-party, build-ci, docs, agents). |
-| `docs/agents/README.md` | Rules for branch reports. |
-| `docs/agents/REPORTS.md` | Report for the current branch: what was done, decisions, open items. |
+| Which category does a file belong to? | `grep -rn "<file>" docs/agents/registers/*.md \| head` |
+| What is in a directory? | `grep -n "<dir>/" docs/agents/registers/structure.md \| head -30` |
+| Full list of one category | `docs/agents/registers/<category>.md`: `engine`, `editor`, `tools`, `tests`, `components`, `shaders`, `data`, `third-party`, `build-ci`, `docs`, `agents` |
+| Index of all registers | `docs/agents/REGISTERS.md` (short, safe to read) |
+| Earlier work on this branch | `docs/agents/REPORTS.md` (read the first 60 lines, then search) |
 
-## 3. Rules
+Register formats:
+- Category registers list files as `| N | \`path\` |`.
+- `structure.md` gives the directory tree down to level 5. Each node gives its file count and its files.
+- Level 1 is a top-level directory such as `apps`. Level 2 is `apps/openmw`, and so on.
 
-1. Read `docs/agents/REGISTERS.md` and `docs/agents/REPORTS.md` before you change anything.
-2. Do not create a new git branch without explicit confirmation from the user. Work in the current branch.
-3. Do not commit to `master`.
-4. After each change, update `docs/agents/REPORTS.md` with what you did and why.
-5. After you add, rename, or delete a file, run `python3 docs/agents/registers/generate.py` from the repository root. Then update the manual registers if the change affects them.
-6. Commit with a clear message. Push the current branch to `origin` after committing. This has been the workflow so far.
-7. All files that agents read must be written in English. Human-facing files (`README*.md`, `BUILD.md`, `CONTRIBUTING.md`, `CODESTYLE.md`) may stay in their own language.
-8. When a branch is merged or forked, move `docs/agents/REPORTS.md` into `docs/agents/<branch-name>/REPORTS.md` and leave an empty `docs/agents/REPORTS.md` in place. A branch name with a slash creates nested directories.
+Never edit a generated register by hand. Run the generator instead (see section 6).
 
-## 4. Quick facts for the current branch
+## 3. Project map
 
-- Done: GI-lite (hemispheric ambient lighting and shadow-modulated ambient). Shader library `files/shaders/lib/light/gi.glsl`. Settings in `files/settings-default.cfg` and in the in-game settings window. Not yet compiled or tested in-game.
-- Done: README in six UN official languages, Russian as the main file. Build section in every README. `BUILD.md` for Windows, macOS, Debian/Ubuntu, Fedora, Arch.
-- Details and commit list: `docs/agents/REPORTS.md`.
+| Path | Contents |
+|---|---|
+| `apps/openmw/` | Game engine. Subsystems: `mwrender` (rendering), `mwgui` (UI), `mwmechanics`, `mwworld`, `mwphysics`, `mwsound`, `mwscript`, `mwlua`, `mwclass`, `mwdialogue`. |
+| `apps/opencs/` | Editor (OpenMW-CS). |
+| `apps/launcher/`, `apps/wizard/` | Launcher and installation wizard. |
+| `apps/openmw_tests/`, `apps/components_tests/`, `apps/opencs_tests/` | GoogleTest unit tests. |
+| `apps/esmtool/`, `apps/bsatool/`, `apps/niftest/`, and others | Command-line tools. |
+| `components/` | Shared code: `esm3`, `esm4`, `nif`, `nifosg`, `bsa`, `vfs`, `sceneutil`, `shader`, `settings`, `lua`, `terrain`, `resource`, and others. |
+| `files/` | Data and resources: `shaders/` (GLSL), `data/` (MyGUI layouts, l10n, scripts), `settings-default.cfg`. |
+| `extern/` | Third-party code. Do not edit it. |
+| `CI/`, `cmake/`, `.gitlab-ci.yml` | Build and CI. |
+| `CODESTYLE.md`, `CONTRIBUTING.md` | Human rules. Read the relevant section when you write code. |
+
+## 4. Working rules
+
+1. Read the code before you change it. Check `REPORTS.md` for decisions already made.
+2. Stay in scope. Do not fix unrelated bugs or reformat unrelated code. Mention them in the report instead.
+3. Branches: do not commit to `master`. Do not create a new branch without explicit user confirmation. Work in the current branch, `feature/global-illumination`.
+4. Commit with a short imperative message, then push to `origin` with the current branch name.
+5. Ask the user when the task is ambiguous, when it would change behaviour the user has not mentioned, or when a choice cannot be undone. Do not guess.
+6. Say what you did not verify. The sandbox cannot build OpenMW (missing dependencies), so state clearly when code is not compiled.
+
+## 5. Code rules (from `CODESTYLE.md`)
+
+Formatting:
+- 4 spaces. No tabs. Lines up to 120 characters.
+- Allman braces: the opening brace is on its own line. Lambda bodies are the only exception.
+- `int* p`, `int& r`: the `*` and `&` go with the type.
+- Always use braces or a line break after `if`, `for`, `while`. Never write `if (x) return 0;` on one line.
+- Break lines before binary operators and ternaries.
+- No `} // namespace X` comments.
+
+Naming:
+- Classes and enums: `CamelCase`. Functions, local variables, parameters: `camelBack`.
+- Members: `mName`. Static members: `sName`. No trailing underscore.
+- New enums: `enum class Mode { LoadAll, ... }` with `CamelCase` enumerators. Do not copy the old `Prefix_Name` style.
+- Namespaces: `MW...` in `apps/openmw`, `CSM...` or `CSV...` in OpenMW-CS, plain names in `components/`.
+- Write acronyms as words: `Npc`, not `NPC`. Exceptions: `ESM`, `VFS`.
+- Use `std::format` for strings and `std::string_view` for read-only string parameters.
+
+Language:
+- C++20. `nullptr`, `override`, `std::clamp`. Use `osg::PI`, not `M_PI`.
+- No global variables.
+- Use `std::make_unique` or `std::make_shared`. OSG objects are created with `new` and held in `osg::ref_ptr`.
+- Rule of Zero: let members manage resources.
+- Log with `Log(Debug::Warning) << ...`. Do not use `std::cout` in engine code.
+- Include order: the matching header first, then system headers, then project headers.
+
+Tests:
+- GoogleTest. Suite names end with `Test`: `VFSPathNormalizedTest`.
+- Test names start with `should`: `TEST(VFSPathNormalizedTest, shouldSupportConstructorFromStringView)`.
+
+Shaders and CMake use 4 spaces too (`.editorconfig`).
+
+## 6. Checks you must run
+
+Formatting. Install clang-format if it is missing (`pip install clang-format` works without root). Then check the files you changed:
+
+```
+clang-format --dry-run -Werror <file>
+clang-format -i <file>          # fix it
+```
+
+Full check: `sh CI/check_clang_format.sh`.
+
+After you add, rename, or delete a file, regenerate the registers from the repository root:
+
+```
+python3 docs/agents/registers/generate.py
+```
+
+This rewrites the category registers, `FILES.md` and `structure.md`. It takes about a second. Commit the regenerated files with your change.
+
+Build and tests: the full build needs OSG, Bullet, MyGUI, Boost and more. The sandbox does not have them, so you usually cannot build. Use `BUILD.md` and `CI/before_script.linux.sh` for the real commands. The test binaries are `openmw-tests`, `components-tests` and `openmw-cs-tests`.
+
+## 7. Report
+
+After every change, update `docs/agents/REPORTS.md`:
+- Add the commit hash and a short list of changed files.
+- Record decisions and why they were made.
+- Move unfinished items into "Open items".
+- Keep the report in English.
+
+## 8. Language rules
+
+- Agent files (`AGENTS.md`, everything under `docs/agents/`, the generator, registers) are in English.
+- Human documents (`README*.md`, `BUILD.md`, `CONTRIBUTING.md`, `CODESTYLE.md`) keep their language.
+- Code comments and identifiers are in English.
+
+## 9. Current branch: `feature/global-illumination`
+
+- Done: GI-lite. Hemispheric ambient light and shadow-modulated ambient light. The shader library is `files/shaders/lib/light/gi.glsl`. Settings are in `files/settings-default.cfg` and in the in-game settings window (Lights tab). The C++ side is in `components/sceneutil/lightmanager.{hpp,cpp}` and `apps/openmw/mwrender/renderingmanager.cpp`.
+- Not compiled. Not tested in the game.
+- Known issue: `files/data/mygui/openmw_settings_window.layout` has a duplicate `name` attribute on `ScriptBox`. It already existed in `master`. Do not change it without a task that needs it.
+- Done: README in six UN languages (Russian main), build sections, `BUILD.md`.
+- Details: `docs/agents/REPORTS.md`.
