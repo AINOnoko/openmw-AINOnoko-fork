@@ -7,6 +7,7 @@ This directory holds everything that AI agents need to work with this repository
 - `REGISTERS.md`: index of all registers.
 - `REPORTS.md`: report for the current branch.
 - `OPEN_QUESTIONS.md`: unanswered questions, with what would settle each one.
+- `features/`: one document per feature. The register of features is `registers/features.md`.
 - `registers/`: the registers themselves (see `REGISTERS.md`).
 
 ## Branch reports

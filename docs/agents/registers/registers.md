@@ -11,5 +11,6 @@ The register files and the script that generates the registers. The full list of
 | `docs/agents/registers/registers.md` | This file. | When you need the register of this category. |
 | `docs/agents/registers/instructions.md` | Register of category "Instructions". | When you need an instruction. |
 | `docs/agents/registers/reports.md` | Register of category "Reports". | When you need a report. |
+| `docs/agents/registers/features.md` | Register of features with status and documents. | When you need to know what a feature does or where it is documented. |
 
 The category registers for the project (`engine.md`, `shaders.md`, and the others) are listed in `docs/agents/REGISTERS.md`.

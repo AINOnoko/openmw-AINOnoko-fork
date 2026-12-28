@@ -43,6 +43,7 @@ Each category register lists the directories that hold files of its category, wi
 | `registers/instructions.md` | Instructions for agents |
 | `registers/reports.md` | Branch reports |
 | `registers/registers.md` | The registers themselves |
+| `registers/features.md` | Features of this branch, with their status and documents |
 
 ## Rules
 

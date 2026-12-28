@@ -177,3 +177,8 @@ Not done, and why:
 - Other micro-optimisations. The cost is already a few operations per fragment, so there is nothing larger to remove from GI-lite itself.
 
 Next step (see `docs/agents/OPEN_QUESTIONS.md`, Q15): measure the frame time with the setting off and on, in the same scene, once the branch builds.
+
+## 13. Documentation of Global Illumination (GI-lite)
+
+- New document: `docs/agents/features/global-illumination.md`. It covers the purpose, settings and defaults, the math, the data flow from settings to shaders, the call sites, behaviour when off, known limitations, performance, how to change the feature safely, the files, and the open questions.
+- New register: `docs/agents/registers/features.md`, a manual register of features with status and document. It is linked from `docs/agents/REGISTERS.md`, `docs/agents/registers/registers.md`, `docs/agents/README.md` and `AGENTS.md` (section 2).
