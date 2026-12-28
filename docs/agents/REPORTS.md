@@ -118,7 +118,7 @@ Scope: all 13 commits on top of `master`, 24 files changed, about 1700 lines add
 - Qt versions in `BUILD.md` match the CI files: MSVC 6.6.3, macOS 6.11.2.
 - MSVC flags used in `BUILD.md` (`-c`, `-p`, `-v`) exist in `CI/before_script.msvc.sh`. The Linux flags (`-C`, `-G`, `--build-*`, `--system-glm`) exist in `CI/before_script.linux.sh`.
 - The duplicate `name` attribute on `ScriptBox` is in `master` too (`master` line 989), so it was not introduced by this branch.
-- All 8 commit hashes in section 1 of this report exist in the branch log.
+- All commit hashes written in this report exist in the repository (checked with `git cat-file`).
 
 ### Findings: to fix
 
