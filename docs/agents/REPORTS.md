@@ -100,6 +100,7 @@ Link to `BUILD.md` added to the build section of every README.
 ## 8. AGENTS.md for a 64k-context model (`ba3c60537d`)
 
 - `AGENTS.md` rewritten: context budget rules (search registers with grep, never read whole registers), register lookup table, project map, working rules, code rules condensed from `CODESTYLE.md`, check commands, report and language rules, current-branch status.
+- Directory registers added: `docs/agents/registers/tree/<dir>/index.md`, one per directory at every depth (289 registers, the largest under 7 KB). Each lists its subdirectories with links and its files. Category registers are now indexes that link to them. `FILES.md` and `structure.md` stay as large grep-only files.
 - Registers sizes noted: `FILES.md` about 190 KB and `structure.md` about 94 KB are too large to load whole. A compact register may be needed later.
 
 ## Procedure at merge or fork

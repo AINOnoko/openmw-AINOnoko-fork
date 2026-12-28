@@ -6,7 +6,7 @@ Your context window is small (about 64k tokens). Protect it.
 
 ## 1. Context budget
 
-- Never read a whole register. `FILES.md` is about 190 KB, `structure.md` about 94 KB, `components.md` about 55 KB.
+- Never read `FILES.md` or `structure.md` whole. They are about 190 KB and 94 KB. Directory registers are under 7 KB each, so read those.
 - Search first, then read a small window:
   - `grep -n "mwrender" docs/agents/registers/engine.md | head -20`
   - `sed -n 120,160p apps/openmw/mwrender/renderingmanager.cpp`
@@ -16,18 +16,20 @@ Your context window is small (about 64k tokens). Protect it.
 
 ## 2. Find things in the registers
 
+Use the directory registers. They are small, one per directory.
+
 | Question | Where to look |
 |---|---|
-| Which category does a file belong to? | `grep -rn "<file>" docs/agents/registers/*.md \| head` |
-| What is in a directory? | `grep -n "<dir>/" docs/agents/registers/structure.md \| head -30` |
-| Full list of one category | `docs/agents/registers/<category>.md`: `engine`, `editor`, `tools`, `tests`, `components`, `shaders`, `data`, `third-party`, `build-ci`, `docs`, `agents` |
-| Index of all registers | `docs/agents/REGISTERS.md` (short, safe to read) |
-| Earlier work on this branch | `docs/agents/REPORTS.md` (read the first 60 lines, then search) |
+| Where is a file? | Start at `docs/agents/registers/tree/index.md`. Open the subdirectory that leads to the file. Repeat until you reach its directory register. |
+| What is in a directory? | `docs/agents/registers/tree/<dir>/index.md`. |
+| Which category is a file in? | `grep -rn "<file>" docs/agents/registers/*.md \| head` |
+| Which directories belong to a category? | `docs/agents/registers/<category>.md`: `engine`, `editor`, `tools`, `tests`, `components`, `shaders`, `data`, `third-party`, `build-ci`, `docs`, `agents`. Each row links to a directory register. |
+| Full tree, down to level 5, one line per directory | `docs/agents/registers/structure.md` (about 94 KB, use `grep`, never read whole). |
+| Search every file name | `grep -n "<name>" docs/agents/registers/FILES.md \| head` (about 190 KB, use `grep`, never read whole). |
+| Index of all registers | `docs/agents/REGISTERS.md` (short, safe to read). |
+| Earlier work on this branch | `docs/agents/REPORTS.md` (read the first 60 lines, then search). |
 
-Register formats:
-- Category registers list files as `| N | \`path\` |`.
-- `structure.md` gives the directory tree down to level 5. Each node gives its file count and its files.
-- Level 1 is a top-level directory such as `apps`. Level 2 is `apps/openmw`, and so on.
+Example: to find where `mwrender/renderingmanager.cpp` is, open `tree/index.md`, then `tree/apps/index.md`, then `tree/apps/openmw/index.md`, then `tree/apps/openmw/mwrender/index.md`. Each step is a short file.
 
 Never edit a generated register by hand. Run the generator instead (see section 6).
 
@@ -104,7 +106,7 @@ After you add, rename, or delete a file, regenerate the registers from the repos
 python3 docs/agents/registers/generate.py
 ```
 
-This rewrites the category registers, `FILES.md` and `structure.md`. It takes about a second. Commit the regenerated files with your change.
+This rewrites the directory registers, the category registers, `FILES.md` and `structure.md`. It takes about two seconds. Commit the regenerated files with your change.
 
 Build and tests: the full build needs OSG, Bullet, MyGUI, Boost and more. The sandbox does not have them, so you usually cannot build. Use `BUILD.md` and `CI/before_script.linux.sh` for the real commands. The test binaries are `openmw-tests`, `components-tests` and `openmw-cs-tests`.
 
