@@ -1,44 +1,45 @@
-# Регистр регистров
+# Register of registers
 
-Регистры лежат в `docs/agents/registers/`. Все файлы проекта распределены по категориям, у каждой категории свой регистр.
+Registers are generated or hand-written files that describe other files. They live in `docs/agents/registers/`. Every project file belongs to exactly one category, and each category has its own register.
 
-## Общие регистры
+## General registers
 
-| Регистр | Что описывает |
+| Register | What it describes |
 |---|---|
-| `docs/agents/registers/FILES.md` | Все файлы репозитория по категориям |
+| `registers/FILES.md` | Every project file, grouped by category. |
+| `registers/structure.md` | Directory decomposition of the project, down to level 5. Every file is listed under its directory node. |
 
-## Регистры категорий проекта (генерируются)
+## Category registers (generated)
 
-| Регистр | Категория |
+| Register | Category |
 |---|---|
-| `docs/agents/registers/engine.md` | Движок OpenMW (`apps/openmw/`) |
-| `docs/agents/registers/editor.md` | Редактор OpenMW-CS (`apps/opencs/`) |
-| `docs/agents/registers/tools.md` | Утилиты и лаунчер |
-| `docs/agents/registers/tests.md` | Тесты и бенчмарки |
-| `docs/agents/registers/components.md` | Общие компоненты (`components/`) |
-| `docs/agents/registers/shaders.md` | Шейдеры (`files/shaders/`) |
-| `docs/agents/registers/data.md` | Данные и ресурсы (`files/`) |
-| `docs/agents/registers/third-party.md` | Сторонние библиотеки (`extern/`) |
-| `docs/agents/registers/build-ci.md` | Сборка, CI и инфраструктура |
-| `docs/agents/registers/docs.md` | Документация проекта |
-| `docs/agents/registers/agents.md` | Материалы агентов (`AGENTS.md`, `docs/agents/`) |
+| `registers/engine.md` | Game engine (`apps/openmw/`) |
+| `registers/editor.md` | Editor OpenMW-CS (`apps/opencs/`) |
+| `registers/tools.md` | Tools and launcher |
+| `registers/tests.md` | Tests and benchmarks |
+| `registers/components.md` | Shared components (`components/`) |
+| `registers/shaders.md` | Shaders (`files/shaders/`) |
+| `registers/data.md` | Data and resources (`files/`) |
+| `registers/third-party.md` | Third-party libraries (`extern/`) |
+| `registers/build-ci.md` | Build, CI and infrastructure |
+| `registers/docs.md` | Project documentation |
+| `registers/agents.md` | Agent materials (`AGENTS.md`, `docs/agents/`) |
 
-## Регистры материалов агентов (вручную)
+## Agent-material registers (hand-written)
 
-| Регистр | Что описывает |
+| Register | What it describes |
 |---|---|
-| `docs/agents/registers/instructions.md` | Инструкции для агентов |
-| `docs/agents/registers/reports.md` | Отчёты по веткам |
-| `docs/agents/registers/registers.md` | Сами регистры |
+| `registers/instructions.md` | Instructions for agents |
+| `registers/reports.md` | Branch reports |
+| `registers/registers.md` | The registers themselves |
 
-## Правила
+## Rules
 
-- Регистры категорий и `FILES.md` генерируются скриптом. После добавления, переименования или удаления любого файла запустите из корня репозитория:
+- Generated registers (category registers, `FILES.md`, `structure.md`) are produced by one script. After you add, rename, or delete any file, run this from the repository root:
 
   ```
   python3 docs/agents/registers/generate.py
   ```
 
-- Ручные регистры (`instructions.md`, `reports.md`, `registers.md`) и `REGISTERS.md` правятся вручную, когда меняется состав файлов материалов агентов.
-- При добавлении новой категории добавьте её в `CATEGORIES` в `generate.py`, запустите скрипт и добавьте регистр в таблицу выше.
+- Hand-written registers (`instructions.md`, `reports.md`, `registers.md`) and this file are edited by hand when the set of agent materials changes.
+- To add a category, add it to `CATEGORIES` and to the path rules in `generate.py`, run the script, and add the new register to the table above.

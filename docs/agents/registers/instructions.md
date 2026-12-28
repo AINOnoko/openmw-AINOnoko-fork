@@ -1,9 +1,9 @@
-# Регистр категории «Инструкции»
+# Register of category "Instructions"
 
-Файлы с правилами и описанием работы с материалами для агентов.
+Files with rules and descriptions of how to work with the agent materials.
 
-| Файл | Назначение | Когда загружать |
+| File | Purpose | When to load |
 |---|---|---|
-| `docs/agents/README.md` | Описание каталога `docs/agents/` и правила работы с отчётами по веткам | В начале работы |
+| `docs/agents/README.md` | Describes the agent materials directory and the branch-report rules. | At the start of work. |
 
-Обновляйте этот регистр при добавлении, переименовании или удалении файла категории «Инструкции».
+Update this register when a file in the "Instructions" category is added, renamed, or deleted.

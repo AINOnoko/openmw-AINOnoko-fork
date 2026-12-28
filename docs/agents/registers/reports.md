@@ -1,11 +1,11 @@
-# Регистр категории «Отчёты»
+# Register of category "Reports"
 
-Отчёты по веткам. Текущая ветка хранит отчёт в `docs/agents/REPORTS.md`. После слияния или форка отчёт переносится в `docs/agents/<имя-ветки>/REPORTS.md` (см. `docs/agents/README.md`).
+Branch reports. The report for the current branch is `docs/agents/REPORTS.md`. When a branch is merged or forked, its report moves to `docs/agents/<branch-name>/REPORTS.md` (see `docs/agents/README.md`).
 
-| Файл | Назначение | Когда загружать |
+| File | Purpose | When to load |
 |---|---|---|
-| `docs/agents/REPORTS.md` | Отчёт по ветке `feature/global-illumination`: коммиты, изменения, решения, открытые вопросы | При работе в ветке и перед слиянием или форком |
+| `docs/agents/REPORTS.md` | Report for branch `feature/global-illumination`: commits, changes, decisions, open items. | When working in the branch and before a merge or fork. |
 
-Архивные отчёты в подкаталогах `docs/agents/<имя-ветки>/` добавляются в этот регистр при их переносе.
+Archived reports in the `docs/agents/<branch-name>/` subdirectories are added to this register when they are moved there.
 
-Обновляйте этот регистр при добавлении, переименовании или удалении файла категории «Отчёты».
+Update this register when a file in the "Reports" category is added, renamed, or deleted.

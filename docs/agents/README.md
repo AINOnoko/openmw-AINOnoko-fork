@@ -1,9 +1,19 @@
-# Материалы для агентов
+# Agent materials
 
-Этот каталог содержит всю документацию, которую агенты должны загружать при работе с репозиторием.
+This directory holds everything that AI agents need to work with this repository. The entry point is `AGENTS.md` in the repository root. Read it first.
 
-## Отчёты по веткам
+## Layout
 
-- Для каждой ветки ведётся файл `docs/agents/REPORTS.md` с описанием всего, что сделано в ветке.
-- При слиянии или форке ветки файл переносится в подкаталог с именем ветки: `docs/agents/<имя-ветки>/REPORTS.md`. Имя ветки с косой чертой (например, `feature/global-illumination`) создаёт вложенные каталоги `docs/agents/feature/global-illumination/`.
-- На место перенесённого файла кладётся пустой `docs/agents/REPORTS.md`.
+- `REGISTERS.md`: index of all registers.
+- `REPORTS.md`: report for the current branch.
+- `registers/`: the registers themselves (see `REGISTERS.md`).
+
+## Branch reports
+
+- Each branch keeps a report in `docs/agents/REPORTS.md`. The report lists everything that was done in the branch: commits, changes, decisions made by the user, and open items.
+- When a branch is merged or forked, move the report to `docs/agents/<branch-name>/REPORTS.md`. A branch name with a slash, such as `feature/global-illumination`, creates nested directories: `docs/agents/feature/global-illumination/REPORTS.md`.
+- Put an empty `docs/agents/REPORTS.md` in its place.
+
+## Language
+
+All files in `docs/agents/` and `AGENTS.md` are written in English, because agents read them.
