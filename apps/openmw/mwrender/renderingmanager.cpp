@@ -133,6 +133,11 @@ namespace
                 lm->processChangedSettings(Settings::shaders().mLightRadiusMultiplier,
                     Settings::shaders().mMaximumLightDistance, Settings::shaders().mLightFadeStart);
 
+                const bool giEnabled = Settings::shaders().mGlobalIllumination;
+                lm->setGlobalIllumination(
+                    giEnabled ? Settings::shaders().mGlobalIlluminationHemisphereStrength.get() : 0.f,
+                    giEnabled ? Settings::shaders().mGlobalIlluminationShadowStrength.get() : 0.f);
+
                 return;
             }
             traverse(node);
@@ -242,6 +247,12 @@ namespace MWRender
                 .mMaximumLightDistance = Settings::shaders().mMaximumLightDistance,
                 .mLightFadeStart = Settings::shaders().mLightFadeStart,
                 .mLightRadiusMultiplier = Settings::shaders().mLightRadiusMultiplier,
+                .mGlobalIlluminationHemisphereStrength = Settings::shaders().mGlobalIllumination
+                    ? Settings::shaders().mGlobalIlluminationHemisphereStrength.get()
+                    : 0.f,
+                .mGlobalIlluminationShadowStrength = Settings::shaders().mGlobalIllumination
+                    ? Settings::shaders().mGlobalIlluminationShadowStrength.get()
+                    : 0.f,
             },
             resourceSystem);
 
@@ -1461,7 +1472,9 @@ namespace MWRender
             else if (it->first == "Shaders"
                 && (it->second == "light radius multiplier" || it->second == "maximum light distance"
                     || it->second == "light fade start" || it->second == "max lights"
-                    || it->second == "clustered lighting" || it->second == "particle point lighting"))
+                    || it->second == "clustered lighting" || it->second == "particle point lighting"
+                    || it->second == "global illumination" || it->second == "global illumination hemisphere strength"
+                    || it->second == "global illumination shadow strength"))
             {
                 if (MWMechanics::getPlayer().isInCell())
                     configureAmbient(*MWMechanics::getPlayer().getCell()->getCell());

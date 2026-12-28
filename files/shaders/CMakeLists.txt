@@ -34,6 +34,7 @@ set(SHADER_FILES
     lib/light/clamp.glsl
     lib/light/util.glsl
     lib/light/struct.glsl
+    lib/light/gi.glsl
     lib/sky/passes.glsl
     lib/material/parallax.glsl
     lib/material/alpha.glsl

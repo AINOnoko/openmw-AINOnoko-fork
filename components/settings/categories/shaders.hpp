@@ -43,6 +43,11 @@ namespace Settings
         SettingValue<bool> mWeatherParticleOcclusion{ mIndex, "Shaders", "weather particle occlusion" };
         SettingValue<float> mWeatherParticleOcclusionSmallFeatureCullingPixelSize{ mIndex, "Shaders",
             "weather particle occlusion small feature culling pixel size" };
+        SettingValue<bool> mGlobalIllumination{ mIndex, "Shaders", "global illumination" };
+        SettingValue<float> mGlobalIlluminationHemisphereStrength{ mIndex, "Shaders",
+            "global illumination hemisphere strength", makeClampSanitizerFloat(0, 1) };
+        SettingValue<float> mGlobalIlluminationShadowStrength{ mIndex, "Shaders",
+            "global illumination shadow strength", makeClampSanitizerFloat(0, 1) };
     };
 }
 

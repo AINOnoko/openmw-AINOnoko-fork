@@ -792,6 +792,75 @@
                                 <UserString key="HStretch" value="true"/>
                             </Widget>
 
+                            <Widget type="Widget" position="0 0 0 2" align="Top HStretch">
+                                <UserString key="HStretch" value="true"/>
+                            </Widget>
+
+                            <!-- Global Illumination (GI-lite) -->
+                            <Widget type="HBox" align="Stretch">
+                                <UserString key="HStretch" value="true"/>
+                                <UserString key="VStretch" value="false"/>
+                                <Widget type="AutoSizedButton" skin="MW_Button">
+                                    <UserString key="SettingCategory" value="Shaders"/>
+                                    <UserString key="SettingName" value="global illumination"/>
+                                    <UserString key="SettingType" value="CheckButton"/>
+                                </Widget>
+                                <Widget type="AutoSizedTextBox" skin="SandText">
+                                    <Property key="Caption" value="#{OMWEngine:GlobalIllumination}"/>
+                                    <UserString key="ToolTipType" value="Layout"/>
+                                    <UserString key="ToolTipLayout" value="TextToolTip"/>
+                                    <UserString key="Caption_Text" value="#{OMWEngine:GlobalIlluminationTooltip}"/>
+                                </Widget>
+                            </Widget>
+
+                            <!-- Global Illumination Hemisphere Strength -->
+                            <Widget type="Widget" position="0 0 0 18" align="Top Left HStretch">
+                                <UserString key="HStretch" value="true"/>
+                                <Widget type="TextBox" skin="NormalText" position_real="0 0 1 1" align="Stretch" name="GlobalIlluminationHemisphereText">
+                                    <UserString key="ToolTipType" value="Layout"/>
+                                    <UserString key="ToolTipLayout" value="TextToolTip"/>
+                                    <UserString key="Caption_Text" value="#{OMWEngine:GlobalIlluminationHemisphereStrengthTooltip}"/>
+                                </Widget>
+                            </Widget>
+                            <Widget type="ScrollBar" skin="MW_HScroll" position="0 0 0 18" align="HStretch Top">
+                                <UserString key="HStretch" value="true"/>
+                                <Property key="Range" value="101"/>
+                                <Property key="Page" value="10"/>
+                                <Property key="WheelPage" value="10"/>
+                                <UserString key="SettingType" value="Slider"/>
+                                <UserString key="SettingMin" value="0"/>
+                                <UserString key="SettingMax" value="1"/>
+                                <UserString key="SettingCategory" value="Shaders"/>
+                                <UserString key="SettingName" value="global illumination hemisphere strength"/>
+                                <UserString key="SettingValueType" value="Float"/>
+                                <UserString key="SettingLabelWidget" value="GlobalIlluminationHemisphereText"/>
+                                <UserString key="SettingLabelCaption" value="GlobalIlluminationHemisphereStrengthValue"/>
+                            </Widget>
+
+                            <!-- Global Illumination Shadow Strength -->
+                            <Widget type="Widget" position="0 0 0 18" align="Top Left HStretch">
+                                <UserString key="HStretch" value="true"/>
+                                <Widget type="TextBox" skin="NormalText" position_real="0 0 1 1" align="Stretch" name="GlobalIlluminationShadowText">
+                                    <UserString key="ToolTipType" value="Layout"/>
+                                    <UserString key="ToolTipLayout" value="TextToolTip"/>
+                                    <UserString key="Caption_Text" value="#{OMWEngine:GlobalIlluminationShadowStrengthTooltip}"/>
+                                </Widget>
+                            </Widget>
+                            <Widget type="ScrollBar" skin="MW_HScroll" position="0 0 0 18" align="HStretch Top">
+                                <UserString key="HStretch" value="true"/>
+                                <Property key="Range" value="101"/>
+                                <Property key="Page" value="10"/>
+                                <Property key="WheelPage" value="10"/>
+                                <UserString key="SettingType" value="Slider"/>
+                                <UserString key="SettingMin" value="0"/>
+                                <UserString key="SettingMax" value="1"/>
+                                <UserString key="SettingCategory" value="Shaders"/>
+                                <UserString key="SettingName" value="global illumination shadow strength"/>
+                                <UserString key="SettingValueType" value="Float"/>
+                                <UserString key="SettingLabelWidget" value="GlobalIlluminationShadowText"/>
+                                <UserString key="SettingLabelCaption" value="GlobalIlluminationShadowStrengthValue"/>
+                            </Widget>
+
                             <!-- Reset -->
                             <Widget type="HBox" align="Stretch">
                                 <UserString key="HStretch" value="true"/>

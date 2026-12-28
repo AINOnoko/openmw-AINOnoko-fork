@@ -127,6 +127,18 @@ GammaDark: "Темно"
 GammaLight: "Светло"
 GmstOverridesL10n: "Строки из ESM-файлов имеют максимальный приоритет"
 InvertXAxis: "Инвертировать ось X"
+GlobalIllumination: "Глобальное освещение"
+GlobalIlluminationTooltip: |-
+    Включает GI-lite: гемисферное фоновое освещение и учёт теней в фоновом свете.
+    Добавляет объём поверхностям, не меняя средней яркости сцены.
+
+GlobalIlluminationHemisphereStrength: "Контраст фона небо/земля"
+GlobalIlluminationHemisphereStrengthValue: "Контраст фона небо/земля ({value, number, ::.00})"
+GlobalIlluminationHemisphereStrengthTooltip: "Значение по умолчанию: 0.35\nНасколько сильнее фоновый свет освещает поверхности, обращённые к небу, по сравнению с обращёнными к земле.\n\nЗначение 0 — ровный фоновый свет.\n\nТребует включённого глобального освещения."
+
+GlobalIlluminationShadowStrength: "Сила затенения фонового света"
+GlobalIlluminationShadowStrengthValue: "Сила затенения фонового света ({value, number, ::.00})"
+GlobalIlluminationShadowStrengthTooltip: "Значение по умолчанию: 0.5\nНасколько тени ослабляют фоновый свет.\n\nЗначение 0 — фоновый свет не зависит от теней.\n\nТребует включённого глобального освещения."
 InvertYAxis: "Инвертировать ось Y"
 Language: "Язык"
 LanguageNote: "Примечание: эти настройки не затрагивают строки из ESM-файлов."

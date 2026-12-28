@@ -127,6 +127,18 @@ GammaDark: "Dark"
 GammaLight: "Light"
 GmstOverridesL10n: "Strings From ESM Files Have Priority"
 InvertXAxis: "Invert X Axis"
+GlobalIllumination: "Global Illumination"
+GlobalIlluminationTooltip: |-
+    Enable GI-lite: hemispherical ambient lighting and shadow-aware ambient light.
+    Adds depth to surfaces without changing the scene's average brightness.
+
+GlobalIlluminationHemisphereStrength: "Sky/Ground Ambient Contrast"
+GlobalIlluminationHemisphereStrengthValue: "Sky/Ground Ambient Contrast ({value, number, ::.00})"
+GlobalIlluminationHemisphereStrengthTooltip: "Default: 0.35\nHow much more ambient light surfaces facing the sky receive than surfaces facing the ground.\n\nSet to 0 for flat ambient light.\n\nRequires Global Illumination."
+
+GlobalIlluminationShadowStrength: "Shadowed Ambient Strength"
+GlobalIlluminationShadowStrengthValue: "Shadowed Ambient Strength ({value, number, ::.00})"
+GlobalIlluminationShadowStrengthTooltip: "Default: 0.5\nHow much shadows reduce ambient light.\n\nSet to 0 to keep ambient light unaffected by shadows.\n\nRequires Global Illumination."
 InvertYAxis: "Invert Y Axis"
 Language: "Language"
 LanguageNote: "Note: these settings do not affect strings from ESM files."

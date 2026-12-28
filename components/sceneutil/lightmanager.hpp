@@ -186,6 +186,9 @@ namespace SceneUtil
         float mMaximumLightDistance = Constants::CellSizeInUnits;
         float mLightFadeStart = 0;
         float mLightRadiusMultiplier = 1;
+        // GI-lite strengths, both 0 when global illumination is disabled
+        float mGlobalIlluminationHemisphereStrength = 0;
+        float mGlobalIlluminationShadowStrength = 0;
         osg::Vec3i mClusteredGridSize = { 16, 8, 24 };
         int mClusteredWorkGroupSize = 512;
     };
@@ -266,6 +269,14 @@ namespace SceneUtil
 
         float getPointLightFadeEnd() const { return mPointLightFadeEnd; }
 
+        float getGlobalIlluminationHemisphereStrength() const { return mGlobalIlluminationHemisphereStrength; }
+
+        float getGlobalIlluminationShadowStrength() const { return mGlobalIlluminationShadowStrength; }
+
+        /// @param hemisphereStrength 0 disables sky/ground ambient variation, 1 is the strongest variation
+        /// @param shadowStrength 0 keeps ambient unaffected by shadows, 1 fully shadows ambient
+        void setGlobalIllumination(float hemisphereStrength, float shadowStrength);
+
         void enableClustered(bool enabled);
 
         Resource::ResourceSystem* getResourceSystem() { return mResourceSystem; }
@@ -296,6 +307,9 @@ namespace SceneUtil
         float mPointLightRadiusMultiplier;
         float mPointLightFadeEnd;
         float mPointLightFadeStart;
+
+        float mGlobalIlluminationHemisphereStrength = 0;
+        float mGlobalIlluminationShadowStrength = 0;
 
         int mMaxLights;
 

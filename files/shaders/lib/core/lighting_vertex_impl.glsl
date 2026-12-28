@@ -9,6 +9,7 @@
 #endif
 
 #include "lib/light/util.glsl"
+#include "lib/light/gi.glsl"
 
 uniform float near;
 uniform vec2 screenRes;
@@ -23,6 +24,9 @@ void directionalLighting(vec3 viewDir, vec3 viewNormal, float shininess, out vec
     // Copied member by member: Intel's Gen8 Windows GL driver reads a uniform struct copied whole as zeros.
     calcDirectionalLighting(DirectionalLight(sun.position, sun.diffuse, sun.ambient, sun.specular), viewDir, viewNormal,
         shininess, diffuseLight, ambientLight, specularLight);
+
+    // GI-lite hemispherical ambient. Vertex lighting has no shadow term.
+    ambientLight *= giHemisphereFactor(viewNormal);
 }
 
 void pointLighting(vec2 screenCoord, vec3 viewDir, vec3 viewPos, vec3 viewNormal, float shininess, out vec3 diffuseLight, out vec3 ambientLight, out vec3 specularLight)

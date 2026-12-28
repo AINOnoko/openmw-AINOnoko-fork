@@ -9,6 +9,7 @@
 #endif
 
 #include "lib/light/util.glsl"
+#include "lib/light/gi.glsl"
 
 uniform float near;
 uniform vec2 screenRes;
@@ -25,6 +26,9 @@ void doLighting(vec2 screenCoord, vec3 viewPos, vec3 viewNormal, float shininess
     // Copied member by member: Intel's Gen8 Windows GL driver reads a uniform struct copied whole as zeros.
     calcDirectionalLighting(DirectionalLight(sun.position, sun.diffuse, sun.ambient, sun.specular), viewDir, viewNormal,
         shininess, diffuseLight, ambientLight, specularLight);
+
+    // GI-lite: modulate the sun's ambient term by orientation and shadowing. Point light ambient is left unchanged.
+    ambientLight *= giHemisphereFactor(viewNormal) * giShadowFactor(shadowing);
 
     diffuseLight *= shadowing;
     specularLight *= shadowing;

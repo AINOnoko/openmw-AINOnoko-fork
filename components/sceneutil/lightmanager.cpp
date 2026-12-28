@@ -235,6 +235,11 @@ namespace SceneUtil
             stateset->addUniform(new osg::Uniform("sun.ambient", osg::Vec4f{}));
             stateset->addUniform(new osg::Uniform("sun.specular", osg::Vec4f{}));
 
+            // GI-lite: sky direction in view space, and the strengths of hemispherical ambient and shadowed ambient
+            stateset->addUniform(new osg::Uniform("giUp", osg::Vec3f(0.f, 0.f, 1.f)));
+            stateset->addUniform(new osg::Uniform("giHemisphereStrength", 0.f));
+            stateset->addUniform(new osg::Uniform("giShadowStrength", 0.f));
+
             if (node->getClusteredLighting())
             {
                 stateset->addUniform(new osg::Uniform("clusterFar", clusterFar));
@@ -288,6 +293,12 @@ namespace SceneUtil
             stateset->getUniform("sun.diffuse")->set(sun->getDiffuse());
             stateset->getUniform("sun.ambient")->set(sun->getAmbient());
             stateset->getUniform("sun.specular")->set(sun->getSpecular());
+
+            // World up (+Z) expressed in view space is the third row of the world-to-view matrix.
+            stateset->getUniform("giUp")->set(osg::Vec3f(static_cast<float>((*viewMatrix)(2, 0)),
+                static_cast<float>((*viewMatrix)(2, 1)), static_cast<float>((*viewMatrix)(2, 2))));
+            stateset->getUniform("giHemisphereStrength")->set(node->getGlobalIlluminationHemisphereStrength());
+            stateset->getUniform("giShadowStrength")->set(node->getGlobalIlluminationShadowStrength());
 
             if (node->getClusteredLighting())
             {
@@ -391,6 +402,8 @@ namespace SceneUtil
         getOrCreateStateSet()->addUniform(new osg::Uniform("PointLightCount", 0));
 
         updateSettings(settings.mLightRadiusMultiplier, settings.mMaximumLightDistance, settings.mLightFadeStart);
+        setGlobalIllumination(
+            settings.mGlobalIlluminationHemisphereStrength, settings.mGlobalIlluminationShadowStrength);
     }
 
     LightManager::LightManager(const LightManager& copy, const osg::CopyOp& copyop)
@@ -402,6 +415,8 @@ namespace SceneUtil
         , mPointLightRadiusMultiplier(copy.mPointLightRadiusMultiplier)
         , mPointLightFadeEnd(copy.mPointLightFadeEnd)
         , mPointLightFadeStart(copy.mPointLightFadeStart)
+        , mGlobalIlluminationHemisphereStrength(copy.mGlobalIlluminationHemisphereStrength)
+        , mGlobalIlluminationShadowStrength(copy.mGlobalIlluminationShadowStrength)
         , mMaxLights(copy.mMaxLights)
         , mSupportsClustered(copy.mSupportsClustered)
         , mPPLightBuffer(copy.mPPLightBuffer)
@@ -447,6 +462,12 @@ namespace SceneUtil
 
         getStateSet()->removeUniform("LightBuffer");
         getStateSet()->addUniform(generateLightBufferUniform());
+    }
+
+    void LightManager::setGlobalIllumination(float hemisphereStrength, float shadowStrength)
+    {
+        mGlobalIlluminationHemisphereStrength = std::clamp(hemisphereStrength, 0.f, 1.f);
+        mGlobalIlluminationShadowStrength = std::clamp(shadowStrength, 0.f, 1.f);
     }
 
     void LightManager::updateSettings(float lightRadiusMultiplier, float maximumLightDistance, float lightFadeStart)
