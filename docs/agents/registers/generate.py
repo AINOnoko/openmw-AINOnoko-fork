@@ -139,13 +139,23 @@ def category_of(path: str) -> str:
     raise SystemExit(f"No category for file: {path}")
 
 
+# Generated outputs of this script. They are not project files, so they are never registered.
+def is_generated(path: str) -> bool:
+    """True for files this script writes. Excluding them keeps the registers stable between runs."""
+    if path.startswith("docs/agents/registers/tree/"):
+        return True
+    if path in ("docs/agents/registers/FILES.md", "docs/agents/registers/structure.md"):
+        return True
+    return path in {f"docs/agents/registers/{cat_id}.md" for cat_id in CATEGORIES}
+
+
 def list_files() -> list[str]:
-    """All files git knows about, tracked or not, excluding ignored files."""
+    """All project files git knows about, tracked or not, excluding ignored and generated files."""
     out = subprocess.run(
         ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
         cwd=ROOT, check=True, capture_output=True, text=True,
     ).stdout
-    return sorted({line for line in out.splitlines() if line})
+    return sorted({line for line in out.splitlines() if line and not is_generated(line)})
 
 
 def dir_of(path: str) -> tuple:
