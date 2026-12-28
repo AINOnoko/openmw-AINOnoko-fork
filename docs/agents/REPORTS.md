@@ -103,6 +103,39 @@ Link to `BUILD.md` added to the build section of every README.
 - Directory registers added: `docs/agents/registers/tree/<dir>/index.md`, one per directory at every depth (289 registers, the largest under 7 KB). Generated register files are excluded from the registers, so the count is stable: 3900 project files. Earlier counts (3901, 3912, 3913) included generated registers and drifted.. Each lists its subdirectories with links and its files. Category registers are now indexes that link to them. `FILES.md` and `structure.md` stay as large grep-only files.
 - Registers sizes noted: `FILES.md` about 190 KB and `structure.md` about 94 KB are too large to load whole. A compact register may be needed later.
 
+## 10. Audit of the branch (`feature/global-illumination`, at `ba7ee8a3d4`)
+
+Scope: all 13 commits on top of `master`, 24 files changed, about 1700 lines added. Method: read the diff of the GI code, checked the build instructions against the CI scripts, checked the settings window wiring and the localisation keys, and checked the registers and agent files. Nothing was compiled or run.
+
+### Verified
+
+- GI code matches the design in the report: the hemisphere and shadow factors are no-ops when the feature is off (strengths are forced to 0 when `global illumination` is false).
+- `shadowing` is defined before it is used in `doLighting`. The GI include is in both the fragment and the vertex implementation, which are in separate shader stages.
+- `giUp` is the third row of the world-to-view matrix, which is the view-space direction of world +Z in OSG's row-vector convention.
+- The GI controls are inside the Lights sub-tab (layout lines 585 to 875). Their binding uses `SettingCategory`, `SettingName` and `SettingType` in the layout, as the other settings do. No C++ widget wiring is needed.
+- Reset button resets all three GI settings.
+- Localisation keys used by the layout exist in `en.yaml` and `ru.yaml`.
+- Qt versions in `BUILD.md` match the CI files: MSVC 6.6.3, macOS 6.11.2.
+- MSVC flags used in `BUILD.md` (`-c`, `-p`, `-v`) exist in `CI/before_script.msvc.sh`. The Linux flags (`-C`, `-G`, `--build-*`, `--system-glm`) exist in `CI/before_script.linux.sh`.
+- The duplicate `name` attribute on `ScriptBox` is in `master` too (`master` line 989), so it was not introduced by this branch.
+- All 8 commit hashes in section 1 of this report exist in the branch log.
+
+### Findings: to fix
+
+1. **Overstated claim about brightness.** `settings-default.cfg` and the GI tooltip say GI keeps the scene's average brightness. That holds only for the hemisphere term. The shadow term lowers ambient light in shadow, so interiors and shadowed areas get darker when `global illumination shadow strength` is above 0. The wording must say so.
+2. **Not compiled, not run in the game.** The GLSL, the C++ and the layout are untested. The first build must check the shader compile, the uniform names and the settings window load.
+3. **Settings window XML.** The layout is not strictly valid XML because of the duplicate `name` on `ScriptBox`. MyGUI may reject the whole window at runtime. The GI section makes no difference to this, but a fix may be needed before the GI controls show up.
+4. **Vertex path has no shadow term.** Objects lit per vertex get the hemisphere term but not the shadow term. Objects lit per pixel get both. The difference may be visible on some meshes. This is intended by the code comment, but it is not documented in the settings tooltip.
+5. **`giUp` assumes an unscaled view matrix.** The vertex normal is normalised in the shader, but `giUp` is not. The view matrix of the camera is a rigid transform, so this should hold. It is still worth checking if the sky/ground contrast looks wrong.
+6. **Build docs not checked on real machines.** `BUILD.md` says the MSVC script "prints the build directory at the end". The script ends by printing the current directory, and it was not confirmed that this is the build directory. Also, the build directory name gets an extra suffix in some modes (`_Ninja`, or `_<config>` when only one configuration is given). `BUILD.md` lists only `MSVC2022_64`.
+7. **Unverified claim in `AGENTS.md`.** `pip install clang-format` is said to work without root. It was not tried.
+
+### Open items (unchanged)
+
+- Compile and run GI-lite. Decide whether `global illumination` should default to `true`.
+- Fix findings 1 and 3 above before the next merge.
+- `BUILD.md` is in Russian only.
+
 ## 9. Branch-change procedure (`AGENTS.md`, section 10)
 
 New branch, fork and merge each update every place that names a branch: `AGENTS.md` section 9, this report, `registers/reports.md`, and the archived report folder. Generated registers are refreshed with `generate.py`.
