@@ -28,6 +28,7 @@ Use the directory registers. They are small, one per directory.
 | Search every file name | `grep -n "<name>" docs/agents/registers/FILES.md \| head` (about 190 KB, use `grep`, never read whole). |
 | Index of all registers | `docs/agents/REGISTERS.md` (short, safe to read). |
 | Earlier work on this branch | `docs/agents/REPORTS.md` (read the first 60 lines, then search). |
+| Questions the user has not answered | `docs/agents/OPEN_QUESTIONS.md`. Check it before you start a task that touches a listed topic. |
 | Name and status of the current branch | Section 9 of this file. |
 
 Example: to find where `mwrender/renderingmanager.cpp` is, open `tree/index.md`, then `tree/apps/index.md`, then `tree/apps/openmw/index.md`, then `tree/apps/openmw/mwrender/index.md`. Each step is a short file.
