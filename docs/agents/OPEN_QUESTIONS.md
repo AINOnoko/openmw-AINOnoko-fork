@@ -79,28 +79,21 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 - Why it matters: the setting is meant to be cheap enough to leave on. If it is not, the cost needs to be cut, for example with a compile-time switch.
 - To settle: build the branch, pick one scene (an interior and an exterior), and compare the frame time with `global illumination` set to `false` and `true`. Use the same camera position and the same settings otherwise.
 
-### Q16. Which OpenGL version does the engine require?
-
-- Answered from code (branch `AINO-render-init`):
-  - Desktop builds request no GL version. SDL creates the context with the driver's default (`components/sdlutil/sdlgraphicswindow.cpp`). The explicit version and ES profile are used only for Android and GL4ES builds.
-  - Most scene shaders are `#version 120` (GLSL 1.20, compatibility profile). About 40 files, including `compatibility/*`.
-  - Some shaders need `#version 330` (for example `lib/core/lighting_fragment.glsl`, `core/gui.*`, and the `omwfx` file `modern_graphics.omwfx`, `glsl_version = 330`).
-  - Compute shaders need GL 4.3 (`core/lighting/cluster.comp`, `core/lighting/cull.comp`, `core/ripples_simulate.comp`). The clustered-lighting path is off by default (`clustered lighting = false`, `files/settings-default.cfg`, line 490). `ripples.cpp` uses the ripples compute shader: whether that path is gated is not checked yet.
-- Remaining: the minimum for a default install is GL 2.1 or 3.0 compatibility, depending on what `ShaderVisitor` picks. Not checked.
-- Consequence for the design: the default renderer must still work on GLSL 1.20. A new layer can require GL 4.3 only as an optional path.
-
 ## Render architecture (branch `AINO-render-init`)
 
-### Q27. Texture-set heuristics: which defaults and which meanings?
-
-- Unknown: Morrowind has no metallic or roughness data. The converter uses roughness = 1 - gloss, roughness 0.8 when no gloss map exists, metallic 0, and treats the dark map as ambient occlusion. Dark maps may be lightmaps.
-- Unknown: whether the bump maps use the OpenGL or the DirectX normal convention. The converter copies them unchanged.
-- To settle: look at a few converted materials in the game (or a viewer) and compare with the current shader. Choose the defaults and the convention, then update `tools/texconv/texconv.py` and the feature document.
-- The user decides the defaults.
-
-- Decided (user): check the heuristics on real textures before keeping them. Needs the user's Morrowind data. Not done.
-
 ## Resolved
+
+### Q11
+
+Answer (user): the merge is not done now. After the documentation and planning stage, work moves to branch `AINO-render-dev`. Commit and release labels follow the readiness stage: `alpha`, `beta`, `rc`, `release`, `fix`. The branch is created when the planning stage is closed, not before.
+
+### Q16
+
+Answer (user): minimum OpenGL version for the default path during the transition is GL 4.3. Consequence: machines below GL 4.3 lose the GL default path. This must be stated in the release notes. The GL 2.1 fallback is not kept.
+
+### Q27
+
+Answer (user): normal maps use the OpenGL convention (Y up). The converter copies normals unchanged, as `texture-sets.md` already says. The remaining heuristics (roughness, metallic, AO) are still to be checked on real textures on the user's machine.
 
 ### Q7. Do the changed C++ files pass clang-format?
 

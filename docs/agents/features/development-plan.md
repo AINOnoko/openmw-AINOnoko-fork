@@ -195,12 +195,12 @@ This table lists all questions from `OPEN_QUESTIONS.md`. "Document" means the qu
 | Q6 `giUp` for every camera | Open | Machine | Check a rolled or pitched camera. |
 | Q8 Shaders compile | Open | Machine | Run `glslangValidator` on `gi.glsl` and the lighting files, or rely on the game build. |
 | Q9 Translate `BUILD.md` | Done | Document | This commit. |
-| Q11 Merge target | Open | User | See section 7. |
+| Q11 Merge target and branch | Resolved | User | Work moves to `AINO-render-dev` after planning, with labels alpha, beta, rc, release, fix. |
 | Q12 Large registers for the model | Open | Machine (model run) | Test task, measure tokens. |
 | Q13 `AGENTS.md` correct for the model | Open | Machine (model run) | Small task, check register use. |
 | Q15 GI cost per frame | Open | Machine | Measure frame time with GI off and on. |
-| Q16 Minimum GL version | Open | User | See section 7. |
-| Q27 Texture heuristics | Open | Machine + User | Check converted materials; the user chooses defaults and normal convention. |
+| Q16 Minimum GL version | Resolved | User | GL 4.3 for the default path during transition. |
+| Q27 Texture heuristics | Partly resolved | Machine | Normal convention: OpenGL (resolved). Roughness, metallic, AO defaults: check on real textures. |
 | Q17–Q26, Q28–Q31 | Resolved | Earlier commits | Recorded in `OPEN_QUESTIONS.md`. |
 
 No question is closed by a guess. A question that is "Machine" stays open until the result is in `REPORTS.md`.
@@ -224,15 +224,11 @@ Current heuristics are in `texture-sets.md`, section 3. They stay until checked 
 
 ---
 
-## 7. Decisions the user still has to make
+## 7. Decisions recorded from the user
 
-These are asked in the chat. The answers are recorded in `OPEN_QUESTIONS.md` as Resolved.
-
-- **Q11. Merge target and timing.** The merge is after S7 (parity), into the branch the user names.
-- **Q16. Minimum GL for the default path.** Needed for the GL path during the transition (Q19). The choice is in the chat.
-- **Q27. Texture defaults and normal convention.** Needed after the first converted materials are seen.
-
----
+- **Q11.** Planning stage closes first. Then work moves to `AINO-render-dev`. Labels: alpha, beta, rc, release, fix.
+- **Q16.** Default GL path needs GL 4.3. Machines below 4.3 lose the GL default path; the release notes must say so.
+- **Q27.** Normal maps: OpenGL convention. Other heuristics still need a check on real textures.
 
 ## 8. What happens next
 

@@ -92,3 +92,9 @@ See `AGENTS.md`, section 10.
 - `BUILD.md` translated into English (Q9). Commands, flags and file names are unchanged; the content was checked line by line against the Russian text.
 - New `docs/agents/features/development-plan.md`: stages S0–S8, module contracts (`rhi`, `framegraph`, `renderer`, `nifrender`, `sceneinput`, `uirender`, `packcheck`, `shaderc`, `texconv`), verification levels L1–L3, stage gates, a closure table for every open question, the Q5 design (shadow term in the vertex path).
 - Open after this stage: Q1, Q2, Q4, Q6, Q8, Q12, Q13, Q15, Q27 need the user's machine or model run; Q11 and Q16 need the user's decision.
+
+## Decisions recorded after planning
+
+- Q11: after planning, work moves to `AINO-render-dev`; labels alpha, beta, rc, release, fix. The branch is not created yet.
+- Q16: default GL path needs GL 4.3. Consequence: machines below 4.3 lose the GL default path.
+- Q27: normal maps use the OpenGL convention. Other texture heuristics still need a check on real textures.
