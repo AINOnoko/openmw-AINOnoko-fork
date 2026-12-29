@@ -10,5 +10,6 @@ Register of the features that this branch adds or changes. Each feature has its 
 | CSS-driven user interface on litehtml, replacing MyGUI | Proposed, not started | `docs/agents/features/css-ui.md` | `components/fontloader`, `components/myguiplatform`, `components/lua_ui`, `components/widgets`, `files/data/mygui/` |
 | Flow schemes for the planned render stack, UI, streaming and texture conversion (A1 to A9) | Design, not implemented (A9 implemented) | `docs/agents/features/algorithms.md` | `tools/texconv/texconv.py` (A9) |
 | Performance budgets (60 FPS, GTX 1660) and Unix-style tools (frametime, passtime, drawstat) | Design, not implemented | `docs/agents/features/performance-and-tools.md` | — |
+| Functional decomposition: 138 functions across 17 modules, with stage, inputs, outputs, failure cases and test level | Design | `docs/agents/features/functional-decomposition.md` | `tools/texconv/texconv.py` (13 functions exist) |
 
 Status values: `Planned`, `Architecture proposed`, `Implemented, not compiled`, `Built, not verified in game`, `Verified`, `Removed`.

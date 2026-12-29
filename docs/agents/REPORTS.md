@@ -153,3 +153,9 @@ See `AGENTS.md`, section 10.
 - Not checked: GL core versions of BPTC and RGTC; litehtml license and input features; Frostbite slides; NVIDIA's own NTC benchmarks; per-GPU BC coverage; all performance targets.
 - Q40 (user): --force for NTC compression; bypasses the converter device gate only, warns, marks output; runtime gate unchanged (texture-compression.md, 3a).
 - Q41 (user): NTC on GTX 1660 only in debug mode (texture-compression.md, 3b). Test steps written; the code is not written yet.
+
+## Functional decomposition
+
+- New `docs/agents/features/functional-decomposition.md`: 138 function IDs across 17 modules (rhi, framegraph, renderer, nifrender, sceneinput, uirender, ui-litehtml, textatlas, shaderc, packcheck, shaderpack, packsettings, texcomp, ktx2, texconv, ntc, engine-glue). Each row: ID, signature, inputs, output, failure cases, test level. 13 functions exist (texconv).
+- Traceability table maps each algorithm A1–A9 to its functions.
+- Six gaps listed (streaming budget, mesh and texture cache, shader cache I/O, frame timers, GPU culling, settings store) so they are not assumed to exist.
