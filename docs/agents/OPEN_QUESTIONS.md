@@ -80,6 +80,10 @@ Updated (user, this stage): the answer is decided inside the `openmw-default` pa
 
 ## Resolved
 
+### Q40. `--force` for NTC compression
+
+Answer (user): add `--force`, which forces NTC compression on any GPU. Recorded in `texture-compression.md`, section 3a. Scope as written there: the flag bypasses only the converter's device gate, prints a warning, marks the output as forced, and does not change the runtime gate. Open point for the user: whether `--force` should also allow the game to use the forced NTC files on unsupported GPUs (not decided; the current design says no).
+
 ### Q36. Minimum Vulkan version
 
 Answer (user): Vulkan 1.2 minimum. 1.3 features only when present. Recorded in `render-architecture.md`, section 2.1.

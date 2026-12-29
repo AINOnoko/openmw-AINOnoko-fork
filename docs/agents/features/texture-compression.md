@@ -48,6 +48,11 @@ The saving is about 6 to 8 times. This brings a 300-material cell from about 4.7
 
 Rules, from the user's decision:
 - **Compression** (`texconv --ntc load`) runs only when the device passes the gate. On any other GPU the option stops with an error and exit code 1. It does not fall back silently.
+- **`--force` (user request, this stage):** `texconv --ntc load --force` skips the device gate in the converter only. It writes NTC data on any GPU the NTC library can run on. Rules for `--force`:
+  - It bypasses only our device gate. The NTC library's own checks (driver, library version, Shader Model 6) still apply; if the library refuses, the material fails with exit code 1.
+  - It prints one warning per run to stderr, in the report format: `level: warning: message`, for example `warning: ntc: device gate bypassed by --force (GPU: <name>)`. It is never silent.
+  - The output is marked in `material.toml` (`ntc_forced = true`, the device name and driver), so a forced file can be told apart later.
+  - It does not change the runtime rule below. The game still uses NTC only on passing GPUs; a forced file on an unsupported GPU is written but not used there.
 - **Runtime:** the game uses NTC data only on a device that passes the gate. On all other devices it uses the BCn data in the same KTX2 set. This is why BCn is always written, even with `--ntc load`.
 - **Gate check:** NVIDIA vendor ID (0x10DE), and a device whitelist for the RTX 30 series and newer. The check uses the device name and the compute capability: RTX 30 consumer GPUs (3050 to 3090 Ti) are compute capability 8.6 [NVIDIA CUDA GPU table](https://developer.nvidia.com/cuda/gpus). A name alone is not enough. The gate also needs Vulkan 1.3 and a driver with Cooperative Vector support (570 or newer for Vulkan, per the SDK notes [NVIDIA SDK releases](https://github.com/NVIDIA-RTX/RTXNTC/releases)); a device that passes the RTX gate but lacks Vulkan 1.3 is refused for NTC.
 - "30 series and newer" is confirmed by the user: RTX 40 and RTX 50 are included.
@@ -70,6 +75,7 @@ New options:
 - `--quality fast|normal|best`
 - `--format ktx2|png` (default `ktx2`)
 - `--ntc load` (NTC, Inference on Load: writes NTC data next to the BCn KTX2 files; refuses to run unless the device passes the RTX 30+ gate, section 3a)
+- `--force` (only with `--ntc load`): skips the device gate in the converter, with a warning and a mark in `material.toml`; section 3a
 - `--max-size N` (existing)
 
 ## 5. Tests and acceptance
