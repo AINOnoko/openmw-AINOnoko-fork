@@ -111,3 +111,8 @@ See `AGENTS.md`, section 10.
 - Applied: pass pruning and depth pre-pass in `algorithms.md` A4 and A1; pipeline cache, specialization constants and submit rule in the performance doc; Vulkan 1.2 minimum as a proposal in `development-plan.md`, section 6.2a; MDI on the GL path in `render-architecture.md`.
 - Not applied, awaiting the user: principles 11–13 (silence, least surprise, clarity).
 - Not covered yet: litehtml, FreeType, Sodium and Iris internals, Photon.
+
+## Performance audit of the design
+
+- New `docs/agents/features/performance-audit.md`. Finding: the budgeted rows sum to 12.0 ms, but the passes listed in the design (depth pre-pass, cluster and cull compute, SSAO, SSR) have no budget. The Photon-like look has no quality presets. Uncompressed PNG textures without mipmaps are the largest VRAM risk (estimate: one cell with 300 materials at 512² takes about 4.7 GiB without compression). The CPU budget covers rendering only. The far LOD has no limit.
+- Recommended: quality presets, budget rows for every pass, block compression before S3, a total CPU budget. Decisions for the user are listed in section 8 of the audit.
