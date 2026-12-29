@@ -128,14 +128,14 @@ After every change, update `docs/agents/REPORTS.md`:
 - Human documents (`README*.md`, `BUILD.md`, `CONTRIBUTING.md`, `CODESTYLE.md`) keep their language.
 - Code comments and identifiers are in English.
 
-## 9. Current branch: `feature/global-illumination`
+## 9. Current branch: `AINO-render-init`
 
 This is the only place that names the current branch. Update it when the branch changes (section 10).
 
-- Done: GI-lite. Hemispheric ambient light and shadow-modulated ambient light. The shader library is `files/shaders/lib/light/gi.glsl`. Settings are in `files/settings-default.cfg` and in the in-game settings window (Lights tab). The C++ side is in `components/sceneutil/lightmanager.{hpp,cpp}` and `apps/openmw/mwrender/renderingmanager.cpp`.
-- Builds: `ninja -C build openmw` passes (reported by the branch author, `docs/agents/REPORTS.md`, section 17). Not checked in the game yet.
-- Fixed in this branch: `files/data/mygui/openmw_settings_window.layout` had a duplicate `name` attribute on `ScriptBox`, which made the file invalid XML. It already existed in `master`. The layout now parses.
-- Done: README in six UN languages (Russian main), build sections, `BUILD.md`.
+- Base: `feature/global-illumination` (archived; its report is in `docs/agents/feature/global-illumination/REPORTS.md`). It contains GI-lite, the README translations, the build docs and the agent materials.
+- Goal: a custom render stack for OpenMW, in three layers modelled on Minecraft mods: a Sodium-like renderer, an Iris-like shader-pack system that replaces `omwfx`, and Voxy-like distant objects.
+- Status: stage 1 (analysis and documentation). No code changes yet.
+- Builds: `ninja -C build openmw` passes (reported by the branch author, section 17 of `docs/agents/feature/global-illumination/REPORTS.md`). Not checked in the game yet. The sandbox cannot build OpenMW or run it on a GPU.
 - Details: `docs/agents/REPORTS.md`.
 
 ## 10. Branch changes: new branch, fork, merge

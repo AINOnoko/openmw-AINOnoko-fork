@@ -2,13 +2,13 @@
 
 Questions that are not settled yet. Each entry says what is unknown, why it matters, and what would settle it. When a question is answered, move it to the "Resolved" section with the answer and the commit that settled it. Do not delete it.
 
-Branch: `feature/global-illumination`. Details of the audit: `docs/agents/REPORTS.md`, section 10.
+Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the audit: `docs/agents/feature/global-illumination/REPORTS.md`, section 10.
 
 ## Blocking
 
 ### Q1. Does GI-lite work correctly in the game?
 
-- Known: the build passes (`ninja -C build openmw`, reported in `docs/agents/REPORTS.md`, section 17). Unknown: the GI effect and the settings window have not been checked in the game.
+- Known: the build passes (`ninja -C build openmw`, reported in `docs/agents/feature/global-illumination/REPORTS.md`, section 17). Unknown: the GI effect and the settings window have not been checked in the game.
 - Why it matters: the branch is not ready until the effect is seen on screen.
 - To settle: run the built game (instructions in `BUILD.md`). Check that the uniforms `giUp`, `giHemisphereStrength` and `giShadowStrength` are set, and the settings window opens.
 - Not possible in the current sandbox: the dependencies (OSG, Bullet, MyGUI, Boost, and others) are missing and there is no root access.
@@ -51,7 +51,7 @@ Branch: `feature/global-illumination`. Details of the audit: `docs/agents/REPORT
 
 ### Q8. Do the shaders compile?
 
-- Mostly settled: the build compiles the shaders (`docs/agents/REPORTS.md`, section 17). `glslangValidator` and `glslc` are not installed in the sandbox, so no separate check was run.
+- Mostly settled: the build compiles the shaders (`docs/agents/feature/global-illumination/REPORTS.md`, section 17). `glslangValidator` and `glslc` are not installed in the sandbox, so no separate check was run.
 - To settle: nothing more is needed unless a shader fails in the game. Otherwise validate `gi.glsl` and the two lighting files with `glslangValidator`.
 
 ## Documentation and process
@@ -64,7 +64,7 @@ Branch: `feature/global-illumination`. Details of the audit: `docs/agents/REPORT
 
 ### Q10. Which parts of the work go into this branch?
 
-- Current state: GI-lite, the README translations, the build instructions and the agent materials are all in `feature/global-illumination`. The user has allowed the README work to go into the current branch. The rule for other work is "new branch only after confirmation".
+- Current state: GI-lite, the README translations, the build instructions and the agent materials are all in the base branch (archived report: `docs/agents/feature/global-illumination/REPORTS.md`). The user has allowed the README work to go into the current branch. The rule for other work is "new branch only after confirmation".
 - To settle: the user decides whether to split the agent materials and build docs into their own branch before the merge.
 
 ### Q11. What is the merge target, and when?

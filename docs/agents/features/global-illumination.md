@@ -1,6 +1,6 @@
 # Feature: Global Illumination (GI-lite)
 
-Status: implemented in branch `feature/global-illumination`. The build passes (`ninja -C build openmw`, reported in `docs/agents/REPORTS.md`, section 17). Not checked in the game yet (see `docs/agents/OPEN_QUESTIONS.md`, Q1).
+Status: implemented in the base branch of `AINO-render-init` (archived report: `docs/agents/feature/global-illumination/REPORTS.md`). The build passes (`ninja -C build openmw`, section 17 of that report). Not checked in the game yet (see `docs/agents/OPEN_QUESTIONS.md`, Q1).
 
 ## 1. What it does
 

@@ -4,7 +4,8 @@ Branch reports. The report for the current branch is `docs/agents/REPORTS.md`. W
 
 | File | Purpose | When to load |
 |---|---|---|
-| `docs/agents/REPORTS.md` | Report for branch `feature/global-illumination`: commits, changes, decisions, open items. | When working in the branch and before a merge or fork. |
+| `docs/agents/REPORTS.md` | Report for branch `AINO-render-init`: goal, decisions, open items. | When working in the branch and before a merge or fork. |
+| `docs/agents/feature/global-illumination/REPORTS.md` | Archived report of branch `feature/global-illumination`: GI-lite, README, build docs, agent materials, audit, material MRT and post-processing. | When you need the history of that branch. |
 
 Archived reports in the `docs/agents/<branch-name>/` subdirectories are added to this register when they are moved there.
 

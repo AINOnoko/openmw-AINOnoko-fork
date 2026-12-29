@@ -28,7 +28,7 @@ OpenMW هو محرك ألعاب أدوار مفتوح المصدر بعالم م
 
 هذا فرع (fork) من مشروع [OpenMW](https://gitlab.com/OpenMW/openmw). بدأ المشروع الأصلي Nicolay Korslund عام 2008، ويطوّره فريق OpenMW. المؤلفون مدرجون في [AUTHORS.md](AUTHORS.md). الترخيص نفسه: GPLv3.
 
-توجد تعديلات هذا الفرع في الفرع `feature/global-illumination` ولم تُدمج بعد في `master`:
+توجد تعديلات هذا الفرع في الفرع `AINO-render-init` ولم تُدمج بعد في `master`:
 * GI-lite: إضاءة محيطية نصف كروية وتظليل الضوء المحيط (لم تُجمَّع أو تُختبر بعد)؛
 * README بست لغات رسمية للأمم المتحدة، وتعليمات البناء في [BUILD.md](BUILD.md)؛
 * ملفات لوكلاء الذكاء الاصطناعي: [AGENTS.md](AGENTS.md) و `docs/agents/`.

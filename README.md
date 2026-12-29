@@ -26,7 +26,7 @@ OpenMW — это open-source игровой движок для RPG с откр
 
 Это форк проекта [OpenMW](https://gitlab.com/OpenMW/openmw). Оригинальный проект основал Nicolay Korslund в 2008 году; его развивает команда OpenMW. Авторы перечислены в [AUTHORS.md](AUTHORS.md). Лицензия та же — GPLv3.
 
-Изменения форка находятся в ветке `feature/global-illumination` и пока не слиты в `master`:
+Изменения форка находятся в ветке `AINO-render-init` и пока не слиты в `master`:
 * GI-lite — гемисферное фоновое освещение и затенение фонового света (ещё не проверено сборкой);
 * README на шести языках ООН и инструкции сборки в [BUILD.md](BUILD.md);
 * файлы для ИИ-агентов: [AGENTS.md](AGENTS.md) и `docs/agents/`.

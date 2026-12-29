@@ -26,7 +26,7 @@ Fork
 
 Ceci est un fork du projet [OpenMW](https://gitlab.com/OpenMW/openmw). Le projet original a été fondé par Nicolay Korslund en 2008 et est développé par l'équipe OpenMW. Les auteurs sont listés dans [AUTHORS.md](AUTHORS.md). La licence est la même : GPLv3.
 
-Les modifications de ce fork se trouvent dans la branche `feature/global-illumination` et ne sont pas encore fusionnées dans `master` :
+Les modifications de ce fork se trouvent dans la branche `AINO-render-init` et ne sont pas encore fusionnées dans `master` :
 * GI-lite : éclairage ambiant hémisphérique et ombrage de la lumière ambiante (pas encore compilé ni testé) ;
 * README en six langues officielles de l'ONU, et instructions de compilation dans [BUILD.md](BUILD.md) ;
 * fichiers pour les agents IA : [AGENTS.md](AGENTS.md) et `docs/agents/`.

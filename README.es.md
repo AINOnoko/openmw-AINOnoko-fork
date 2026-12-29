@@ -26,7 +26,7 @@ Fork
 
 Esta es una bifurcación (fork) del proyecto [OpenMW](https://gitlab.com/OpenMW/openmw). El proyecto original fue iniciado por Nicolay Korslund en 2008 y lo desarrolla el equipo de OpenMW. Los autores aparecen en [AUTHORS.md](AUTHORS.md). La licencia es la misma: GPLv3.
 
-Los cambios de esta bifurcación están en la rama `feature/global-illumination` y todavía no se han fusionado en `master`:
+Los cambios de esta bifurcación están en la rama `AINO-render-init` y todavía no se han fusionado en `master`:
 * GI-lite: iluminación ambiental hemisférica y sombreado de la luz ambiental (aún no compilado ni probado);
 * README en los seis idiomas oficiales de la ONU, e instrucciones de compilación en [BUILD.md](BUILD.md);
 * archivos para agentes de IA: [AGENTS.md](AGENTS.md) y `docs/agents/`.
