@@ -91,9 +91,13 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 
 ### Q16. Which OpenGL version does the engine require?
 
-- Unknown: `README.md` and `BUILD.md` name no GL version. The compatibility shaders suggest a fixed-function-like path, but this is not confirmed.
-- Why it matters: it limits what the shader-pack and renderer layers may use (compute, SSBOs, UBO layout, MRT counts).
-- To settle: read the context-creation code in `components/sdlutil` and `apps/openmw` for the requested GL profile, and record the minimum version here.
+- Answered from code (branch `AINO-render-init`):
+  - Desktop builds request no GL version. SDL creates the context with the driver's default (`components/sdlutil/sdlgraphicswindow.cpp`). The explicit version and ES profile are used only for Android and GL4ES builds.
+  - Most scene shaders are `#version 120` (GLSL 1.20, compatibility profile). About 40 files, including `compatibility/*`.
+  - Some shaders need `#version 330` (for example `lib/core/lighting_fragment.glsl`, `core/gui.*`, and the `omwfx` file `modern_graphics.omwfx`, `glsl_version = 330`).
+  - Compute shaders need GL 4.3 (`core/lighting/cluster.comp`, `core/lighting/cull.comp`, `core/ripples_simulate.comp`). The clustered-lighting path is off by default (`clustered lighting = false`, `files/settings-default.cfg`, line 490). `ripples.cpp` uses the ripples compute shader: whether that path is gated is not checked yet.
+- Remaining: the minimum for a default install is GL 2.1 or 3.0 compatibility, depending on what `ShaderVisitor` picks. Not checked.
+- Consequence for the design: the default renderer must still work on GLSL 1.20. A new layer can require GL 4.3 only as an optional path.
 
 ### Q17. Does the renderer layer replace OSG's draw path or sit in front of it?
 
