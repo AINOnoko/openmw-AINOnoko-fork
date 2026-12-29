@@ -129,7 +129,7 @@ Example use, with no GUI:
 ./openmw --log-frames | passtime | head -5       # the five most costly passes
 rendercap --frame 1000 | drawstat | sort -k3 -n  # where the draws come from
 packcheck packs/photon && echo ok
-texconv --dry-run textures/ | grep -c ERROR
+texconv --in textures/ --out out/ --dry-run 2>&1 | grep -c '^error:'
 ```
 
 The first two tools are small. `frametime` and `passtime` can be written in `awk` or as short Python scripts in `tools/perf/`. The choice is made when the stage starts, and both forms must give the same output.

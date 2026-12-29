@@ -174,5 +174,20 @@ class TexconvTest(unittest.TestCase):
         self.assertNotIn("orm.png", text)
 
 
+
+    def test_base_from_mapping_gives_valid_toml(self):
+        # Regression (audit F-4): a 'base:' entry in the mapping wrote the key twice.
+        import tomllib
+        save(os.path.join(self.src, "rock.png"), (200, 100, 50, 255))
+        save(os.path.join(self.src, "other.png"), (90, 90, 90, 255))
+        mapping = os.path.join(self.tmp, "map.txt")
+        with open(mapping, "w", encoding="utf-8") as handle:
+            handle.write("rock = base:other.png\n")
+        texconv.convert(self.src, self.out, map_path=mapping)
+        with open(os.path.join(self.out, "rock", "material.toml"), "rb") as handle:
+            data = tomllib.load(handle)
+        self.assertEqual(data["sources"]["base"], "other.png")
+
+
 if __name__ == "__main__":
     unittest.main()

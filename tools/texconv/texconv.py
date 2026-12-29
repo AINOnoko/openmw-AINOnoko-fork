@@ -246,6 +246,8 @@ def write_manifest(path, material, base_path, slots, size, plan, written):
         f"base = {toml_string(os.path.basename(base_path))}",
     ]
     for role in sorted(slots):
+        if role == "base":  # already written above from base_path; a second key is invalid TOML
+            continue
         lines.append(f"{role} = {toml_string(os.path.basename(slots[role]))}")
     lines += ["", "[conversions]"]
     for role in sorted(plan):

@@ -31,7 +31,7 @@ Signatures are proposals. They become final when the module's stage starts; a ch
 | `packsettings` (settings tab from manifest) | S2b | C++ | 4 |
 | `texcomp` | S2a | C | 5 |
 | `ktx2` (writer and reader) | S2a | Python (writer), C++ (reader) | 7 |
-| `texconv` | exists, extended in S2a | Python | 17 (see 2.13) |
+| `texconv` | exists, extended in S2a | Python | 17 (see 2.15) |
 | `ntc` (debug path) | S2a / debug | C++ | 5 |
 | `engine-glue` (`openmw`) | S1–S7 | C++ | 6 |
 
@@ -257,7 +257,7 @@ Checks in L1: `kx.5` reads back what `kx.4` writes (round trip).
 | tx.16 | `run_texcomp(image, format, quality)` | S2a | calls `texcomp` by pipe; error on exit code 1 |
 | tx.17 | `ntc_gate(device_info, force)` | S2a | RTX 30+ check; `--force` bypass with warning (texture-compression 3a) |
 
-Existing tests: `test_texconv.py`, 16 tests, pass (commit `a8c3227e45`).
+Existing tests: `test_texconv.py`, 17 tests, pass (16 at commit `a8c3227e45`, plus one regression test).
 
 ### 2.16 `ntc` (debug path) (S2a and debug)
 

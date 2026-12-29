@@ -336,7 +336,7 @@ for each material:
 [ exit 0 if no errors, else 1 ]
 ```
 
-Checks already covered by `test_texconv.py` (16 tests): roles as separate files, opacity only when needed, roughness inversion, defaults, role files without base, dry run, downscaling, mapping file, unknown roles, unreadable base, manifest content.
+Checks already covered by `test_texconv.py` (17 tests, including the mapping-base TOML regression): roles as separate files, opacity only when needed, roughness inversion, defaults, role files without base, dry run, downscaling, mapping file, unknown roles, unreadable base, manifest content.
 
 ---
 
@@ -349,7 +349,7 @@ Checks already covered by `test_texconv.py` (16 tests): roles as separate files,
 | A3 Chunk streaming | `renderer`, loaders | `render-architecture.md` 2.8 |
 | A4 Frame graph | `framegraph` | `render-architecture.md` 2.2 |
 | A5 Sorting and batching | `renderer` | `render-architecture.md` 2.3 |
-| A6 Shader pack | shader-pack layer, `packcheck`, `shaderc` | `custom-render-stack.md` 2.4 |
+| A6 Shader pack | shader-pack layer, `packcheck`, `shaderc` | `shader-packs.md` |
 | A7 UI | `uirender`, controllers | `css-ui.md` |
 | A8 Settings | settings, `renderer`, windows | `OPEN_QUESTIONS.md` (Q5 and the GI settings) |
 | A9 Texture sets | `tools/texconv` | `texture-sets.md` |

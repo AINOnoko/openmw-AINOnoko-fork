@@ -143,11 +143,11 @@ Done after the algorithms document was written. Secondary copies are marked as s
 | TAA neighbourhood clamp, min/max of 3x3, YCoCg box | algorithms-and-math 8.2 | Confirmed | Karis 2014 slides (copy) |
 | Dual-filter bloom: 13-tap down, 9-tap tent up, Karis average | algorithms-and-math 8.3 | Confirmed (secondary) | Jimenez 2014 as cited in two write-ups |
 | Froxel integral `(S - S e^{-sigma_t D}) / sigma_t` | algorithms-and-math 9.2 | Confirmed (secondary read of slides) | Hillaire 2015 slides, via a blog summary |
-| Height-fog closed form | algorithms-and-math 9.1 | **Not checked** | — |
+| Height-fog closed form | algorithms-and-math 9.1 | Confirmed (see 5.2) | Inigo Quilez, "Fog" |
 | Cloud approach (Schneider 2015), SH irradiance weights (Ramamoorthi-Hanrahan 2001) | algorithms-and-math 9.3, 10 | Not checked | — |
 | NVIDIA Vulkan recommendations (submits, pipeline binds, pipeline cache, specialization constants) | references section 4 | Confirmed | NVIDIA technical blog "Vulkan Dos and Don'ts" |
 | Frostbite FrameGraph (GDC 2017) | references 6 | **Not verified** (slides not fetched; the 2015 volumetric paper is a different source) | — |
-| 6–8x texture compression ratio | earlier working notes | **Not supported**: block arithmetic gives 4x for BCn over RGBA8 | — |
+| 6–8x texture compression ratio | `texture-compression.md`, section 2 | **Corrected**: per role 4x (BC7, BC5) and 8x (BC4); set ratio 4–5x estimate; 6–8x is an upper bound, not measured | — |
 
 ### 5.1 Benchmarks and bandwidth (this stage)
 

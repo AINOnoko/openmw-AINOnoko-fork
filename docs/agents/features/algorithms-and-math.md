@@ -165,8 +165,8 @@ Morrowind does not provide roughness, metallic, height, subsurface, or porosity 
 | Role | Heuristic (proposal) | Check |
 |---|---|---|
 | roughness | `1 - gloss`, if a gloss map exists; otherwise `0.8` (the constant `DEFAULT_ROUGHNESS` in `texconv.py`, as in the code) | visual, per material class |
-| metallic | `0` by default; `1` only for names in the mapping file | list of matches |
-| ao | from the texture's own dark regions, only if the mapping says so; else `1` | visual |
+| metallic | `0.0` always (code: `DEFAULT_METALLIC`); no heuristic in the code yet, so there is nothing to check until one is designed | none |
+| ao | luminance of the dark map (suffix `_dk`) when present, no mapping needed; else `1.0` | visual |
 
 ## 8. Post-processing
 
@@ -275,7 +275,7 @@ Box filter in linear light (section 1). Normal maps: renormalise after averaging
 
 ### 11.4 Sizes and memory (arithmetic, not measurement)
 
-Per 1024 x 1024 texture with full mip chain (about 4/3 of base): uncompressed RGBA8 = 4 MiB base, about 5.3 MiB with mips. BC7 = 1 MiB base, about 1.33 MiB with mips. The reduction from BCn alone is 4x. The figure of 6–8x that appears in earlier working notes is not in `texture-compression.md`, and no source for it is recorded. It may come from removing channels (for example, packing four roles into one BC7 file), which is a different effect. Source for block sizes: section 11.1.
+Per 1024 x 1024 texture with full mip chain (about 4/3 of base): uncompressed RGBA8 = 4 MiB base, about 5.3 MiB with mips. BC7 = 1 MiB base, about 1.33 MiB with mips. The reduction from BCn alone is 4x per colour or normal role and 8x per one-channel role. The saving for a set is therefore between 4x and 8x and depends on the role mix. The figure "6 to 8 times" in `texture-compression.md` is an upper bound, not a measured ratio. Source for block sizes: section 11.1.
 
 ## 12. Verification results and open items
 
@@ -295,7 +295,7 @@ Checked in this step (secondary copies where noted; see `verification.md`):
 | 9 | Schneider 2015 cloud approach (9.3) | Confirmed: Perlin-Worley 128^3, Worley FBM 32^3, curl noise. Our plain-FBM proposal is simpler and is flagged as different. |
 | 10 | Ramamoorthi-Hanrahan 2001 SH weights (10) | Confirmed: A0 = pi, A1 = 2.094395, A2 = 0.785398. |
 | 11 | Mean-angle normal error, 3 degree threshold (11.2) | Proposal only. |
-| 12 | 6–8x compression ratio | Not in `texture-compression.md`; block arithmetic gives 4x for BCn. Do not quote 6–8x. |
+| 12 | 6–8x compression ratio | Corrected: the figure **is** in `texture-compression.md` (section 2, "about 6 to 8 times"). Per role it is 4x for BC7 and BC5 and 8x for BC4; the set ratio depends on the role mix. Arithmetic for the 12-role set gives about 5.6x (audit). The 6–8x figure is an overestimate unless measured. |
 
 Still open: item 11 (3 degree threshold) is a project proposal, not a source claim. Keep it as a target to measure.
 

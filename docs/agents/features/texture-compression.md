@@ -36,7 +36,7 @@ Size estimate (not measured), 512² material with mips, per material:
 | Uncompressed RGBA8, 12 roles | about 16 MiB |
 | BC7 and BC5 for colour and normals, BC4 for the rest | about 2 to 3 MiB |
 
-The saving is about 6 to 8 times. This brings a 300-material cell from about 4.7 GiB (uncompressed, `performance-audit.md`) to about 1 GiB (estimate). That is within the 3.5 GiB VRAM target.
+The saving depends on the role mix: 4x for colour and normal roles (BC7, BC5), 8x for one-channel roles (BC4). For a typical set it is about 4 to 5 times (estimate, not measured). This brings a 300-material cell from about 4.7 GiB (uncompressed, `performance-audit.md`) to about 1 GiB (estimate). That is within the 3.5 GiB VRAM target.
 
 ## 3. Container: KTX2 (decided by the user)
 

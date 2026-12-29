@@ -169,7 +169,7 @@ Each module is verified at three levels, in this order. A level is not skipped.
 | L2 | Module test program (`rhi-test`, graph tests, renderer tests with a list of items) | user's machine |
 | L3 | Game check: the stage's acceptance (section 1) on the user's data | user's machine |
 
-L1 for texconv already exists: 16 tests, all passing (`a8c3227e45`).
+L1 for texconv already exists: 17 tests, all passing (16 at `a8c3227e45`, plus the mapping-base TOML regression).
 
 ---
 
