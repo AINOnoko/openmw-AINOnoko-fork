@@ -159,3 +159,10 @@ See `AGENTS.md`, section 10.
 - New `docs/agents/features/functional-decomposition.md`: 138 function IDs across 17 modules (rhi, framegraph, renderer, nifrender, sceneinput, uirender, ui-litehtml, textatlas, shaderc, packcheck, shaderpack, packsettings, texcomp, ktx2, texconv, ntc, engine-glue). Each row: ID, signature, inputs, output, failure cases, test level. 13 functions exist (texconv).
 - Traceability table maps each algorithm A1–A9 to its functions.
 - Six gaps listed (streaming budget, mesh and texture cache, shader cache I/O, frame timers, GPU culling, settings store) so they are not assumed to exist.
+
+## Algorithms and mathematics
+
+- New `docs/agents/features/algorithms-and-math.md`: choice and formula per area (conventions, transforms, culling, LOD, sorting, clustered lights, PBR/GGX, normal maps, exposure, TAA, bloom, height fog, volumetric fog, clouds, GI, compression sizes).
+- Each entry is marked: source checked, known but not re-checked, or proposal. Only block sizes (BC4/5/7) are source-checked in this session.
+- Section 12 lists 12 items to verify against fetched sources before the matching stage starts.
+- Open point: the "6–8x" compression ratio is not in `texture-compression.md`; the block arithmetic gives 4x for BCn alone.

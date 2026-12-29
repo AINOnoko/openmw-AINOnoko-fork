@@ -11,5 +11,6 @@ Register of the features that this branch adds or changes. Each feature has its 
 | Flow schemes for the planned render stack, UI, streaming and texture conversion (A1 to A9) | Design, not implemented (A9 implemented) | `docs/agents/features/algorithms.md` | `tools/texconv/texconv.py` (A9) |
 | Performance budgets (60 FPS, GTX 1660) and Unix-style tools (frametime, passtime, drawstat) | Design, not implemented | `docs/agents/features/performance-and-tools.md` | — |
 | Functional decomposition: 138 functions across 17 modules, with stage, inputs, outputs, failure cases and test level | Design | `docs/agents/features/functional-decomposition.md` | `tools/texconv/texconv.py` (13 functions exist) |
+| Algorithms and mathematics: choice and formulas for culling, LOD, sorting, clustered lights, PBR, post-processing, fog, clouds, GI, compression; each entry marked checked, unchecked or proposal | Design | `docs/agents/features/algorithms-and-math.md` | none yet (formulas in `texconv.py` and planned shaders) |
 
 Status values: `Planned`, `Architecture proposed`, `Implemented, not compiled`, `Built, not verified in game`, `Verified`, `Removed`.
