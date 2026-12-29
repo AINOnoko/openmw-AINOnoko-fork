@@ -66,7 +66,7 @@ Each module has its own tests. A module that fails its test is fixed before anyt
 ### 2.1 RHI (`components/rhi/`)
 
 - A thin C++ layer over Vulkan: device, queue, swapchain, buffer, image, sampler, pipeline, descriptor set, command buffer, fence, semaphore.
-- Vulkan 1.2 minimum (decided by the user, this stage). Descriptor indexing (core in 1.2) and multiview (core in 1.1) are required. Vulkan 1.3 features (dynamic rendering, synchronization2) are used only when the device has them; the GTX 1660 driver support for 1.3 is experimental (`references.md`, section 7).
+- Vulkan 1.2 minimum (decided by the user, this stage). Descriptor indexing (core in 1.2) and multiview (core in 1.1) are required. Vulkan 1.3 features (dynamic rendering, synchronization2) are used only when the device has them; the GTX 1660 driver support for 1.3 is experimental (`references.md`, section 7). On Turing cards such as the GTX 1660, Vulkan 1.3 is not guaranteed; the code must run on 1.2 alone, and 1.3 paths are optional.
 - Memory through VulkanMemoryAllocator (VMA). Validation layers in debug builds.
 - No Vulkan type leaves the module. Callers use the module's own handles.
 - The window surface comes from SDL2 (`SDL_Vulkan_CreateSurface`, `components/sdlutil`).

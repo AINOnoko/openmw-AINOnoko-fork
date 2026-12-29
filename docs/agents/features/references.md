@@ -136,7 +136,7 @@ These are research tasks for the next pass. Until then, the corresponding parts 
 3. https://anki3d.org/resource-uniformity-bindless-access-in-vulkan/
 4. https://www.khronos.org/opengl/wiki/Bindless_Texture
 5. https://developer.download.nvidia.com/opengl/specs/GL_ARB_bindless_texture.txt
-6. Frostbite FrameGraph (GDC 2017): described in sources 7 and 8. The original slides were not fetched.
+6. Frostbite FrameGraph (GDC 2017): NOT VERIFIED. The original slides were not fetched and the link is not recorded. The statements that cite it are secondary (sources 7 and 8).
 23. https://github.com/acdemiralp/fg (an open-source frame graph; API example only).
 7. https://stoleckipawel.dev/posts/frame-graph-theory/
 8. https://logins.github.io/graphics/2021/05/31/RenderGraphs.html

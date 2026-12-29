@@ -46,6 +46,8 @@ The saving is about 6 to 8 times. This brings a 300-material cell from about 4.7
 
 ## 3a. NTC gate (RTX 30 series and newer)
 
+Decision of the user (Q35): the gate is RTX 30 and newer. This is a product rule, not a technical minimum. The NTC SDK's own minimums are lower for Load (Shader Model 6, Turing) and higher for Sample (Ada). The gate stays at RTX 30+ for release.
+
 Rules, from the user's decision:
 - **Compression** (`texconv --ntc load`) runs only when the device passes the gate. On any other GPU the option stops with an error and exit code 1. It does not fall back silently.
 - **`--force` (user request, this stage):** `texconv --ntc load --force` skips the device gate in the converter only. It writes NTC data on any GPU the NTC library can run on. Rules for `--force`:
