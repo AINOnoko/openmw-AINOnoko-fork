@@ -8,5 +8,6 @@ Register of the features that this branch adds or changes. Each feature has its 
 | Custom render stack: own renderer, shader packs, distant objects (Minecraft-mod analogues: Sodium, Iris, Voxy) | Architecture proposed (Vulkan, full replacement), not started | `docs/agents/features/custom-render-stack.md`, `docs/agents/features/render-architecture.md` | `apps/openmw/mwrender/postprocessor.cpp`, `components/fx/`, `components/shader/shadervisitor.cpp`, `components/sceneutil/lightmanager.cpp` |
 | Full PBR texture sets (one folder per material, one file per role, layout v2) with a converter from Morrowind-style textures | Layout v2, converter tested on generated images | `docs/agents/features/texture-sets.md` | `tools/texconv/texconv.py`, `tools/texconv/test_texconv.py` |
 | CSS-driven user interface on litehtml, replacing MyGUI | Proposed, not started | `docs/agents/features/css-ui.md` | `components/fontloader`, `components/myguiplatform`, `components/lua_ui`, `components/widgets`, `files/data/mygui/` |
+| Flow schemes for the planned render stack, UI, streaming and texture conversion (A1 to A9) | Design, not implemented (A9 implemented) | `docs/agents/features/algorithms.md` | `tools/texconv/texconv.py` (A9) |
 
 Status values: `Planned`, `Architecture proposed`, `Implemented, not compiled`, `Built, not verified in game`, `Verified`, `Removed`.

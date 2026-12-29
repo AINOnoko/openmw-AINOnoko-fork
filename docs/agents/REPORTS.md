@@ -81,3 +81,8 @@ See `AGENTS.md`, section 10.
 - Decided, not done: shadow term in the vertex path (Q5), translation of `BUILD.md` into English (Q9), tuning the GI strengths from screenshots (Q4), checking the texture heuristics on real Morrowind textures (Q27).
 - Checked: Q7. clang-format 14.0.6 passes on the changed C++ files. `shaders.hpp` was reformatted (one line wrapped).
 - Still open and not decidable here: Q1, Q2, Q8, Q15 (need a game build), Q6 (needs a camera test), Q12, Q13 (need the model to run), Q11 (merge target, later), Q16 (partly answered; the minimum GL version of a default install is unknown).
+
+## Flow schemes (design)
+
+- New document `docs/agents/features/algorithms.md`: nine flow schemes in plain text. A1 frame loop, A2 LOD selection with hysteresis, A3 chunk streaming, A4 frame graph build, A5 sorting and batching, A6 shader pack loading, A7 UI load, frame and input, A8 settings propagation, A9 texture conversion (implemented).
+- Every scheme names its owning module and the section of the architecture it follows. Text schemes were chosen so they read in any viewer.
