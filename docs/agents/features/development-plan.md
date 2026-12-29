@@ -23,7 +23,7 @@ Rule (principle 9 in `render-architecture.md`): a stage adds one capability. Not
 
 | Stage | Content | Output | Needs the user's machine |
 |---|---|---|---|
-| S0 | Documentation and architecture | this set of documents, registers | no |
+| S0 | Documentation and architecture: **closed** (threshold pass). Carry-over items are listed in `REPORTS.md`, "Threshold pass", and in `algorithms-and-math.md`, section 12 | this set of documents, registers | no |
 | S1 | `rhi` and `rhi-test` (M0) | window with a Vulkan clear, validation clean | yes (GPU, driver) |
 | S2 | `nifrender` and one mesh (M1) | one NIF drawn with one material | yes (Morrowind data) |
 | S2a | Texture compression: `texcomp`, KTX2 writer, `texconv` writes KTX2 (`texture-compression.md`) | compressed materials, sizes in `REPORTS.md` | partly (L2 and L3 on the user's machine) |

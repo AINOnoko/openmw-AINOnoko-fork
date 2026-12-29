@@ -186,3 +186,4 @@ See `AGENTS.md`, section 10.
 - Verified: height fog (Quilez), cloud approach (Schneider 2015: Perlin-Worley, Worley FBM, curl), SH weights (Ramamoorthi-Hanrahan). `algorithms-and-math.md` 9.1, 9.3, 10 now marked confirmed; the plain-FBM cloud proposal is flagged as simpler than the source.
 - Budget: default preset is Low until measured (Low 6.7 ms of 7.0 ms; Medium 7.5 ms). Rule written in `performance-and-tools.md`, A1.
 - Not done: S1 code, branch `AINO-render-dev`. S1 needs the user's machine for L2.
+- S0 closed (documentation). Carry-over, not blocking S1: Q32 (presets, measurement), Q1, Q2, Q4, Q6, Q8, Q12, Q13, Q15, Q27 (machine), the MDI bullet in `references.md` 4, Frostbite FrameGraph (`references` 6, unverified), the compression ratio (6–8× not supported).
