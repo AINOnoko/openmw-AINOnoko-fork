@@ -80,7 +80,7 @@ Each module has its own tests. A module that fails its test is fixed before anyt
 - The renderer does not parse NIF and does not know about cells, actors or the game.
 - CPU culling first. Sort by pipeline, then material, then depth. Batch by mesh buffer.
 - Instancing for groundcover and repeated statics.
-- Bindless textures or a texture array (**[decide]**, Q21).
+- Bindless textures (Vulkan, decided in Q21). The GL path has no bindless textures in core GL 4.3, so it uses texture arrays or atlases instead.
 - Lights: clustered lighting, compute from the start.
 
 ### 2.4 Shaders and packs (Iris analogue)

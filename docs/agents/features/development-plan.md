@@ -192,7 +192,7 @@ This table lists all questions from `OPEN_QUESTIONS.md`. "Document" means the qu
 | Q1 GI-lite works in the game | Open | Machine | Run the game, check uniforms and window (`BUILD.md`). |
 | Q2 Settings window valid | Open | Machine | Open Lights tab in the game. |
 | Q4 GI strengths | Open | Machine | Compare screenshots; the user chooses the final values. |
-| Q5 Shadow in vertex path | Design closed | Machine (compile) | Decision: add the shadow term to the vertex path (section 6.1). |
+| Q5 Shadow in vertex path | Decided, design open | Design + Machine | Decision: add the shadow term. Open: where the vertex-stage value comes from (section 6.1). |
 | Q6 `giUp` for every camera | Open | Machine | Check a rolled or pitched camera. |
 | Q8 Shaders compile | Open | Machine | Run `glslangValidator` on `gi.glsl` and the lighting files, or rely on the game build. |
 | Q9 Translate `BUILD.md` | Done | Document | This commit. |
@@ -214,16 +214,43 @@ No question is closed by a guess. A question that is "Machine" stays open until 
 
 Decision (user): add the shadow term to the vertex path.
 
-Design:
-- The vertex shader gets the same shadow input as the fragment shader, read from the same source (see `global-illumination.md`, section 4, data flow).
-- The formula is the same as in the per-pixel path, so an object gets the same light whichever path it uses.
-- Acceptance: the same object, lit by the vertex path and by the per-pixel path, shows the same shadow in the game (Machine).
+Facts from the code (checked in review):
+- `giShadowFactor(shadowing)` is called only in `lib/core/lighting_fragment_impl.glsl` (line 31). `lighting_vertex_impl.glsl` calls only `giHemisphereFactor` (line 29).
+- The `shadowing` value is a parameter of the fragment `doLighting` (line 18). The vertex `doLighting` has no such parameter. So the vertex path has no shadow value at all, and `global-illumination.md`, section 4, does not describe one.
+
+Design options, to be chosen before the code is written:
+- A. Compute a per-vertex sun visibility in the caller of the vertex `doLighting` (cheap; coarse for large triangles).
+- B. Pass the fragment's value through a varying from the vertex shader (not possible: the value is only known per fragment).
+- C. Sample the shadow map in the vertex shader (exact on the same texel, costs a texture fetch per vertex).
+
+Recommendation: A, because it costs nothing per fragment and matches the vertex path's purpose. This is a recommendation, not a decision; the choice goes to the user.
+
+Acceptance: the same object, lit by the vertex path and by the per-pixel path, shows the same shadow in the game (Machine).
 
 ### 6.2 Texture set defaults (Q27, pending the user)
 
 Current heuristics are in `texture-sets.md`, section 3. They stay until checked on real textures. The normal map convention (OpenGL or DirectX) is decided after the check. Until then, `normal` is copied unchanged, as the rule in `texture-sets.md` says.
 
 ---
+
+## 6.3 Non-goals (for this plan)
+
+- macOS (Q20).
+- HarfBuzz and complex text shaping (Q29).
+- Height and parallax mapping in the first renderer (Q31).
+- Impostors for distant objects (Q25).
+- Removing the GL path before Vulkan parity (Q19).
+
+## 6.4 Risks
+
+| Risk | Effect | Action |
+|---|---|---|
+| The GL default path has no bindless textures (GL 4.3 has no core equivalent of descriptor indexing) | The Q21 design does not apply to GL. | GL path uses texture arrays or atlases. Written into `render-architecture.md`, section 2.3. |
+| Q16 (GL 4.3) cuts off machines below 4.3 | Users on old hardware lose the default path. | Release notes; decision on a fallback is the user's. |
+| MyGUI removed (Q22) and litehtml does the layout | Layout cost and text width mismatch on every window. | Measure in S6; text width from the atlas (A7b in `algorithms.md`). |
+| Frame budget (`performance-and-tools.md`) is not met on a GTX 1660 | Late redesign of passes. | First measurement at S3 revises the budget; passes can be cut by the compile-time switch. |
+| Shader cache reused after a change in defines | Wrong shader runs. | Cache key includes defines and pack version, not only the source hash. |
+| texconv heuristics wrong on real textures (Q27) | Wrong materials in game. | Check on the user's data in S2. |
 
 ## 7. Decisions recorded from the user
 
@@ -234,6 +261,6 @@ Current heuristics are in `texture-sets.md`, section 3. They stay until checked 
 ## 8. What happens next
 
 1. S0 documentation is complete when the user accepts this plan.
-2. The user answers the open decisions in section 7.
+2. The user answers the open decisions in section 7 and chooses an option for Q5 (section 6.1).
 3. S1 starts on the user's machine: the agent writes `rhi` with L1 tests where possible, and the user runs `rhi-test`.
 4. The machine checks in section 5 are run by the user as each stage needs them. Results go to `REPORTS.md`.

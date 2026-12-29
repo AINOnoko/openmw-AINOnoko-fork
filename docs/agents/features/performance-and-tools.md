@@ -12,7 +12,7 @@ Two requirements from the user, treated as equal to image quality:
 
 ### A1. Frame budget at 60 FPS
 
-Frame time at 60 FPS is 16.67 ms. The budget is split as follows. These are targets to be measured on the reference machine. They are not measurements yet.
+Frame time at 60 FPS is 16.67 ms. CPU and GPU run in parallel (the GPU works on frame N while the CPU prepares frame N+1), so the two budgets are not added together. The budget is split as follows. These are targets to be measured on the reference machine. They are not measurements yet.
 
 | Part | Budget | Notes |
 |---|---|---|
@@ -56,7 +56,7 @@ GTX 1660 has 6 GB of VRAM (the common desktop version). Targets:
 | No allocation in the frame loop | all modules | Allocation spikes cause stutter. Buffers are reused. |
 | Staging buffers reused, not created each frame | `rhi` | Creating buffers is slow. |
 | Transient resources reused by lifetime | `framegraph` | Less VRAM for the post chain. |
-| Shader cache keyed by source hash | `shaderc` | Startup time and no recompile of unchanged shaders. |
+| Shader cache keyed by source hash, defines and pack version | `shaderc` | Startup time, and no stale shader after a define or pack change. |
 | GI kept to about ten ALU operations per fragment, no texture fetch | `gi.glsl` | Q15 measures it; the cost is written in `global-illumination.md`. |
 
 ### A4. How speed is measured
@@ -68,7 +68,7 @@ GTX 1660 has 6 GB of VRAM (the common desktop version). Targets:
 
 Gate for each stage from S3 on (`development-plan.md`, section 4):
 - median frame time within the budget of A1;
-- 99th percentile frame time at most 20 ms in a standard scene (an interior and an exterior, fixed camera path, both listed in the stage report);
+- 99th percentile frame time at most 20 ms in a standard scene during the transition (an interior and an exterior, fixed camera path, both listed in the stage report). The release target is 16.7 ms, the 60 FPS target. The gap between the two is deliberate and is closed before release;
 - no pass over its target without a note in `REPORTS.md`.
 
 ### A5. Current GI cost (Q15)
@@ -128,7 +128,7 @@ The first two tools are small. `frametime` and `passtime` can be written in `awk
 ### B4. What this means for the modules
 
 - The renderer writes its statistics as text records. It does not have a display, a graph or a viewer built in.
-- The engine option `--log-frames` is the only switch in the game. It sends the records of B1 to stdout or to a file.
+- A planned engine option `--log-frames` (not implemented yet) would be the only switch for this. It sends the records of B1 to stdout or to a file.
 - A module that needs debug output adds a record type, not a special print.
 
 ---

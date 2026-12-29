@@ -33,7 +33,7 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 - Why it matters: some objects may look different depending on which lighting path they use.
 - Options: leave it as it is and document it in the tooltip, or add a shadow term to the vertex path (it has no shadow input today).
 
-- Decided (user): add the shadow term to the vertex path. Needs a shadow input in the vertex shader. Not done: cannot compile here.
+- Decided (user): add the shadow term to the vertex path. Not done: cannot compile here. Gap found in review: `doLighting` in the vertex path (`lighting_vertex_impl.glsl`) has no `shadowing` parameter at all; the fragment path gets it from its caller. The source of the vertex value is not chosen yet (see `development-plan.md`, section 6.1).
 
 ### Q6. Is `giUp` correct for every camera?
 
@@ -84,7 +84,7 @@ Answer (user): the merge is not done now. After the documentation and planning s
 
 ### Q16
 
-Answer (user): minimum OpenGL version for the default path during the transition is GL 4.3. Consequence: machines below GL 4.3 lose the GL default path. This must be stated in the release notes. The GL 2.1 fallback is not kept.
+Answer (user): minimum OpenGL version for the default path during the transition is GL 4.3. Consequence (agent reading, to confirm with the user): machines below GL 4.3 lose the GL default path. The user did not say what happens to them; the release notes must state it. Nothing was decided about a GL 2.1 fallback.
 
 ### Q27
 
