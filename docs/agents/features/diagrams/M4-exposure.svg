@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="613" viewBox="0 0 1040 613" font-family="sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="42" font-size="16" font-weight="bold" fill="#111">M4. Auto exposure and tone mapping (section 8.1)</text>
+<path d="M 185.0,105.0 L 185.0,139.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,195.0 L 185.0,229.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,268.0 L 185.0,302.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 30.0,335.5 L 6.0,335.5 L 6.0,335.5 L 390.0,335.5" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="329.5" font-size="12" fill="#555">yes</text>
+<path d="M 30.0,335.5 L 6.0,335.5 L 6.0,335.5 L 720.0,335.5" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="329.5" font-size="12" fill="#555">no</text>
+<path d="M 515.0,355.0 L 515.0,379.0 L 185.0,379.0 L 185.0,403.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 845.0,355.0 L 845.0,379.0 L 185.0,379.0 L 185.0,403.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,459.0 L 185.0,493.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="60.0" y="66.0" width="250.0" height="39.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="91.0" font-size="13" text-anchor="middle" fill="#111">Downsampled HDR luminance buffer</text>
+<rect x="60.0" y="139.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="164.0" font-size="13" text-anchor="middle" fill="#111">Log average: L_avg =</text>
+<text x="185.0" y="181.0" font-size="13" text-anchor="middle" fill="#111">exp(mean(log(L + eps)))</text>
+<rect x="60.0" y="229.0" width="250.0" height="39.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="254.0" font-size="13" text-anchor="middle" fill="#111">Target exposure from L_avg</text>
+<polygon points="185.0,302.0 340.0,335.5 185.0,369.0 30.0,335.5" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="341.0" font-size="13" text-anchor="middle" fill="#111">Target brighter than current?</text>
+<rect x="390.0" y="316.0" width="250.0" height="39.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="515.0" y="341.0" font-size="13" text-anchor="middle" fill="#111">tau = 1.0 s (brighter)</text>
+<rect x="720.0" y="316.0" width="250.0" height="39.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="845.0" y="341.0" font-size="13" text-anchor="middle" fill="#111">tau = 0.3 s (darker)</text>
+<rect x="60.0" y="403.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="428.0" font-size="13" text-anchor="middle" fill="#111">E_t = E_{t-1} + (E_target -</text>
+<text x="185.0" y="445.0" font-size="13" text-anchor="middle" fill="#111">E_{t-1}) (1 - exp(-dt / tau))</text>
+<rect x="60.0" y="493.0" width="250.0" height="56.0" rx="28.0" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="185.0" y="518.0" font-size="13" text-anchor="middle" fill="#111">Apply exposure; fitted ACES curve;</text>
+<text x="185.0" y="535.0" font-size="13" text-anchor="middle" fill="#111">gamma</text>
+</svg>

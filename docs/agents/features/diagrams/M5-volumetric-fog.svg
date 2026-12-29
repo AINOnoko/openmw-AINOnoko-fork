@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="827" viewBox="0 0 410 827" font-family="sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="42" font-size="16" font-weight="bold" fill="#111">M5. Volumetric fog, froxel pass (section 9.2)</text>
+<path d="M 185.0,122.0 L 185.0,156.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,212.0 L 185.0,246.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,302.0 L 185.0,336.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,392.0 L 185.0,426.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,482.0 L 185.0,516.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,572.0 L 185.0,606.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 30.0,639.5 L 6.0,639.5 L 6.0,454.0 L 60.0,454.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="633.5" font-size="12" fill="#555">yes</text>
+<path d="M 185.0,673.0 L 185.0,707.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="690.0" font-size="12" fill="#555">no</text>
+<rect x="60.0" y="66.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="91.0" font-size="13" text-anchor="middle" fill="#111">Per froxel: density, emissive,</text>
+<text x="185.0" y="108.0" font-size="13" text-anchor="middle" fill="#111">phase g (Henyey-Greenstein)</text>
+<rect x="60.0" y="156.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="181.0" font-size="13" text-anchor="middle" fill="#111">Light each froxel: sun, local</text>
+<text x="185.0" y="198.0" font-size="13" text-anchor="middle" fill="#111">lights, ambient probe</text>
+<rect x="60.0" y="246.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="271.0" font-size="13" text-anchor="middle" fill="#111">Store scattering S and extinction</text>
+<text x="185.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">sigma_t per froxel</text>
+<rect x="60.0" y="336.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="361.0" font-size="13" text-anchor="middle" fill="#111">For each (x, y) column: T_acc = 1,</text>
+<text x="185.0" y="378.0" font-size="13" text-anchor="middle" fill="#111">S_acc = 0</text>
+<rect x="60.0" y="426.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="451.0" font-size="13" text-anchor="middle" fill="#111">Next slice front to back: T_slice</text>
+<text x="185.0" y="468.0" font-size="13" text-anchor="middle" fill="#111">= exp(-sigma_t dz)</text>
+<rect x="60.0" y="516.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="541.0" font-size="13" text-anchor="middle" fill="#111">S_acc += S T_acc (1 - T_slice) /</text>
+<text x="185.0" y="558.0" font-size="13" text-anchor="middle" fill="#111">sigma_t; T_acc *= T_slice</text>
+<polygon points="185.0,606.0 340.0,639.5 185.0,673.0 30.0,639.5" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="645.0" font-size="13" text-anchor="middle" fill="#111">More slices?</text>
+<rect x="60.0" y="707.0" width="250.0" height="56.0" rx="28.0" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="185.0" y="732.0" font-size="13" text-anchor="middle" fill="#111">Composite: scene colour x T_acc +</text>
+<text x="185.0" y="749.0" font-size="13" text-anchor="middle" fill="#111">S_acc, at each pixel's slice</text>
+</svg>

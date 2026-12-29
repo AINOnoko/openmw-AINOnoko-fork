@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="710" height="821" viewBox="0 0 710 821" font-family="sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="42" font-size="16" font-weight="bold" fill="#111">M6. Cloud layer raymarch (section 9.3)</text>
+<path d="M 185.0,105.0 L 185.0,139.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,195.0 L 185.0,229.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,296.0 L 185.0,330.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="313.0" font-size="12" fill="#555">yes</text>
+<path d="M 30.0,262.5 L 6.0,262.5 L 6.0,262.5 L 390.0,262.5" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="256.5" font-size="12" fill="#555">no</text>
+<path d="M 185.0,386.0 L 185.0,420.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,476.0 L 185.0,510.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,566.0 L 185.0,600.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 30.0,642.0 L 6.0,642.0 L 6.0,358.0 L 60.0,358.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="636.0" font-size="12" fill="#555">no</text>
+<path d="M 185.0,684.0 L 185.0,718.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="701.0" font-size="12" fill="#555">yes</text>
+<rect x="60.0" y="66.0" width="250.0" height="39.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="91.0" font-size="13" text-anchor="middle" fill="#111">Per pixel: view ray from camera</text>
+<rect x="60.0" y="139.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="164.0" font-size="13" text-anchor="middle" fill="#111">Intersect cloud slab (bottom and</text>
+<text x="185.0" y="181.0" font-size="13" text-anchor="middle" fill="#111">top altitude)</text>
+<polygon points="185.0,229.0 340.0,262.5 185.0,296.0 30.0,262.5" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="268.0" font-size="13" text-anchor="middle" fill="#111">Ray hits the slab?</text>
+<rect x="390.0" y="243.0" width="250.0" height="39.0" rx="19.5" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="515.0" y="268.0" font-size="13" text-anchor="middle" fill="#111">Sky colour only</text>
+<rect x="60.0" y="330.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="355.0" font-size="13" text-anchor="middle" fill="#111">Next step: 32 outside the layer, 8</text>
+<text x="185.0" y="372.0" font-size="13" text-anchor="middle" fill="#111">near it (proposal)</text>
+<rect x="60.0" y="420.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="445.0" font-size="13" text-anchor="middle" fill="#111">Sample density: base shape x</text>
+<text x="185.0" y="462.0" font-size="13" text-anchor="middle" fill="#111">height gradient, eroded by detail</text>
+<rect x="60.0" y="510.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="535.0" font-size="13" text-anchor="middle" fill="#111">Accumulate scattering (sun term)</text>
+<text x="185.0" y="552.0" font-size="13" text-anchor="middle" fill="#111">and transmittance</text>
+<polygon points="185.0,600.0 340.0,642.0 185.0,684.0 30.0,642.0" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="639.0" font-size="13" text-anchor="middle" fill="#111">Transmittance low or steps used</text>
+<text x="185.0" y="656.0" font-size="13" text-anchor="middle" fill="#111">up?</text>
+<rect x="60.0" y="718.0" width="250.0" height="39.0" rx="19.5" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="185.0" y="743.0" font-size="13" text-anchor="middle" fill="#111">Blend cloud over sky</text>
+</svg>

@@ -21,3 +21,20 @@ Regenerate: `python3 gen.py` (exit 0 on success; exit 1 if two boxes overlap).
 Layout rule: a loop back to an earlier step is drawn on the left side of the diagram. Decisions are diamonds with `yes` / `no` labels. Terminal steps (errors, exits) are rounded.
 
 Limit: the layout is checked for box overlaps by the script, not by eye. Edge crossings are possible in large diagrams; the text in `../algorithms.md` is the reference when they disagree.
+
+## Diagrams for the algorithms in `../algorithms-and-math.md` (M1–M10)
+
+| File | Algorithm (section of algorithms-and-math.md) |
+|---|---|
+| `M1-frustum-culling.svg` | Frustum culling (3) |
+| `M2-clustered-lights.svg` | Clustered light assignment (6.1) |
+| `M3-taa.svg` | Temporal anti-aliasing (8.2) |
+| `M4-exposure.svg` | Auto exposure and tone mapping (8.1) |
+| `M5-volumetric-fog.svg` | Volumetric fog froxel pass (9.2) |
+| `M6-cloud-raymarch.svg` | Cloud layer raymarch (9.3) |
+| `M7-probe-gi.svg` | Probe-based GI update (10) |
+| `M8-texture-format-choice.svg` | Texture format choice (texconv tx.15) |
+| `M9-ntc-compression-gate.svg` | NTC compression gate in texconv (texture-compression 3a) |
+| `M10-ntc-runtime-gate.svg` | NTC at runtime (texture-compression 3b) |
+
+The M-diagrams are in `diagrams_math.py`; `gen.py` imports them and writes all 21 files.

@@ -314,3 +314,9 @@ Still open: item 11 (3 degree threshold) is a project proposal, not a source cla
 | AA | TAA optional, off by default | MSAA | deferred with many lights; cost measured |
 | Colour space | linear light everywhere | sRGB blending | correct mips and lighting |
 | Normals | OpenGL convention, BC5 rebuild of z | three-channel | fewer bytes |
+
+---
+
+## Diagrams
+
+Flow diagrams for the algorithms in this document: `diagrams/M1-frustum-culling.svg` to `diagrams/M10-ntc-runtime-gate.svg` (index in `diagrams/README.md`).

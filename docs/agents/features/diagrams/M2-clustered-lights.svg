@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="710" height="737" viewBox="0 0 710 737" font-family="sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="42" font-size="16" font-weight="bold" fill="#111">M2. Clustered light assignment (section 6.1)</text>
+<path d="M 185.0,122.0 L 185.0,156.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,212.0 L 185.0,246.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,302.0 L 185.0,336.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,392.0 L 185.0,426.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,482.0 L 185.0,516.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 515.0,482.0 L 515.0,499.0 L 185.0,499.0 L 185.0,516.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 30.0,549.5 L 6.0,549.5 L 6.0,274.0 L 60.0,274.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="543.5" font-size="12" fill="#555">yes</text>
+<path d="M 185.0,583.0 L 185.0,617.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="600.0" font-size="12" fill="#555">no</text>
+<rect x="60.0" y="66.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="91.0" font-size="13" text-anchor="middle" fill="#111">Per frame: camera, near, far,</text>
+<text x="185.0" y="108.0" font-size="13" text-anchor="middle" fill="#111">light list</text>
+<rect x="60.0" y="156.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="181.0" font-size="13" text-anchor="middle" fill="#111">Depth slices: slice(z) = floor(N</text>
+<text x="185.0" y="198.0" font-size="13" text-anchor="middle" fill="#111">log(z/near) / log(far/near))</text>
+<rect x="60.0" y="246.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="271.0" font-size="13" text-anchor="middle" fill="#111">Next light: sphere or cone bounds</text>
+<text x="185.0" y="288.0" font-size="13" text-anchor="middle" fill="#111">in view space</text>
+<rect x="60.0" y="336.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="361.0" font-size="13" text-anchor="middle" fill="#111">Find clusters (tile x slice)</text>
+<text x="185.0" y="378.0" font-size="13" text-anchor="middle" fill="#111">overlapping the bounds</text>
+<rect x="60.0" y="426.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="451.0" font-size="13" text-anchor="middle" fill="#111">Append light index to each cluster</text>
+<text x="185.0" y="468.0" font-size="13" text-anchor="middle" fill="#111">list</text>
+<rect x="390.0" y="426.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="515.0" y="451.0" font-size="13" text-anchor="middle" fill="#111">Cluster full (32 lights): drop</text>
+<text x="515.0" y="468.0" font-size="13" text-anchor="middle" fill="#111">lowest-contribution light; warn</text>
+<polygon points="185.0,516.0 340.0,549.5 185.0,583.0 30.0,549.5" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="555.0" font-size="13" text-anchor="middle" fill="#111">More lights?</text>
+<rect x="60.0" y="617.0" width="250.0" height="56.0" rx="28.0" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="185.0" y="642.0" font-size="13" text-anchor="middle" fill="#111">Write cluster grid to GPU buffer</text>
+<text x="185.0" y="659.0" font-size="13" text-anchor="middle" fill="#111">(offset, count)</text>
+</svg>

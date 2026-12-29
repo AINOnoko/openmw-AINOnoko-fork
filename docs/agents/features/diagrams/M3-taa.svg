@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="710" height="737" viewBox="0 0 710 737" font-family="sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="42" font-size="16" font-weight="bold" fill="#111">M3. Temporal anti-aliasing (section 8.2)</text>
+<path d="M 185.0,122.0 L 185.0,156.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,212.0 L 185.0,246.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,330.0 L 185.0,364.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="347.0" font-size="12" fill="#555">yes</text>
+<path d="M 30.0,288.0 L 6.0,288.0 L 6.0,288.0 L 390.0,288.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="282.0" font-size="12" fill="#555">no</text>
+<path d="M 185.0,420.0 L 185.0,454.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,493.0 L 185.0,527.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,583.0 L 185.0,617.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="60.0" y="66.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="91.0" font-size="13" text-anchor="middle" fill="#111">Jittered projection (Halton 2,3</text>
+<text x="185.0" y="108.0" font-size="13" text-anchor="middle" fill="#111">sequence)</text>
+<rect x="60.0" y="156.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="181.0" font-size="13" text-anchor="middle" fill="#111">Reproject history with motion</text>
+<text x="185.0" y="198.0" font-size="13" text-anchor="middle" fill="#111">vectors</text>
+<polygon points="185.0,246.0 340.0,288.0 185.0,330.0 30.0,288.0" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="285.0" font-size="13" text-anchor="middle" fill="#111">Reprojected position inside the</text>
+<text x="185.0" y="302.0" font-size="13" text-anchor="middle" fill="#111">screen?</text>
+<rect x="390.0" y="268.5" width="250.0" height="39.0" rx="19.5" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="515.0" y="293.5" font-size="13" text-anchor="middle" fill="#111">Use current sample only</text>
+<rect x="60.0" y="364.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="389.0" font-size="13" text-anchor="middle" fill="#111">3x3 neighbourhood: min and max in</text>
+<text x="185.0" y="406.0" font-size="13" text-anchor="middle" fill="#111">a YCoCg box</text>
+<rect x="60.0" y="454.0" width="250.0" height="39.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="479.0" font-size="13" text-anchor="middle" fill="#111">Clamp history to the box</text>
+<rect x="60.0" y="527.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="552.0" font-size="13" text-anchor="middle" fill="#111">history' = lerp(clamped history,</text>
+<text x="185.0" y="569.0" font-size="13" text-anchor="middle" fill="#111">current, alpha about 0.1)</text>
+<rect x="60.0" y="617.0" width="250.0" height="56.0" rx="28.0" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="185.0" y="642.0" font-size="13" text-anchor="middle" fill="#111">Write history for next frame;</text>
+<text x="185.0" y="659.0" font-size="13" text-anchor="middle" fill="#111">output resolved colour</text>
+</svg>

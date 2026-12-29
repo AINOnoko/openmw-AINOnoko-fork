@@ -253,6 +253,10 @@ DIAGRAMS = {
 }
 
 
+from diagrams_math import MATH_DIAGRAMS  # noqa: E402  (algorithms-and-math, M1-M10)
+DIAGRAMS.update(MATH_DIAGRAMS)
+
+
 def main():
     bad = []
     for fname, (title, rows, edges) in DIAGRAMS.items():
