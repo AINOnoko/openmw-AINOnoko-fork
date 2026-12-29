@@ -145,3 +145,9 @@ See `AGENTS.md`, section 10.
 - Still open and not answerable here: Q1, Q2, Q4, Q6, Q8, Q12, Q13, Q15, Q27 (need the user's machine or a model run).
 - The RTX 30+ scope for NTC (includes RTX 40 and 50) is still unconfirmed.
 - NTC scope confirmed (user): RTX 30 series and newer, including RTX 40 and RTX 50.
+
+## Verification pass (sources for every decision)
+
+- New `docs/agents/features/verification.md`: each claim with a status (confirmed, corrected, partly, not checked, design) and its sources.
+- Corrected: NTC minimum (compression Turing; load SM6; GTX 1000 validated); NTC needs Vulkan 1.3 (added to the gate); NTC SDK version 0.10.1 beta; litehtml mouse API (`on_*` functions, not `findElementAt`); MyGUI Vulkan risk closed; stale MyGUI options in `render-architecture.md`; BC coverage wording.
+- Not checked: GL core versions of BPTC and RGTC; litehtml license and input features; Frostbite slides; NVIDIA's own NTC benchmarks; per-GPU BC coverage; all performance targets.

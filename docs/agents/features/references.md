@@ -47,7 +47,7 @@ Sources:
 - Multi-draw indirect (MDI) with GPU-written draw commands and a count buffer reduces CPU draw cost [12](https://docs.vulkan.org/samples/latest/samples/performance/multi_draw_indirect/README.html), [13](https://docs.vulkan.org/tutorial/latest/Advanced_Vulkan_Compute/07_GPU_Driven_Pipelines/04_multi_draw_indirect_mdi.html). The sample shows that culling can be done in compute and the result written into the indirect buffer; instance count 0 disables a draw [12](https://docs.vulkan.org/samples/latest/samples/performance/multi_draw_indirect/README.html).
 - NVIDIA recommends: fewer `vkQueueSubmit`, fewer `vkCmdBindPipeline`, group draws by shader, avoid tiny command buffers, create pipelines asynchronously, use a pipeline cache, use specialization constants instead of many shader permutations [14](https://developer.nvidia.com/blog/vulkan-dos-donts/).
 - NVIDIA's device-generated commands are a later option, with extra memory and an extra step [15](https://developer.nvidia.com/blog/new-vulkan-device-generated-commands/).
-- Multi-draw indirect is core in OpenGL 4.3 (from the GL specification, not fetched in this session).
+- Multi-draw indirect is core in OpenGL 4.3 (checked in `verification.md`: the Khronos wiki lists glMultiDrawElementsIndirect as core since 4.3 [14](https://www.khronos.org/opengl/wiki/Indirect_Drawing)).
 
 Comparison and changes:
 - **Change (A5):** the GL path can use multi-draw indirect, because GL 4.3 has it in core (Q16 is GL 4.3). This gives the GL path a batching route without bindless. Vulkan uses the same idea with `vkCmdDrawIndexedIndirectCount`.

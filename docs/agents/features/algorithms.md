@@ -224,7 +224,7 @@ Window load:
 ```
 [ read files/ui/<window>.html and the theme CSS ]
         |
-[ litehtml: document::createFromString(html, container) ]
+[ litehtml: document::createFromString(html, container)  (master CSS default argument; verified) ]
         |
 [ document->render(available width) ]
         |
@@ -252,7 +252,8 @@ Input:
 ```
 [ mouse or key event from the window ]
         |
-[ hit test: document->findElementAt(x, y) ]   (litehtml provides this)
+[ mouse event: document->on_mouse_over / on_lbutton_down / on_lbutton_up / on_lbutton_double_click / on_mouse_leave (litehtml; each returns bool = needs redraw, and calls redraw_box) ]
+        (verified against litehtml doc/using.md; findElementAt does not exist in litehtml)
         |
 < element found? >
     yes -> [ focus or activate it; controller handles the action ]

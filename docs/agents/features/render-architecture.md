@@ -58,7 +58,7 @@ Each row is one module. Its directory is a library with a header in `include/`, 
 | `packcheck` | Validate a shader pack manifest and its files, print errors as text. | none | command-line tool |
 | `nifrender` | Turn a NIF file into `RenderMesh` and `RenderItem` data. | `nif` (parser) | library |
 | `sceneinput` | Collect render items and lights from game objects into plain arrays. | `renderer`, game data | library |
-| `uirender` | Draw MyGUI output through the RHI. | `rhi`, MyGUI | library |
+| `uirender` | Draw litehtml output (boxes, text, images) through the RHI. MyGUI is removed (user decision). | `rhi`, litehtml, FreeType | library |
 | `openmw` (engine) | Glue: window, input, game loop, calls the modules above. | all | application |
 
 Each module has its own tests. A module that fails its test is fixed before anything above it changes.
@@ -103,7 +103,7 @@ Each module has its own tests. A module that fails its test is fixed before anyt
 
 ### 2.6 UI (`uirender`)
 
-- MyGUI supports pluggable render platforms. Write a Vulkan platform, or draw the UI in its own pass with a textured-quad pipeline (**[decide]**, Q22).
+- Decided (Q22, Q28): the UI is drawn in its own pass with a textured-quad pipeline. MyGUI is replaced by litehtml (`css-ui.md`). The old UI runs beside it until the transition ends.
 - Fonts and textures come from `components/fontloader` and `resource`. Unchanged.
 
 ### 2.7 Configuration and tools
@@ -165,7 +165,7 @@ Each milestone is checked on the user's build machine. The sandbox cannot run th
 3. **M2: a cell without effects.** Terrain, statics and actors with the forward path and basic lighting. No post-processing.
 4. **M3: lighting and shadows.** Clustered lights, sun shadows, the ambient and GI terms from `gi.glsl`.
 5. **M4: post chain.** Port `modern_graphics` as passes.
-6. **M5: UI.** MyGUI on Vulkan.
+6. **M5: UI.** litehtml UI on the new UI pass (MyGUI is not used).
 7. **M6: parity.** Water, sky, groundcover, animation, stereo, screenshots, and the rest of `mwrender`.
 8. **M7: distant objects** (Voxy analogue). Separate design note.
 
@@ -177,7 +177,7 @@ M0 to M2 are the first realistic goal. They prove the RHI and the scene path bef
 - **No test environment here.** No Vulkan headers, no GPU, no build dependencies. Validation and visuals come from the user's machine.
 - **Regressions.** Stereo, screenshots, water refraction, the transparent bin and the animation paths depend on OSG behaviour today.
 - **Mid-range target.** 1080p at 120 FPS (8.33 ms) leaves a very small budget (`performance-and-tools.md`, A1). Keep the first version simple: CPU culling, batching, no ray tracing.
-- **MyGUI.** Its Vulkan support must be checked before M5.
+- **MyGUI.** Checked (`verification.md`): MyGUI 3.5.2 has a Vulkan platform, but OpenMW builds against 3.4.3 and the decision is to replace MyGUI, so this is no longer a risk to the plan.
 - **Simplicity cost.** Small modules and text formats add a little overhead. Binary data stays binary on the hot path, and each text format is checked by a tool.
 
 ## 6. Decisions the user must make
@@ -185,7 +185,7 @@ M0 to M2 are the first realistic goal. They prove the RHI and the scene path bef
 - **Q19.** Keep the GL path as a fallback, or drop it when Vulkan is ready?
 - **Q20.** Is macOS a target? If yes, MoltenVK is required.
 - **Q21.** Bindless textures required, or a texture array?
-- **Q22.** MyGUI: write a Vulkan platform, or render the UI in a separate pass?
+- **Q22.** Resolved: separate UI pass, MyGUI replaced (see `OPEN_QUESTIONS.md`).
 - **Q23.** Which milestone starts first? Recommendation: M0 to M2.
 - **Q24.** Chunk grid: the existing cell grid (8192 units), or a separate grid? Recommendation: use the cell grid at level 0 and merge upward as a quadtree.
 - **Q25.** Far levels: simplified meshes built offline, or impostors (billboards) rendered at run time? Recommendation: simplified meshes first, impostors only if needed.
