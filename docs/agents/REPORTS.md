@@ -103,3 +103,11 @@ See `AGENTS.md`, section 10.
 
 - New `docs/agents/features/performance-and-tools.md`: frame budget 16.67 ms split CPU 6 ms / GPU 12 ms, per-pass GPU targets, VRAM target 3.5 GB of 6 GB on GTX 1660, measures and the reason for each, stage gate on median and 99th percentile, Unix rules for tools and log records, tool list (frametime, passtime, rendercap, drawstat, shaderc, packcheck, texconv).
 - Budgets are targets, not measurements. The first measurement on the reference GPU revises them.
+
+## Research pass: sources compared with our documents
+
+- New `docs/agents/features/references.md`: bindless (Vulkan 1.2 core, GL bindless is an extension), frame graph (pass pruning, aliasing), clustered shading (depth pre-pass), GPU-driven draws (MDI, core in GL 4.3), NVIDIA practice (pipeline cache, specialization constants), Unix rules versus our principles, Voxy (LOD transitions, far shadows, disk cache), GTX 1660 Vulkan status.
+- Correction: GTX 1660 is listed for Vulkan 1.3, but NVIDIA marks Turing experimental. The earlier claim "Vulkan 1.3 capable" is withdrawn in `performance-and-tools.md`.
+- Applied: pass pruning and depth pre-pass in `algorithms.md` A4 and A1; pipeline cache, specialization constants and submit rule in the performance doc; Vulkan 1.2 minimum as a proposal in `development-plan.md`, section 6.2a; MDI on the GL path in `render-architecture.md`.
+- Not applied, awaiting the user: principles 11–13 (silence, least surprise, clarity).
+- Not covered yet: litehtml, FreeType, Sodium and Iris internals, Photon.

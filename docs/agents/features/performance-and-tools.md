@@ -1,6 +1,6 @@
 # Performance budgets and Unix-style tools
 
-Status: design, branch `AINO-render-init`. Part of Stage 0. Target hardware and goal: `render-architecture.md`, section 0 and Q18 (mid-range PC, 1080p, 60 FPS). Reference GPU: GeForce GTX 1660 (OpenGL 4.6 and Vulkan 1.3 capable with a current driver, so GL 4.3 from Q16 is met).
+Status: design, branch `AINO-render-init`. Part of Stage 0. Target hardware and goal: `render-architecture.md`, section 0 and Q18 (mid-range PC, 1080p, 60 FPS). Reference GPU: GeForce GTX 1660. It supports OpenGL 4.6, so GL 4.3 from Q16 is met. Its Vulkan 1.3 support is listed by NVIDIA, but Turing is marked experimental in the driver notes (`references.md`, section 7). Every Vulkan result on this card is therefore measured, not assumed.
 
 Two requirements from the user, treated as equal to image quality:
 1. The renderer is optimised. Every stage has a measured budget.
@@ -58,6 +58,9 @@ GTX 1660 has 6 GB of VRAM (the common desktop version). Targets:
 | Transient resources reused by lifetime | `framegraph` | Less VRAM for the post chain. |
 | Shader cache keyed by source hash, defines and pack version | `shaderc` | Startup time, and no stale shader after a define or pack change. |
 | GI kept to about ten ALU operations per fragment, no texture fetch | `gi.glsl` | Q15 measures it; the cost is written in `global-illumination.md`. |
+| Pipeline cache on disk, pipelines created asynchronously | `rhi` | Avoids stalls on first use of a material (NVIDIA practice, `references.md`, section 4). |
+| Specialization constants instead of shader permutations | `shaderc`, shader packs | Fewer compiled variants to ship and to cache. |
+| One command buffer and one queue submit per frame to start with | `rhi`, `renderer` | Many small submits cost CPU time; measure before splitting. |
 
 ### A4. How speed is measured
 

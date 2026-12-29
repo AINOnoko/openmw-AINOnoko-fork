@@ -233,6 +233,12 @@ Current heuristics are in `texture-sets.md`, section 3. They stay until checked 
 
 ---
 
+## 6.2a Proposal: Vulkan minimum (decision for the user)
+
+`render-architecture.md`, 2.1 says Vulkan 1.3 core only. NVIDIA lists Turing (the reference GTX 1660) as experimental for Vulkan 1.3 (`references.md`, section 7). Descriptor indexing, which the bindless design needs, is core from Vulkan 1.2.
+
+Proposal: minimum Vulkan 1.2 with descriptor indexing required; Vulkan 1.3 features used only when present. This is a proposal, not decided. The user chooses.
+
 ## 6.3 Non-goals (for this plan)
 
 - macOS (Q20).

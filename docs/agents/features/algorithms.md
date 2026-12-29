@@ -19,6 +19,8 @@ Owner: `openmw` (engine glue). Runs once per frame.
         |
 [ select LOD per chunk (A2) ]
         |
+[ depth pre-pass: fills depth for the cluster grid and early-z (references.md, section 3) ]
+        |
 [ request and retire chunks (A3) ]
         |
 [ cull render items against the camera frustum (renderer) ]
@@ -120,6 +122,8 @@ Owner: `framegraph`. Each pass declares what it reads and writes; the graph is r
 
 ```
 [ collect passes enabled for this frame ]
+        |
+[ prune passes whose outputs no pass reads (list them in the log) ]
         |
 [ build the dependency graph: pass A -> pass B if B reads a resource A writes ]
         |
