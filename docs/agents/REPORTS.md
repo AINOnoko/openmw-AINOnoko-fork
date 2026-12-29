@@ -28,3 +28,10 @@ Stage 1 (this branch, analysis and documentation only): read the current rendere
 ## Procedure at merge or fork
 
 See `AGENTS.md`, section 10.
+
+## Stage 1: analysis (in progress)
+
+- New document: `docs/agents/features/custom-render-stack.md`. It maps the current post-processing (`omwfx`, `PostProcessor`, `PingPongCanvas`), the scene shaders and the light manager, and lists which parts of the Photon-like look exist in the base branch.
+- New open questions: Q16 (GL version), Q17 (renderer layer: replace OSG's draw path or sit in front of it), Q18 (target hardware and frame time).
+- Register updated: `docs/agents/registers/features.md`.
+- Nothing is built or run. The analysis reads the code only.

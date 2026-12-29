@@ -5,5 +5,6 @@ Register of the features that this branch adds or changes. Each feature has its 
 | Feature | Status | Document | Main files |
 |---|---|---|---|
 | Global Illumination (GI-lite): hemispherical ambient light and shadowed sun ambient | Built, not verified in game | `docs/agents/features/global-illumination.md` | `files/shaders/lib/light/gi.glsl`, `components/sceneutil/lightmanager.cpp`, `apps/openmw/mwrender/renderingmanager.cpp`, `components/settings/categories/shaders.hpp` |
+| Custom render stack: own renderer, shader packs, distant objects (Minecraft-mod analogues: Sodium, Iris, Voxy) | Planned, stage 1 (analysis) | `docs/agents/features/custom-render-stack.md` | `apps/openmw/mwrender/postprocessor.cpp`, `components/fx/`, `components/shader/shadervisitor.cpp`, `components/sceneutil/lightmanager.cpp` |
 
 Status values: `Planned`, `Implemented, not compiled`, `Built, not verified in game`, `Verified`, `Removed`.

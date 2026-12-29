@@ -89,6 +89,24 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 - Why it matters: the setting is meant to be cheap enough to leave on. If it is not, the cost needs to be cut, for example with a compile-time switch.
 - To settle: build the branch, pick one scene (an interior and an exterior), and compare the frame time with `global illumination` set to `false` and `true`. Use the same camera position and the same settings otherwise.
 
+### Q16. Which OpenGL version does the engine require?
+
+- Unknown: `README.md` and `BUILD.md` name no GL version. The compatibility shaders suggest a fixed-function-like path, but this is not confirmed.
+- Why it matters: it limits what the shader-pack and renderer layers may use (compute, SSBOs, UBO layout, MRT counts).
+- To settle: read the context-creation code in `components/sdlutil` and `apps/openmw` for the requested GL profile, and record the minimum version here.
+
+### Q17. Does the renderer layer replace OSG's draw path or sit in front of it?
+
+- Unknown: replacing OSG's state and draw path for each object class is a large change. Batching in front of OSG keeps more of the current code.
+- Why it matters: it decides the size of stage 3 in `docs/agents/features/custom-render-stack.md`, and how far the change reaches into `ShaderVisitor` and `LightManager`.
+- To settle: the user decides after reading the stage 1 analysis. Options: (a) keep OSG and add our own batching and sorting; (b) render selected object classes ourselves and leave the rest to OSG; (c) replace OSG's draw path for all classes.
+
+### Q18. What frame time and hardware are the targets?
+
+- Unknown: the Photon-like look has a cost, and no target is set. The GI cost (Q15) is not measured either.
+- Why it matters: the target sets which features are default and which are optional.
+- To settle: the user names the reference hardware (GPU, resolution) and the target frame time.
+
 ## Resolved
 
 (none yet)
