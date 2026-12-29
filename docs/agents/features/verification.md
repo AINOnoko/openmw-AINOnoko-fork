@@ -153,7 +153,7 @@ Done after the algorithms document was written. Secondary copies are marked as s
 
 | Claim | Where | Status | Source |
 |---|---|---|---|
-| GTX 1660 average about 68 FPS at 1080p Ultra in 2019 game tests | performance-audit 0.1 | Confirmed (games, not OpenMW) | PC Gamer GTX 1660 review; TechSpot 33-game test |
+| GTX 1660 average about 68 FPS at 1080p Ultra in 2019 game tests | performance-audit 0.1 | Confirmed (games, not OpenMW); the figure is from the TechSpot review, not PC Gamer's | TechSpot GTX 1660 review (mega benchmark) |
 | GTX 1660 memory: 6 GB GDDR5, 8 Gbps, 192-bit, 192 GB/s | performance-audit 0.1 | Confirmed (two sources; one review says GDDR6, wrong) | TechPowerUp GTX 1660 Super review; IGN |
 | OpenMW city frame rates 30–100 FPS; draw calls 5,000–10,000 in cities | performance-audit 0.1 | Reported by users, not measured by us | Reddit r/Morrowind (2025); r/OpenMW (2022); Nexus mod 58277 |
 | 120 FPS on GTX 1660 with OpenMW | performance-and-tools A1 | **No public data** | — |

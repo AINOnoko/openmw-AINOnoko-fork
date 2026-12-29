@@ -37,7 +37,7 @@ Required follow-up: measure the rows on GTX 1660 at the first milestone that has
 
 No public measurement exists for OpenMW on a GTX 1660 at 120 FPS, and no public measurement of this renderer exists (it is not written). What exists:
 
-- **GTX 1660 in games (2019 reviews, not OpenMW):** TechSpot's 33-game test and PC Gamer's review put the card at roughly 68 FPS average at 1080p Ultra and about 85 FPS at 1080p medium-class settings, with the GTX 1060 6GB about 12–15% behind. Source: TechSpot 33-game test; PC Gamer GTX 1660 review.
+- **GTX 1660 in games (2019 reviews, not OpenMW):** TechSpot's 33-game test gives about 68 FPS average at 1080p Ultra, and the GTX 1060 6GB is about 12–15% behind. PC Gamer's review calls 1080p medium "good" but gives no single average. Single games vary widely (for example 85 FPS in Star Wars Battlefront II). Source: TechSpot 33-game test; PC Gamer GTX 1660 review.
 - **Aggregate database (2026, one weak CPU):** 86 FPS average at 1080p Ultra over 87 games, with a Core2 Duo CPU that cuts FPS by half in the same tool. This says more about the CPU than the GPU, and says nothing about OpenMW.
 - **Memory bandwidth:** the plain GTX 1660 has 6 GB GDDR5 at 8 Gbps on a 192-bit bus, 192 GB/s (TechPowerUp, IGN). One spec block in the PC Gamer review says GDDR6; the two other sources say GDDR5. Use 192 GB/s.
 - **OpenMW user reports (Reddit, Nexus, 2022–2025):** 30–100 FPS depending on the city and the mods, with draw-call counts of 5,000–10,000 cited in a city. One user on a GTX 1080 saw 25–30 FPS in a dense city and about 60 elsewhere. The community attributes the drops to the scene graph and draw calls, not to the GPU's shading.
