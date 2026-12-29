@@ -20,16 +20,12 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 
 ## Design
 
-### Q3. Should `global illumination` default to `true`?
-
-- Current default: `false`, so the shader path does not change the image.
-- Why it matters: with `false` nobody sees GI-lite unless they turn it on.
-- To settle: decide after the visual check in Q1. The user decides.
-
 ### Q4. Are the default strengths right? (hemisphere 0.35, shadow 0.5)
 
 - Unknown: the values were chosen by reasoning, not by looking at scenes.
 - To settle: compare screenshots of interiors and exteriors at several values.
+
+- Decided (user): tune the strengths from screenshots. Needs a game build and scenes. Not done.
 
 ### Q5. Should vertex-lit objects get the shadow term too?
 
@@ -37,17 +33,14 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 - Why it matters: some objects may look different depending on which lighting path they use.
 - Options: leave it as it is and document it in the tooltip, or add a shadow term to the vertex path (it has no shadow input today).
 
+- Decided (user): add the shadow term to the vertex path. Needs a shadow input in the vertex shader. Not done: cannot compile here.
+
 ### Q6. Is `giUp` correct for every camera?
 
 - Current assumption: the view matrix has no scale, so the third row of the world-to-view matrix is the view-space direction of world up. This holds for an ordinary camera.
 - To settle: look at the sky/ground contrast in a scene with the camera rolled or pitched. If it looks wrong, normalise `giUp` in the C++ code.
 
 ## Code quality
-
-### Q7. Do the changed C++ files pass clang-format?
-
-- Unknown: the GI changes in `lightmanager.cpp`, `lightmanager.hpp`, `renderingmanager.cpp`, `settingswindow.cpp` and `shaders.hpp` were written by hand, and `clang-format` was not run.
-- To settle: run `clang-format --dry-run -Werror <file>` on each of them, or run `sh CI/check_clang_format.sh`. Fix the differences with `clang-format -i`.
 
 ### Q8. Do the shaders compile?
 
@@ -62,10 +55,7 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 - Options: keep Russian only, or translate into English first.
 - The user decides.
 
-### Q10. Which parts of the work go into this branch?
-
-- Current state: GI-lite, the README translations, the build instructions and the agent materials are all in the base branch (archived report: `docs/agents/feature/global-illumination/REPORTS.md`). The user has allowed the README work to go into the current branch. The rule for other work is "new branch only after confirmation".
-- To settle: the user decides whether to split the agent materials and build docs into their own branch before the merge.
+- Decided (user): translate `BUILD.md` into English. Not done yet.
 
 ### Q11. What is the merge target, and when?
 
@@ -101,51 +91,6 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 
 ## Render architecture (branch `AINO-render-init`)
 
-### Q19. Keep the GL path as a fallback, or drop it when Vulkan is ready?
-
-- Options: keep GL behind the RHI until Vulkan reaches parity, or remove GL when Vulkan ships.
-- Recommendation: keep GL until parity. Details: `docs/agents/features/render-architecture.md`, section 3.
-- The user decides.
-
-### Q20. Is macOS a target?
-
-- If yes, Vulkan runs there through MoltenVK, and the macOS build must be tested on a Mac.
-- The user decides.
-
-### Q21. Are bindless textures required?
-
-- Options: bindless (descriptor indexing) or a texture array.
-- Unknown: the mid-range GPU limits for each option. Measure on the user's hardware (Q18).
-
-### Q22. How is the UI rendered?
-
-- Options: write a Vulkan platform for MyGUI, or render the UI in its own pass.
-- Unknown: whether MyGUI's current platform interface fits Vulkan without changes. Check the MyGUI version in `CI/deps_versions.*` before deciding.
-
-### Q23. Which milestone starts first?
-
-- Recommendation: M0 to M2 (RHI and window, one mesh, one cell without effects) in one branch.
-- The user decides.
-
-### Q24. Chunk grid: the cell grid or a separate grid?
-
-- Options: use the existing cell grid (8192 units) at level 0 and merge upward as a quadtree, or define a separate chunk grid.
-- Recommendation: the cell grid at level 0. It matches how the game loads data and how `ObjectPaging` already works.
-- The user decides.
-
-### Q25. Far levels: simplified meshes or impostors?
-
-- Options: meshes simplified offline, or billboards (impostors) rendered at run time.
-- Recommendation: simplified meshes first. Impostors only if the simplified meshes are too costly at mid-range hardware (Q18).
-- Unknown: the cost of each on the user's machine. Measure in M7.
-- The user decides.
-
-### Q26. Is `viewing distance` kept?
-
-- Options: remove it as a setting and let the LOD range decide, or keep it as an upper bound.
-- Why it matters: it is in the user's settings window, and it sets fog and the far plane.
-- The user decides.
-
 ### Q27. Texture-set heuristics: which defaults and which meanings?
 
 - Unknown: Morrowind has no metallic or roughness data. The converter uses roughness = 1 - gloss, roughness 0.8 when no gloss map exists, metallic 0, and treats the dark map as ambient occlusion. Dark maps may be lightmaps.
@@ -153,33 +98,70 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 - To settle: look at a few converted materials in the game (or a viewer) and compare with the current shader. Choose the defaults and the convention, then update `tools/texconv/texconv.py` and the feature document.
 - The user decides the defaults.
 
-## Interface and textures (branch `AINO-render-init`)
-
-### Q28. Lua UI (`openmw.ui`): keep it for mods, or let it break?
-
-- Facts: `components/lua_ui` is built on MyGUI widgets. Mods depend on it through the Lua API.
-- Options: (a) keep the same API on the new UI, so existing mods still work; (b) break it in this version and publish a new API; (c) keep the MyGUI-based Lua UI until the new UI is complete.
-- Why it matters: decides how much work the UI rewrite is, and whether existing mods keep working.
-- The user decides.
-
-### Q29. Font stack for the new UI
-
-- Facts: `components/fontloader` uses MyGUI's TrueType resources. Replacing MyGUI requires our own text rendering.
-- Options: FreeType with our own glyph atlas (recommended), or FreeType plus HarfBuzz for complex scripts.
-- The user decides.
-
-### Q30. Pilot window
-
-- Recommendation: the settings window (large, self-contained, uses forms, sliders and tabs).
-- The user decides.
-
-### Q31. Which PBR roles are required in the first renderer?
-
-- Facts: `docs/agents/features/texture-sets.md`, layout v2. Roughness, metallic and ao always exist. Height, subsurface and porosity exist only when a mapping file provides them.
-- Unknown: whether the first renderer uses height (parallax or displacement). That decides whether height data is worth producing.
-- The user decides.
+- Decided (user): check the heuristics on real textures before keeping them. Needs the user's Morrowind data. Not done.
 
 ## Resolved
+
+### Q7. Do the changed C++ files pass clang-format?
+
+Answer (checked): clang-format 14.0.6 (the version in `CODESTYLE.md`). `lightmanager.{cpp,hpp}`, `renderingmanager.cpp` and `settingswindow.cpp` pass. `components/settings/categories/shaders.hpp` had one long line; it was wrapped with clang-format and now passes.
+
+### Q3
+
+Answer (user): keep `global illumination` default `false`.
+
+### Q10
+
+Answer (user): keep everything in `AINO-render-init`.
+
+### Q19
+
+Answer (user): drop GL when Vulkan is ready. Keep GL until then only as the working path (no new GL features). Record in `render-architecture.md`, section 3.
+
+### Q20
+
+Answer (user): no macOS target. Vulkan on Windows and Linux only.
+
+### Q21
+
+Answer (user): choose the more optimised option. Chosen: bindless textures (descriptor indexing, Vulkan 1.2 core). Reason: fewer descriptor-set switches across thousands of materials. Mid-range GPUs support it.
+
+### Q22
+
+Answer (user): UI drawn in its own pass, without MyGUI.
+
+### Q23
+
+Answer (user): milestones M0 to M2 first.
+
+### Q24
+
+Answer (user): chunk grid is the cell grid.
+
+### Q25
+
+Answer (user): simplified meshes for far levels, not impostors.
+
+### Q26
+
+Answer (user): remove `viewing distance` as a setting. The LOD range replaces it.
+
+### Q28
+
+Answer (user): run the new UI and the old one side by side until the transition is complete. The Lua API stays on the old UI until then.
+
+### Q29
+
+Answer (user): FreeType with our own glyph atlas. No HarfBuzz in this version.
+
+### Q30
+
+Answer (user): settings window is the pilot.
+
+### Q31
+
+Answer (user): no height (parallax) in the first renderer. Height is not extracted for now.
+
 
 ### Q17. Does the renderer layer replace OSG's draw path or sit in front of it?
 

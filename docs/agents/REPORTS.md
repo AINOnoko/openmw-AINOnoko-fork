@@ -74,3 +74,10 @@ See `AGENTS.md`, section 10.
 - UI: decided to use litehtml (BSD-3, C++17, no drawing or font library, no JavaScript) and to replace MyGUI for all windows. Specification: `docs/agents/features/css-ui.md`.
 - Facts found: 61 layouts, 166 source files include MyGUI headers, `components/fontloader` and the Lua UI (`components/lua_ui`) are built on MyGUI.
 - New open questions: Q28 (Lua UI API), Q29 (font stack), Q30 (pilot window), Q31 (PBR roles for the first renderer).
+
+## Walk through the open questions
+
+- Decided by the user (recorded in `docs/agents/OPEN_QUESTIONS.md`, section Resolved): GL dropped once Vulkan is ready; no macOS; bindless textures (chosen for optimisation); UI as a separate pass without MyGUI; M0 to M2 first; chunk grid equals the cell grid; simplified meshes for far levels; `viewing distance` removed; Lua UI runs side by side during the transition; FreeType without HarfBuzz; settings window as the pilot; no parallax in the first renderer; GI default stays `false`; everything stays in `AINO-render-init`.
+- Decided, not done: shadow term in the vertex path (Q5), translation of `BUILD.md` into English (Q9), tuning the GI strengths from screenshots (Q4), checking the texture heuristics on real Morrowind textures (Q27).
+- Checked: Q7. clang-format 14.0.6 passes on the changed C++ files. `shaders.hpp` was reformatted (one line wrapped).
+- Still open and not decidable here: Q1, Q2, Q8, Q15 (need a game build), Q6 (needs a camera test), Q12, Q13 (need the model to run), Q11 (merge target, later), Q16 (partly answered; the minimum GL version of a default install is unknown).

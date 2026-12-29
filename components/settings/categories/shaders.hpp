@@ -46,8 +46,8 @@ namespace Settings
         SettingValue<bool> mGlobalIllumination{ mIndex, "Shaders", "global illumination" };
         SettingValue<float> mGlobalIlluminationHemisphereStrength{ mIndex, "Shaders",
             "global illumination hemisphere strength", makeClampSanitizerFloat(0, 1) };
-        SettingValue<float> mGlobalIlluminationShadowStrength{ mIndex, "Shaders",
-            "global illumination shadow strength", makeClampSanitizerFloat(0, 1) };
+        SettingValue<float> mGlobalIlluminationShadowStrength{ mIndex, "Shaders", "global illumination shadow strength",
+            makeClampSanitizerFloat(0, 1) };
     };
 }
 
