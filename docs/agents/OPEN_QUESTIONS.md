@@ -153,6 +153,32 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 - To settle: look at a few converted materials in the game (or a viewer) and compare with the current shader. Choose the defaults and the convention, then update `tools/texconv/texconv.py` and the feature document.
 - The user decides the defaults.
 
+## Interface and textures (branch `AINO-render-init`)
+
+### Q28. Lua UI (`openmw.ui`): keep it for mods, or let it break?
+
+- Facts: `components/lua_ui` is built on MyGUI widgets. Mods depend on it through the Lua API.
+- Options: (a) keep the same API on the new UI, so existing mods still work; (b) break it in this version and publish a new API; (c) keep the MyGUI-based Lua UI until the new UI is complete.
+- Why it matters: decides how much work the UI rewrite is, and whether existing mods keep working.
+- The user decides.
+
+### Q29. Font stack for the new UI
+
+- Facts: `components/fontloader` uses MyGUI's TrueType resources. Replacing MyGUI requires our own text rendering.
+- Options: FreeType with our own glyph atlas (recommended), or FreeType plus HarfBuzz for complex scripts.
+- The user decides.
+
+### Q30. Pilot window
+
+- Recommendation: the settings window (large, self-contained, uses forms, sliders and tabs).
+- The user decides.
+
+### Q31. Which PBR roles are required in the first renderer?
+
+- Facts: `docs/agents/features/texture-sets.md`, layout v2. Roughness, metallic and ao always exist. Height, subsurface and porosity exist only when a mapping file provides them.
+- Unknown: whether the first renderer uses height (parallax or displacement). That decides whether height data is worth producing.
+- The user decides.
+
 ## Resolved
 
 ### Q17. Does the renderer layer replace OSG's draw path or sit in front of it?

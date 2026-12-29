@@ -66,3 +66,11 @@ See `AGENTS.md`, section 10.
 - Registers: `tools/` added to the tools category in `generate.py`, which previously had no rule for it.
 - Not checked: the normal-map convention (OpenGL or DirectX) against the shader; the roughness and metallic defaults; whether the dark map is an ambient-occlusion map. Open as Q27 in the feature document.
 - Not in v1: NIF-based slot mapping, block compression, mipmaps.
+
+## Full PBR texture set (v2) and CSS UI (proposal)
+
+- Texture layout is now v2: separate files, one per role (`albedo`, `opacity` only when the base is not opaque, `normal`, `roughness`, `metallic`, `ao`, `emissive`, and map-only `height`, `subsurface`, `porosity`). The packed `orm.png` of v1 is gone. Converter `tools/texconv` is at version 2 and passes 16 tests.
+- Converter: roughness, metallic and ao are always written, with defaults recorded in `material.toml`. Map-only roles come from the mapping file, never from a naming convention.
+- UI: decided to use litehtml (BSD-3, C++17, no drawing or font library, no JavaScript) and to replace MyGUI for all windows. Specification: `docs/agents/features/css-ui.md`.
+- Facts found: 61 layouts, 166 source files include MyGUI headers, `components/fontloader` and the Lua UI (`components/lua_ui`) are built on MyGUI.
+- New open questions: Q28 (Lua UI API), Q29 (font stack), Q30 (pilot window), Q31 (PBR roles for the first renderer).

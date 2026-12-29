@@ -12,7 +12,7 @@ import sys
 
 from PIL import Image
 
-TOOL_VERSION = "1"
+TOOL_VERSION = "2"
 
 # Source suffix for each role (v1 naming convention, section 4).
 SUFFIX = {
@@ -29,6 +29,10 @@ IMAGE_EXTENSIONS = (".tga", ".dds", ".png", ".jpg", ".jpeg", ".bmp")
 DEFAULT_ROUGHNESS = 0.8
 DEFAULT_METALLIC = 0.0
 DEFAULT_AO = 1.0
+
+# Roles that a mapping file may name but no naming convention produces.
+MAP_ONLY_ROLES = ("height", "subsurface", "porosity")
+ALL_ROLES = tuple(SUFFIX) + MAP_ONLY_ROLES + ("base",)
 
 
 class Report:
@@ -85,7 +89,7 @@ def read_map(path):
                 if ":" not in pair:
                     raise ValueError(f"{path}:{number}: bad pair '{pair}'")
                 role, file_name = pair.split(":", 1)
-                if role not in SUFFIX and role not in ("base",):
+                if role not in ALL_ROLES:
                     raise ValueError(f"{path}:{number}: unknown role '{role}'")
                 roles[role] = file_name
             mapping[name.strip().lower()] = roles
@@ -145,65 +149,68 @@ def build_material(material, sources, by_name, mapping, out_dir, max_size, dry_r
 
     size = clamp_size(base.size, max_size)
     base = fit(base, size)
-    plan = {"albedo": "copy RGBA from base"}
-    outputs = {}
+    alpha = base.getchannel("A")
+    plan = {"albedo": "RGB of base"}
+    outputs = {"albedo": base.convert("RGB")}
 
-    outputs["albedo"] = base
+    # opacity: the base alpha, only when the base is not fully opaque.
+    if alpha.getextrema()[0] < 255:
+        outputs["opacity"] = alpha
+        plan["opacity"] = "alpha of base"
 
     # normal: copy RGB from the bump map.
     if "normal" in slots:
         try:
-            normal = fit(load_rgba(slots["normal"]), size).convert("RGB")
-            outputs["normal"] = normal
+            outputs["normal"] = fit(load_rgba(slots["normal"]), size).convert("RGB")
             plan["normal"] = "copy RGB from " + os.path.basename(slots["normal"])
         except Exception as exc:
             report.warn(material, f"normal map unreadable, skipped: {exc}")
 
-    # orm: AO from dark, roughness from gloss, metallic constant.
-    ao = None
+    # roughness, metallic, ao: always written, defaults when the source is missing.
     rough = None
-    if "dark" in slots:
-        try:
-            ao = fit(load_rgba(slots["dark"]), size).convert("L")
-        except Exception as exc:
-            report.warn(material, f"dark map unreadable, default AO used: {exc}")
     if "gloss" in slots:
         try:
             gloss = fit(load_rgba(slots["gloss"]), size).convert("L")
             rough = gloss.point(lambda v: 255 - v)
         except Exception as exc:
             report.warn(material, f"gloss map unreadable, default roughness used: {exc}")
+    ao = None
+    if "dark" in slots:
+        try:
+            ao = fit(load_rgba(slots["dark"]), size).convert("L")
+        except Exception as exc:
+            report.warn(material, f"dark map unreadable, default AO used: {exc}")
 
-    ao_img = ao if ao is not None else Image.new("L", size, round(DEFAULT_AO * 255))
-    rough_img = rough if rough is not None else Image.new("L", size, round(DEFAULT_ROUGHNESS * 255))
-    metal_img = Image.new("L", size, round(DEFAULT_METALLIC * 255))
-    outputs["orm"] = Image.merge("RGB", (ao_img, rough_img, metal_img))
-    plan["orm"] = (
-        ("AO from dark" if ao is not None else "AO default 1.0")
-        + ", "
-        + ("roughness from gloss" if rough is not None else f"roughness default {DEFAULT_ROUGHNESS}")
-        + f", metallic default {DEFAULT_METALLIC}"
-    )
+    outputs["roughness"] = rough if rough is not None else Image.new("L", size, round(DEFAULT_ROUGHNESS * 255))
+    outputs["metallic"] = Image.new("L", size, round(DEFAULT_METALLIC * 255))
+    outputs["ao"] = ao if ao is not None else Image.new("L", size, round(DEFAULT_AO * 255))
+    plan["roughness"] = "1 - gloss" if rough is not None else f"default {DEFAULT_ROUGHNESS}"
+    plan["metallic"] = f"default {DEFAULT_METALLIC}"
+    plan["ao"] = "luminance of dark" if ao is not None else f"default {DEFAULT_AO}"
 
     # emissive, detail, decal: optional, one role each.
-    if "glow" in slots:
+    for role, source_role, mode, label in (
+        ("emissive", "glow", "RGB", "copy RGB from glow"),
+        ("detail", "detail", "L", "luminance of detail"),
+        ("decal", "decal", "RGBA", "copy RGBA from decal"),
+    ):
+        if source_role not in slots:
+            continue
         try:
-            outputs["emissive"] = fit(load_rgba(slots["glow"]), size).convert("RGB")
-            plan["emissive"] = "copy RGB from glow"
+            outputs[role] = fit(load_rgba(slots[source_role]), size).convert(mode)
+            plan[role] = label
         except Exception as exc:
-            report.warn(material, f"glow map unreadable, skipped: {exc}")
-    if "detail" in slots:
+            report.warn(material, f"{source_role} map unreadable, skipped: {exc}")
+
+    # height, subsurface, porosity: only from the mapping file, copied as luminance.
+    for role in MAP_ONLY_ROLES:
+        if role not in slots:
+            continue
         try:
-            outputs["detail"] = fit(load_rgba(slots["detail"]), size).convert("L")
-            plan["detail"] = "luminance of detail"
+            outputs[role] = fit(load_rgba(slots[role]), size).convert("L")
+            plan[role] = "luminance of mapped file"
         except Exception as exc:
-            report.warn(material, f"detail map unreadable, skipped: {exc}")
-    if "decal" in slots:
-        try:
-            outputs["decal"] = fit(load_rgba(slots["decal"]), size)
-            plan["decal"] = "copy RGBA from decal"
-        except Exception as exc:
-            report.warn(material, f"decal map unreadable, skipped: {exc}")
+            report.warn(material, f"{role} map unreadable, skipped: {exc}")
 
     target = os.path.join(out_dir, material)
     if dry_run:
