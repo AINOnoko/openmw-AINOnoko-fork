@@ -15,6 +15,8 @@ Stage 1 (this branch, analysis and documentation only): read the current rendere
 
 ## Decisions made by the user
 
+- Q17: full replacement of the render path, not a layer over OSG. Target API: Vulkan.
+- Q18: mid-range PC, 1080p, 60 FPS.
 - New branch from `feature/global-illumination`, name `AINO-render-init` (confirmed).
 - Do not use the built-in shader features of OpenMW: `omwfx` and the `modern_graphics` chain are to be replaced.
 - Target look: Photon-like, with full features (PBR, volumetric fog and clouds, global illumination, post-processing).
@@ -35,3 +37,11 @@ See `AGENTS.md`, section 10.
 - New open questions: Q16 (GL version), Q17 (renderer layer: replace OSG's draw path or sit in front of it), Q18 (target hardware and frame time).
 - Register updated: `docs/agents/registers/features.md`.
 - Nothing is built or run. The analysis reads the code only.
+
+## Stage 2: render architecture (proposal)
+
+- New document: `docs/agents/features/render-architecture.md`. Layers (RHI, frame graph, renderer, shader packs, scene and assets, UI), milestones M0 to M7, risks, and the decisions the user must make.
+- Q16 answered from code: desktop builds request no GL version; scene shaders are GLSL 1.20; some are 3.30; compute shaders (GL 4.3) are used only by the optional clustered lighting and the ripples path.
+- Measured in the code: 372 files include OSG headers; 8 files call `gl*` directly.
+- New open questions: Q19 (keep the GL fallback), Q20 (macOS and MoltenVK), Q21 (bindless textures), Q22 (MyGUI platform), Q23 (first milestone).
+- Nothing is implemented or built.

@@ -1,6 +1,6 @@
 # Feature: Custom render stack (stage 1 analysis)
 
-Status: planned. Branch `AINO-render-init`. Stage 1 is analysis and design only. No code is changed in this stage.
+Status: analysis done (stage 1). Architecture is in `docs/agents/features/render-architecture.md`. No code yet.
 
 ## 1. Goal
 
@@ -93,14 +93,9 @@ Taken from the base branch's report (`docs/agents/feature/global-illumination/RE
 - The base branch enables post-processing by default. A new stack must not change the look until the user has chosen the new default.
 - Performance is not measured. The target frame time is unknown (OPEN_QUESTIONS, Q18).
 
-## 6. Proposed order
+## 6. Order
 
-1. Stage 1 (this branch): analysis, this document, open questions.
-2. Stage 2: shader-pack layer on top of the current frame buffers. Behaviour unchanged until a pack is selected.
-3. Stage 3: renderer layer for the object classes, one class at a time, starting with sky and terrain.
-4. Stage 4: distant objects.
-
-Each stage gets its own design note in this directory and its own commit. Each one is checked on the user's build machine before the next starts.
+Superseded by the decisions in `docs/agents/features/render-architecture.md`: full replacement, Vulkan target, milestones M0 to M7. The earlier plan (a shader pack on top of the current frame buffers, then the renderer) is dropped.
 
 ## 7. Files
 

@@ -99,18 +99,40 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 - Remaining: the minimum for a default install is GL 2.1 or 3.0 compatibility, depending on what `ShaderVisitor` picks. Not checked.
 - Consequence for the design: the default renderer must still work on GLSL 1.20. A new layer can require GL 4.3 only as an optional path.
 
-### Q17. Does the renderer layer replace OSG's draw path or sit in front of it?
+## Render architecture (branch `AINO-render-init`)
 
-- Unknown: replacing OSG's state and draw path for each object class is a large change. Batching in front of OSG keeps more of the current code.
-- Why it matters: it decides the size of stage 3 in `docs/agents/features/custom-render-stack.md`, and how far the change reaches into `ShaderVisitor` and `LightManager`.
-- To settle: the user decides after reading the stage 1 analysis. Options: (a) keep OSG and add our own batching and sorting; (b) render selected object classes ourselves and leave the rest to OSG; (c) replace OSG's draw path for all classes.
+### Q19. Keep the GL path as a fallback, or drop it when Vulkan is ready?
 
-### Q18. What frame time and hardware are the targets?
+- Options: keep GL behind the RHI until Vulkan reaches parity, or remove GL when Vulkan ships.
+- Recommendation: keep GL until parity. Details: `docs/agents/features/render-architecture.md`, section 3.
+- The user decides.
 
-- Unknown: the Photon-like look has a cost, and no target is set. The GI cost (Q15) is not measured either.
-- Why it matters: the target sets which features are default and which are optional.
-- To settle: the user names the reference hardware (GPU, resolution) and the target frame time.
+### Q20. Is macOS a target?
+
+- If yes, Vulkan runs there through MoltenVK, and the macOS build must be tested on a Mac.
+- The user decides.
+
+### Q21. Are bindless textures required?
+
+- Options: bindless (descriptor indexing) or a texture array.
+- Unknown: the mid-range GPU limits for each option. Measure on the user's hardware (Q18).
+
+### Q22. How is the UI rendered?
+
+- Options: write a Vulkan platform for MyGUI, or render the UI in its own pass.
+- Unknown: whether MyGUI's current platform interface fits Vulkan without changes. Check the MyGUI version in `CI/deps_versions.*` before deciding.
+
+### Q23. Which milestone starts first?
+
+- Recommendation: M0 to M2 (RHI and window, one mesh, one cell without effects) in one branch.
+- The user decides.
 
 ## Resolved
 
-(none yet)
+### Q17. Does the renderer layer replace OSG's draw path or sit in front of it?
+
+- Answer (user): replace it. The renderer is to be Vulkan, and the whole rendering stack is rewritten, not only the post-processing. Details: `docs/agents/features/render-architecture.md`.
+
+### Q18. What frame time and hardware are the targets?
+
+- Answer (user): mid-range PC, 1080p, 60 FPS.
