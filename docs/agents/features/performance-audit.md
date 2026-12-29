@@ -33,6 +33,21 @@ Reading (estimate: the sums are the stated A1 costs, not measurements):
 
 Required follow-up: measure the rows on GTX 1660 at the first milestone that has them (S2 for shadows and opaque, S4 for clusters), then choose the presets. Q32 stays open until then.
 
+### 0.1 External reference points (checked in this step)
+
+No public measurement exists for OpenMW on a GTX 1660 at 120 FPS, and no public measurement of this renderer exists (it is not written). What exists:
+
+- **GTX 1660 in games (2019 reviews, not OpenMW):** TechSpot's 33-game test and PC Gamer's review put the card at roughly 68 FPS average at 1080p Ultra and about 85 FPS at 1080p medium-class settings, with the GTX 1060 6GB about 12–15% behind. Source: TechSpot 33-game test; PC Gamer GTX 1660 review.
+- **Aggregate database (2026, one weak CPU):** 86 FPS average at 1080p Ultra over 87 games, with a Core2 Duo CPU that cuts FPS by half in the same tool. This says more about the CPU than the GPU, and says nothing about OpenMW.
+- **Memory bandwidth:** the plain GTX 1660 has 6 GB GDDR5 at 8 Gbps on a 192-bit bus, 192 GB/s (TechPowerUp, IGN). One spec block in the PC Gamer review says GDDR6; the two other sources say GDDR5. Use 192 GB/s.
+- **OpenMW user reports (Reddit, Nexus, 2022–2025):** 30–100 FPS depending on the city and the mods, with draw-call counts of 5,000–10,000 cited in a city. One user on a GTX 1080 saw 25–30 FPS in a dense city and about 60 elsewhere. The community attributes the drops to the scene graph and draw calls, not to the GPU's shading.
+
+What this changes:
+
+- The GPU budget (7.0 ms) is not the first risk for OpenMW cities. The community reports point to draw calls and the CPU side (render thread 2.5 ms, game 5.0 ms). The GPU-side rows are unlikely to be the only limit.
+- Bandwidth at 192 GB/s makes texture compression (BCn) and reduced G-buffer traffic more important than in the 2019 reviews suggest. This supports the BCn plan.
+- No external number can replace the first measurement on the user's GTX 1660 (S2, `frametime` and `passtime`, A1). The 120 FPS target is still unmeasured.
+
 ## 1. Short answer (60 FPS version, history)
 
 Yes, the design as written puts the frame budget at risk, in three places:

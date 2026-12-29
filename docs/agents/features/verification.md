@@ -148,3 +148,12 @@ Done after the algorithms document was written. Secondary copies are marked as s
 | NVIDIA Vulkan recommendations (submits, pipeline binds, pipeline cache, specialization constants) | references section 4 | Confirmed | NVIDIA technical blog "Vulkan Dos and Don'ts" |
 | Frostbite FrameGraph (GDC 2017) | references 6 | **Not verified** (slides not fetched; the 2015 volumetric paper is a different source) | — |
 | 6–8x texture compression ratio | earlier working notes | **Not supported**: block arithmetic gives 4x for BCn over RGBA8 | — |
+
+### 5.1 Benchmarks and bandwidth (this stage)
+
+| Claim | Where | Status | Source |
+|---|---|---|---|
+| GTX 1660 average about 68 FPS at 1080p Ultra in 2019 game tests | performance-audit 0.1 | Confirmed (games, not OpenMW) | PC Gamer GTX 1660 review; TechSpot 33-game test |
+| GTX 1660 memory: 6 GB GDDR5, 8 Gbps, 192-bit, 192 GB/s | performance-audit 0.1 | Confirmed (two sources; one review says GDDR6, wrong) | TechPowerUp GTX 1660 Super review; IGN |
+| OpenMW city frame rates 30–100 FPS; draw calls 5,000–10,000 in cities | performance-audit 0.1 | Reported by users, not measured by us | Reddit r/Morrowind (2025); r/OpenMW (2022); Nexus mod 58277 |
+| 120 FPS on GTX 1660 with OpenMW | performance-and-tools A1 | **No public data** | — |
