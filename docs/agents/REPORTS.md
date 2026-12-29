@@ -123,3 +123,10 @@ See `AGENTS.md`, section 10.
 - New `docs/agents/features/texture-compression.md`: research with sources (BCn, NTC modes and costs, bc7e and bc7enc), decision per role (BC7, BC5, BC4), KTX2 container (proposal), `texcomp` plus `texconv` composition, tests and acceptance.
 - Target changed to 120 FPS on GTX 1660 (8.33 ms). The GPU rows in `performance-and-tools.md` sum to 7.5 ms against a 7.0 ms target. The default preset does not fit on paper; this is recorded as a known gap.
 - Plan: S2a (texture compression), S2b (pack base), S2c (`openmw-default` as a pack) added.
+
+## User decisions (this stage)
+
+- Q33: KTX2 container (`texture-compression.md`, section 3).
+- Q34: pack failure falls back to `none` with a notice (`shader-packs.md`, section 6).
+- Q35: NTC added to the converter in Inference on Load mode only; Inference on Sample stays out (`texture-compression.md`, section 6).
+- Q32: scope of 120 FPS by preset postponed until the first measurement on the GTX 1660.

@@ -38,10 +38,10 @@ Size estimate (not measured), 512² material with mips, per material:
 
 The saving is about 6 to 8 times. This brings a 300-material cell from about 4.7 GiB (uncompressed, `performance-audit.md`) to about 1 GiB (estimate). That is within the 3.5 GiB VRAM target.
 
-## 3. Container: KTX2 (proposal)
+## 3. Container: KTX2 (decided by the user)
 
 - One KTX2 file per role per material, with all mip levels. KTX2 is the Khronos container for GPU textures; it stores the Vulkan format and the mip chain, and its header can be read with plain tools.
-- The alternative is DDS. DDS works, but its BC7 header is less clear and the format is less standard in Vulkan tools. The proposal is KTX2. The user chooses (section 6).
+- The user chose KTX2 over DDS (this stage). DDS was the alternative: it works, but its BC7 header is less clear and the format is less standard in Vulkan tools.
 - No supercompression in API 1 (Zstandard or Basis). It can be added later as a container option without changing the layout.
 
 ## 4. Tool: `texcomp` and `texconv`
@@ -56,6 +56,7 @@ Unix composition (`render-architecture.md`, principle 4):
 New options:
 - `--quality fast|normal|best`
 - `--format ktx2|png` (default `ktx2`)
+- `--ntc load` (NTC, Inference on Load: NTC file in, BCn in KTX2 out; needs the NTC library and an SM6 GPU, decided by the user, Q35)
 - `--max-size N` (existing)
 
 ## 5. Tests and acceptance
@@ -65,14 +66,14 @@ New options:
 - L2 (user's machine): `vkGetPhysicalDeviceFormatProperties` reports the BC formats; the game loads a KTX2 texture; a validation run is clean.
 - L3 (game): VRAM use of one cell, before and after conversion, written to `REPORTS.md`.
 
-## 6. Decisions to confirm
+## 6. Decisions
 
-- Container: KTX2 (proposal) or DDS.
-- Opacity as a separate BC4 file (proposal) or folded into albedo alpha.
-- Neural compression: a research track after S7, not part of API 1. The reason is the 1660 cost and the beta status. The user confirms.
+- Container: KTX2 (decided by the user).
+- Neural compression (decided by the user): NTC is added to the converter now, as an option, in the mode **Inference on Load** only. This mode decodes NTC to BCn when the material is loaded, so the runtime path is the same as BC7/BC5/BC4 and there is no per-frame cost. Its gain is smaller disk size and less transfer over the bus, not less VRAM (`[3]`, `[5]` above). Inference on Sample, which saves VRAM but costs frame time, is not added; it stays a research item after S7.
+- Opacity as a separate BC4 file (proposal, not yet confirmed) or folded into albedo alpha. Still open, not yet recorded as a question.
 
 ## 7. Not in API 1
 
-- NTC (any mode).
+- NTC Inference on Sample (any mode other than Load).
 - Basis Universal and Zstandard supercompression.
 - Texture streaming by mip (planned for M7 with chunk streaming; the KTX2 layout already allows it).

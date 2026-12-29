@@ -78,6 +78,22 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 
 ## Resolved
 
+### Q32. Scope of the 120 FPS target by preset
+
+Answer (user): decision postponed until the first measurement on the GTX 1660. Until then 120 FPS is the target for the default preset, and no preset is proven to reach it. (See `performance-and-tools.md`, A1, and `performance-audit.md`.)
+
+### Q33. Container for compressed textures
+
+Answer (user): KTX2. Recorded in `texture-compression.md`, section 3.
+
+### Q34. What happens when a user pack fails to load
+
+Answer (user): fall back to `none` and show a notice in the settings window. Recorded in `shader-packs.md`, section 6.
+
+### Q35. Neural compression (NTC)
+
+Answer (user): add NTC now, as a converter option, in Inference on Load mode only. Inference on Sample is not added. Recorded in `texture-compression.md`, section 6.
+
 ### Q11
 
 Answer (user): the merge is not done now. After the documentation and planning stage, work moves to branch `AINO-render-dev`. Commit and release labels follow the readiness stage: `alpha`, `beta`, `rc`, `release`, `fix`. The branch is created when the planning stage is closed, not before.
