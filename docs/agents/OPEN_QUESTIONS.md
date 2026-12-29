@@ -80,6 +80,10 @@ Updated (user, this stage): the answer is decided inside the `openmw-default` pa
 
 ## Resolved
 
+### Q41. Can the game use NTC on the GTX 1660?
+
+Answer (user): yes, in debug mode, for testing. Recorded in `texture-compression.md`, section 3b: compiled only in debug builds, switched by `texture.ntc_debug` or `--ntc-debug`, visible in settings and logs, Inference on Load only. The release rule (RTX 30+) is unchanged.
+
 ### Q40. `--force` for NTC compression
 
 Answer (user): add `--force`, which forces NTC compression on any GPU. Recorded in `texture-compression.md`, section 3a. Scope as written there: the flag bypasses only the converter's device gate, prints a warning, marks the output as forced, and does not change the runtime gate. Open point for the user: whether `--force` should also allow the game to use the forced NTC files on unsupported GPUs (not decided; the current design says no).

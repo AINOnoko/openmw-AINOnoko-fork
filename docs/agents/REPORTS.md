@@ -152,3 +152,4 @@ See `AGENTS.md`, section 10.
 - Corrected: NTC minimum (compression Turing; load SM6; GTX 1000 validated); NTC needs Vulkan 1.3 (added to the gate); NTC SDK version 0.10.1 beta; litehtml mouse API (`on_*` functions, not `findElementAt`); MyGUI Vulkan risk closed; stale MyGUI options in `render-architecture.md`; BC coverage wording.
 - Not checked: GL core versions of BPTC and RGTC; litehtml license and input features; Frostbite slides; NVIDIA's own NTC benchmarks; per-GPU BC coverage; all performance targets.
 - Q40 (user): --force for NTC compression; bypasses the converter device gate only, warns, marks output; runtime gate unchanged (texture-compression.md, 3a).
+- Q41 (user): NTC on GTX 1660 only in debug mode (texture-compression.md, 3b). Test steps written; the code is not written yet.

@@ -52,7 +52,7 @@ Rules, from the user's decision:
   - It bypasses only our device gate. The NTC library's own checks (driver, library version, Shader Model 6) still apply; if the library refuses, the material fails with exit code 1.
   - It prints one warning per run to stderr, in the report format: `level: warning: message`, for example `warning: ntc: device gate bypassed by --force (GPU: <name>)`. It is never silent.
   - The output is marked in `material.toml` (`ntc_forced = true`, the device name and driver), so a forced file can be told apart later.
-  - It does not change the runtime rule below. The game still uses NTC only on passing GPUs; a forced file on an unsupported GPU is written but not used there.
+  - It does not change the runtime rule below. The game still uses NTC only on passing GPUs; a forced file on an unsupported GPU is written but not used there, except in the debug mode of section 3b.
 - **Runtime:** the game uses NTC data only on a device that passes the gate. On all other devices it uses the BCn data in the same KTX2 set. This is why BCn is always written, even with `--ntc load`.
 - **Gate check:** NVIDIA vendor ID (0x10DE), and a device whitelist for the RTX 30 series and newer. The check uses the device name and the compute capability: RTX 30 consumer GPUs (3050 to 3090 Ti) are compute capability 8.6 [NVIDIA CUDA GPU table](https://developer.nvidia.com/cuda/gpus). A name alone is not enough. The gate also needs Vulkan 1.3 and a driver with Cooperative Vector support (570 or newer for Vulkan, per the SDK notes [NVIDIA SDK releases](https://github.com/NVIDIA-RTX/RTXNTC/releases)); a device that passes the RTX gate but lacks Vulkan 1.3 is refused for NTC.
 - "30 series and newer" is confirmed by the user: RTX 40 and RTX 50 are included.
@@ -61,6 +61,29 @@ What the gate means in practice:
 - In **Inference on Load** mode the game's runtime texture is BCn in both cases. NTC saves **disk and download size and bus transfer**, not VRAM. The gate limits who gets the smaller files, not the speed. This is the consequence of the mode; it is the user's decision to keep it.
 - The reference card for performance (GTX 1660, compute capability 7.5, no Tensor Cores [GTX 1660 overview](https://gpu101.com/nvidia-geforce-gtx-1660-turing-without-ray-tracing/)) is not an RTX 30 card. It cannot test the NTC path. The NTC test (L2 and L3 in section 5) needs an RTX 30 or newer machine.
 - The NTC library requires its own version and driver (see the release notes above); the exact versions are checked in S2a.
+
+## 3b. NTC debug mode (test on the GTX 1660)
+
+User request (this stage): the GTX 1660 must be able to run NTC for testing, in debug mode only.
+
+Design:
+- **Build:** the mode is compiled only in debug builds (`RelWithDebInfo` and `Release` do not contain it). A release build cannot turn it on.
+- **Switch:** a debug setting `texture.ntc_debug = true` (or the command-line flag `--ntc-debug`, debug builds only). Default `false`.
+- **Effect:** the runtime uses NTC data on any GPU that the NTC library can run on (Shader Model 6 and Vulkan 1.3 at minimum), including the GTX 1660. The RTX 30+ rule applies only outside the debug mode.
+- **Visibility:** while active, the settings window shows `NTC debug: active on <GPU>`, and the log has one line per material: `ntc=debug material=<id> gpu=<name> driver=<version>`. No silent use.
+- **Scope:** Inference on Load only. Inference on Sample is not part of the debug mode.
+- **Off-switch:** turning the setting off restores the BCn data without a restart if the material set allows it (A8 applies: between frames). Otherwise it says "restart required".
+
+Test on the GTX 1660 (the user's machine), to be run after the code exists:
+1. Build a debug build with the mode (`cmake` debug configuration, see `BUILD.md`).
+2. Convert a test set with `texconv --ntc load --force`. Keep the warnings.
+3. Start the game with `--ntc-debug`. Load one interior and one exterior cell.
+4. Record, in `REPORTS.md`: whether the NTC library starts; the number of materials decoded; VRAM with `texture.ntc_debug` on and off; frame time (`frametime`, `performance-and-tools.md`, B2) on and off, for the same camera path; any validation-layer errors.
+5. Expected results, not promised: decoding works on the GTX 1660 if its Vulkan 1.3 driver path is usable (it is listed as experimental, `verification.md`). If not, the test records the failure and the reason; that is a result too.
+
+Limits:
+- The debug mode says nothing about release behaviour on a GTX 1660. Any release decision needs a separate review.
+- Image quality of NTC on the 1660 is checked by eye and by the PSNR test of section 5, not by NVIDIA's numbers.
 
 ## 4. Tool: `texcomp` and `texconv`
 
