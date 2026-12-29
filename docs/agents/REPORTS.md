@@ -50,3 +50,10 @@ See `AGENTS.md`, section 10.
 
 - The user asked for modularity and simplicity in the Unix way. The principles are section 0 of `docs/agents/features/render-architecture.md`: one job per module, narrow interfaces, text at the edges and binary inside, small tools that compose, no hidden global state, each layer testable alone, replace rather than patch.
 - Modules and their test programs are listed in section 2 of the same document. Offline tools (`shaderc`, `packcheck`) are separate executables.
+
+## Chunks and dynamic LOD (proposal)
+
+- Requested by the user: replace the draw-distance cutoff with chunks that carry dynamic LOD.
+- Found in code: terrain already has a quadtree LOD (`components/terrain`), and objects already have chunks (`apps/openmw/mwrender/objectpaging.cpp`, 1234 lines). The proposal unifies them: one chunk model, LOD by screen-space error, streaming, render-only LOD.
+- Added to `docs/agents/features/render-architecture.md`, section 2.8. Render items get `chunkId` and `lodLevel` from M2. Object chunks with dynamic LOD are part of M7.
+- New open questions: Q24 (chunk grid), Q25 (simplified meshes or impostors), Q26 (whether `viewing distance` stays).

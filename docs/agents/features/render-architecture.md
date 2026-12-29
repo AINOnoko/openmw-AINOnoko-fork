@@ -109,6 +109,43 @@ Each module has its own tests. A module that fails its test is fixed before anyt
 - Debug output: one line per event, `key=value`, so it can be filtered with `grep`.
 - Frame capture: a tool that dumps the render items of one frame as text, for offline debugging.
 
+## 2.8 Chunks and dynamic LOD (replaces the draw-distance cutoff)
+
+Goal (user): replace the fixed draw distance with chunks that carry dynamic levels of detail. Nothing is cut off at a hard distance. Detail falls off smoothly.
+
+### What exists today (code facts)
+
+- `viewing distance = 7168` (`files/settings-default.cfg`, line 19): a hard limit that also sets fog and the far plane.
+- `max local viewing distance = 10` (cells): the active grid around the player.
+- Terrain already uses a quadtree with LOD: `components/terrain/quadtreeworld`, `quadtreenode`, `chunkmanager`, `viewdata`.
+- Objects already use chunks: `apps/openmw/mwrender/objectpaging.{cpp,hpp}` (1234 lines). A chunk is `ChunkId` = (centre, size, active grid). It has LOD levels (`lod`, `lodFlags`) and merges small statics (`object paging merge factor = 250`, `object paging min size = 0.01`).
+- So there are two chunk systems: one for terrain, one for objects. They use different LOD rules and different data.
+
+### Proposal
+
+1. **One chunk model for terrain and objects.** A chunk is a square cell of the world on a quadtree. Each level doubles the size. Terrain and object chunks share the same ID, bounds and LOD fields. This replaces `ObjectPaging`'s `ChunkId` and the terrain quadtree's node type.
+2. **LOD selected per frame by screen-space error.** For each chunk, the error in pixels is `error_px = geometric_error * viewport_height / (2 * distance * tan(fov / 2))`. Pick the coarsest level whose error is below a threshold. Keep a small hysteresis band so chunks do not flicker between levels.
+3. **Chunks stream in and out.** A chunk is loaded when its parent level is needed and unloaded when no longer visible. Loading runs off the render thread. Loading order: nearest first.
+4. **Far levels are simplified or impostor.** Level 0 is the full scene. Higher levels use merged, simplified meshes, or billboards (impostors) for the far ring. Choice **[decide]** (Q25).
+5. **Render-only.** LOD changes only what is drawn. Collision, activation, AI and the cell model stay as they are. The game never sees a chunk.
+6. **Fog and far plane follow the LOD range.** Fog hides the last ring. There is no separate draw-distance setting: the user sets a quality level and the maximum LOD range.
+
+### Data that must exist from M2
+
+The render item (section 2.3) gets two fields from the first milestone: `chunkId` and `lodLevel`. The renderer does not use them until M7. This costs little and avoids reworking the item format later.
+
+### Milestone placement
+
+- M2: render items carry `chunkId` and `lodLevel`. Terrain keeps its existing quadtree.
+- M7: object chunks with dynamic LOD. Replaces `ObjectPaging`. Retires the hard `viewing distance` cutoff.
+
+### Risks
+
+- Popping between levels if the error threshold or the hysteresis band is wrong. Test on a fixed camera path, frame by frame.
+- Impostor quality at grazing angles and when the camera rotates.
+- Chunk loading spikes when the player moves fast (for example a boat or a fast mount). Budget the loads per frame.
+- `ObjectPaging` already handles Morrowind-specific cases (RefNum tracking, active grid, LOD name cache). Each case has to be carried over or replaced on purpose.
+
 ## 3. Migration: keep the GL path or drop it [decide, Q19]
 
 - **Keep GL as a fallback.** The engine has two backends behind the RHI. Vulkan ships when it reaches parity. More work, lower risk, older GPUs keep working.
@@ -147,6 +184,9 @@ M0 to M2 are the first realistic goal. They prove the RHI and the scene path bef
 - **Q21.** Bindless textures required, or a texture array?
 - **Q22.** MyGUI: write a Vulkan platform, or render the UI in a separate pass?
 - **Q23.** Which milestone starts first? Recommendation: M0 to M2.
+- **Q24.** Chunk grid: the existing cell grid (8192 units), or a separate grid? Recommendation: use the cell grid at level 0 and merge upward as a quadtree.
+- **Q25.** Far levels: simplified meshes built offline, or impostors (billboards) rendered at run time? Recommendation: simplified meshes first, impostors only if needed.
+- **Q26.** Is `viewing distance` removed as a setting, or kept as an upper bound for the LOD range?
 
 ## 7. Files that will change
 

@@ -127,6 +127,25 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 - Recommendation: M0 to M2 (RHI and window, one mesh, one cell without effects) in one branch.
 - The user decides.
 
+### Q24. Chunk grid: the cell grid or a separate grid?
+
+- Options: use the existing cell grid (8192 units) at level 0 and merge upward as a quadtree, or define a separate chunk grid.
+- Recommendation: the cell grid at level 0. It matches how the game loads data and how `ObjectPaging` already works.
+- The user decides.
+
+### Q25. Far levels: simplified meshes or impostors?
+
+- Options: meshes simplified offline, or billboards (impostors) rendered at run time.
+- Recommendation: simplified meshes first. Impostors only if the simplified meshes are too costly at mid-range hardware (Q18).
+- Unknown: the cost of each on the user's machine. Measure in M7.
+- The user decides.
+
+### Q26. Is `viewing distance` kept?
+
+- Options: remove it as a setting and let the LOD range decide, or keep it as an upper bound.
+- Why it matters: it is in the user's settings window, and it sets fog and the far plane.
+- The user decides.
+
 ## Resolved
 
 ### Q17. Does the renderer layer replace OSG's draw path or sit in front of it?
