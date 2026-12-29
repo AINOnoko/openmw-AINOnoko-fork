@@ -4,9 +4,25 @@ Status: proposal, branch `AINO-render-init`. Nothing is implemented. Decisions m
 
 Decided by the user:
 - Full replacement, not a layer on top of OSG (Q17).
-- Target: Vulkan. Replace the whole rendering path, not just post-processing.
+- Target API: Vulkan. The whole rendering path is rewritten.
 - Target hardware: mid-range PC, 1080p, 60 FPS (Q18).
 - Look: Photon-like with full features (see `custom-render-stack.md`, section 4).
+- Design: modular and simple, in the Unix tradition (section 0).
+
+## 0. Design principles
+
+These rules decide every module boundary below.
+
+1. **One job per module.** A module does one thing and is named after it. If its description needs "and", split it.
+2. **Narrow interfaces.** A module exposes a small header: plain structs and functions, no inheritance hierarchies, no templates that leak internals. Other modules see the header, not the implementation.
+3. **Text at the edges, binary inside.** Configuration, shader pack manifests, and debug output are plain text (INI, TOML or JSON, and one line per record in logs). Hot per-frame data stays in binary buffers. Text is readable with `grep`, `diff` and `less`.
+4. **Compose small tools.** Every offline step is a separate executable that reads files and writes files: a shader compiler, a pack checker, a frame capture dumper. Each one works alone and can be scripted.
+5. **No hidden global state.** Each module gets its dependencies through its constructor or its function arguments. The renderer has no singleton. Two renderers can exist in one process (for tests and for the screenshot path).
+6. **Plain data across boundaries.** The scene passes render items and lights as arrays of plain structs. No callbacks into game code from inside the renderer.
+7. **Each layer runs without the layers above it.** The RHI can draw a triangle without a scene. The renderer can draw a list of items without the game. Every layer has its own test program.
+8. **Replace, do not patch.** A module that is wrong is rewritten behind the same interface, not extended with flags.
+9. **Build one thing at a time.** A milestone (section 4) adds one capability. No code is written for a later milestone "in advance".
+10. **Keep the old path until the new one is proven.** The GL path stays until Vulkan reaches parity (Q19).
 
 ## 1. Scope: what the change touches
 
@@ -16,115 +32,125 @@ The current path is OpenSceneGraph (OSG) over OpenGL. Measured in this branch:
 |---|---|
 | OSG headers | 372 source files include `<osg/...>`. |
 | Direct GL calls | 8 files in `apps/` and `components/` call `gl*` functions directly: `engine.cpp`, `distortion.cpp`, `luminancecalculator.cpp`, `npcanimation.cpp`, `opaqueblit.cpp`, `pingpongcanvas.cpp`, `ripples.cpp`, `water.cpp` (grep `gl[A-Z]...(`, `.cpp` files). |
-| Scene loading | `components/nifosg`, `components/sptosg`, `components/terrain`, `components/esmterrain`: NIF and terrain data become OSG nodes. |
+| Scene loading | `components/nifosg`, `components/sptosg`, `components/terrain`, `components/esmterrain`: NIF and terrain become OSG nodes. |
 | UI | `components/myguiplatform`: MyGUI renders through its own GL platform. |
 | Post-processing | `apps/openmw/mwrender/postprocessor.cpp`, `components/fx/`. |
 | Shaders | `files/shaders/` (GLSL 1.20 to 4.40). |
 | Stereo | `components/stereo`, multiview paths in the shaders. |
 | Vulkan | No existing code, no dependency, no CMake option. |
 
-So "rewrite the stack" means: a new renderer, a new scene representation (replacing OSG nodes for the parts we draw), a new UI backend for MyGUI, new shader compilation, and new loaders that produce our data instead of OSG nodes. The loaders (`nif`, `esm`, `bsa`, `vfs`) can stay. Everything that consumes `osg::Node` must change.
+So the change is a new renderer, a new scene representation for the parts we draw, a new UI backend for MyGUI, new shader compilation, and loaders that produce our data instead of OSG nodes. The parsers (`nif`, `esm*`, `bsa`, `vfs`) stay. Everything that consumes `osg::Node` changes.
 
-## 2. Layers
+## 2. Modules
 
-```
-Game logic (mwworld, mwmechanics, mwphysics, mwlua: unchanged)
-        |
-Scene description: render items, lights, camera (new, engine-side)
-        |
-Renderer (Sodium-like): culling, sorting, batching, material binding
-        |
-Frame graph: passes, transient resources, automatic barriers
-        |
-RHI (render hardware interface): Vulkan backend
-        |
-Vulkan 1.3 driver (or MoltenVK on macOS  [decide, Q20])
-```
+Each row is one module. Its directory is a library with a header in `include/`, and its test program is a separate executable.
 
-### 2.1 RHI (new, `components/rhi/`)
+| Module | Job (one sentence) | Depends on | Ships as |
+|---|---|---|---|
+| `rhi` | Issue Vulkan commands through handles, nothing else. | Vulkan, VMA | library |
+| `rhi-test` | Draw a triangle with `rhi` only. | `rhi` | test executable |
+| `framegraph` | Order passes and insert barriers for declared resources. | `rhi` | library |
+| `renderer` | Turn render items and lights into ordered draw commands. | `framegraph`, `rhi` | library |
+| `shaderc` | Compile GLSL to SPIR-V, one file in, one file out. | glslang | command-line tool |
+| `packcheck` | Validate a shader pack manifest and its files, print errors as text. | none | command-line tool |
+| `nifrender` | Turn a NIF file into `RenderMesh` and `RenderItem` data. | `nif` (parser) | library |
+| `sceneinput` | Collect render items and lights from game objects into plain arrays. | `renderer`, game data | library |
+| `uirender` | Draw MyGUI output through the RHI. | `rhi`, MyGUI | library |
+| `openmw` (engine) | Glue: window, input, game loop, calls the modules above. | all | application |
+
+Each module has its own tests. A module that fails its test is fixed before anything above it changes.
+
+### 2.1 RHI (`components/rhi/`)
 
 - A thin C++ layer over Vulkan: device, queue, swapchain, buffer, image, sampler, pipeline, descriptor set, command buffer, fence, semaphore.
 - Vulkan 1.3 core only: dynamic rendering, synchronization2, descriptor indexing (core in 1.2), multiview (core in 1.1).
-- Memory through VulkanMemoryAllocator (VMA). Validation layers on in debug builds.
-- No Vulkan types leave `components/rhi/`. The renderer and passes use our handles.
-- Window surface: SDL2 already provides `SDL_Vulkan_CreateSurface` (`components/sdlutil`).
+- Memory through VulkanMemoryAllocator (VMA). Validation layers in debug builds.
+- No Vulkan type leaves the module. Callers use the module's own handles.
+- The window surface comes from SDL2 (`SDL_Vulkan_CreateSurface`, `components/sdlutil`).
 
-### 2.2 Frame graph (new, `components/framegraph/`)
+### 2.2 Frame graph (`components/framegraph/`)
 
-- A pass declares the resources it reads and writes. The graph orders passes, allocates transient images, and inserts barriers.
+- A pass declares what it reads and writes. The graph orders passes, allocates transient images, and inserts barriers.
+- The graph knows nothing about what a pass draws.
 - Passes: shadow maps, depth prepass, opaque, transparent, sky, water, SSAO, SSR, post chain, UI, present.
-- The current `PingPongCanvas` pattern becomes a graph node, not a separate system.
 
-### 2.3 Renderer (Sodium analogue, new, `components/renderer/`)
+### 2.3 Renderer (Sodium analogue, `components/renderer/`)
 
-- Input: render items (mesh, material, transform, bounds, pass mask). Output: draw commands.
-- Culling on the CPU first. GPU-driven culling is a later step.
-- Sort by pipeline, then material, then depth. Batch by mesh buffer.
+- Input: arrays of render items (mesh, material, transform, bounds, pass mask) and lights. Output: draw commands in the frame graph.
+- The renderer does not parse NIF and does not know about cells, actors or the game.
+- CPU culling first. Sort by pipeline, then material, then depth. Batch by mesh buffer.
 - Instancing for groundcover and repeated statics.
-- Bindless textures (descriptor indexing) so that materials do not need one descriptor set each. **[decide]** is this required on mid-range hardware, or is a texture array enough? (Q21)
-- Lights: clustered lighting. The GL path has a compute version (`core/lighting/cluster.comp`), off by default. The Vulkan version can be compute from the start.
+- Bindless textures or a texture array (**[decide]**, Q21).
+- Lights: clustered lighting, compute from the start.
 
 ### 2.4 Shaders and packs (Iris analogue)
 
-- Source stays GLSL. Compile to SPIR-V at build time with glslang (or shaderc at runtime for packs).
-- A shader pack is a directory with a manifest: passes, inputs, outputs, uniforms, settings. Replaces `omwfx`.
-- Keep the existing `files/shaders/lib/` for lighting, GI and fog logic. Port the entry points, not the maths.
+- Source stays GLSL. `shaderc` compiles it to SPIR-V, one file in, one file out, at build time. Packs can compile at runtime through the same library.
+- A pack is a directory: `pack.toml` (manifest: passes, inputs, outputs, uniforms, settings) and the shader files. Plain text. Replaces `omwfx`.
+- `packcheck` validates a pack. It prints errors as `file:line: message`, so the output works with `grep` and editors.
+- Keep the maths in `files/shaders/lib/` (lighting, GI, fog). Port the entry points, not the maths.
 - Hot reload in debug builds: recompile a changed pack without restarting.
 
-### 2.5 Scene and assets (replaces OSG nodes)
+### 2.5 Scene and assets
 
-- NIF and terrain loaders produce our `RenderMesh` and `RenderItem` data. `nifosg` is rewritten or replaced by `nifrender`.
-- Animation: skinning on the GPU, skeleton data from `nif` (unchanged).
-- Transparent and alpha-tested geometry keep their current semantics (`removedalphafunc`, the transparent bin).
+- `nifrender` produces `RenderMesh` and `RenderItem`. It replaces `nifosg`.
+- Skinning on the GPU, skeleton data from `nif` (unchanged).
+- Transparent and alpha-tested geometry keep their semantics (`removedalphafunc`, the transparent bin).
 - Water, sky and ripples are passes in the frame graph, not OSG state sets.
 
-### 2.6 UI (MyGUI)
+### 2.6 UI (`uirender`)
 
-- MyGUI supports pluggable render platforms. Write a Vulkan platform for it, or render the UI in its own pass with a simple textured-quad pipeline. **[decide]** (Q22)
-- Fonts and textures come from `components/fontloader`, `resource`. Unchanged.
+- MyGUI supports pluggable render platforms. Write a Vulkan platform, or draw the UI in its own pass with a textured-quad pipeline (**[decide]**, Q22).
+- Fonts and textures come from `components/fontloader` and `resource`. Unchanged.
+
+### 2.7 Configuration and tools
+
+- Render settings stay in `files/settings-default.cfg` and the existing settings categories. No new config format.
+- Debug output: one line per event, `key=value`, so it can be filtered with `grep`.
+- Frame capture: a tool that dumps the render items of one frame as text, for offline debugging.
 
 ## 3. Migration: keep the GL path or drop it [decide, Q19]
 
-Two ways:
-- **Keep GL as a fallback**: the engine has two backends behind the RHI. The Vulkan path can be shipped when it reaches parity. More work, lower risk, and older GPUs keep working.
-- **Drop GL**: one backend, less code. The game then needs Vulkan drivers. On macOS this means MoltenVK.
+- **Keep GL as a fallback.** The engine has two backends behind the RHI. Vulkan ships when it reaches parity. More work, lower risk, older GPUs keep working.
+- **Drop GL.** One backend, less code. Players need Vulkan drivers. On macOS that means MoltenVK.
 
 Recommendation: keep a working GL path until Vulkan renders a complete cell with the same features. Remove it in a later branch.
 
 ## 4. Milestones
 
-Each milestone is checked on the user's build machine. The sandbox cannot run them.
+Each milestone is checked on the user's build machine. The sandbox cannot run them. Each one adds one capability (principle 9).
 
-1. **M0: RHI and window.** Create a Vulkan device and swapchain inside the existing SDL2 window. Clear the screen. Validation clean.
+1. **M0: RHI and window.** Create a Vulkan device and swapchain inside the SDL2 window. Clear the screen. Validation clean. `rhi-test` passes.
 2. **M1: one mesh.** Load one NIF mesh through `nifrender`, draw it with one material. No lights.
-3. **M2: a cell without effects.** Terrain, statics, and actors, with the forward path and basic lighting. No post-processing.
+3. **M2: a cell without effects.** Terrain, statics and actors with the forward path and basic lighting. No post-processing.
 4. **M3: lighting and shadows.** Clustered lights, sun shadows, the ambient and GI terms from `gi.glsl`.
-5. **M4: post chain.** Port `modern_graphics` (TAA, tonemapping, SSAO, SSR) as passes.
-6. **M5: UI.** MyGUI on Vulkan. Menus and HUD.
+5. **M4: post chain.** Port `modern_graphics` as passes.
+6. **M5: UI.** MyGUI on Vulkan.
 7. **M6: parity.** Water, sky, groundcover, animation, stereo, screenshots, and the rest of `mwrender`.
 8. **M7: distant objects** (Voxy analogue). Separate design note.
 
-Milestones M0 to M2 are the first realistic goal. They prove the RHI and the scene path before anything else is built on them.
+M0 to M2 are the first realistic goal. They prove the RHI and the scene path before anything depends on them.
 
 ## 5. Risks
 
-- **Size.** 372 files depend on OSG. This is a rewrite of the render path, not a feature. Plan it as a multi-branch project.
-- **No test environment here.** No Vulkan headers, no GPU, no build dependencies. Validation and visuals must come from the user's machine.
-- **Regressions.** Stereo, screenshots, water refraction, the transparent bin and the animation paths all depend on OSG behaviour today.
-- **Mid-range target.** 1080p at 60 FPS on a mid-range GPU leaves a small budget. Keep the first version simple: CPU culling, batching, no ray tracing.
-- **MyGUI.** Its Vulkan support, if any, must be checked before M5. Not checked yet.
+- **Size.** 372 files depend on OSG. This is a rewrite of the render path. Plan it as a multi-branch project.
+- **No test environment here.** No Vulkan headers, no GPU, no build dependencies. Validation and visuals come from the user's machine.
+- **Regressions.** Stereo, screenshots, water refraction, the transparent bin and the animation paths depend on OSG behaviour today.
+- **Mid-range target.** 1080p at 60 FPS leaves a small budget. Keep the first version simple: CPU culling, batching, no ray tracing.
+- **MyGUI.** Its Vulkan support must be checked before M5.
+- **Simplicity cost.** Small modules and text formats add a little overhead. Binary data stays binary on the hot path, and each text format is checked by a tool.
 
 ## 6. Decisions the user must make
 
-- **Q19.** Keep GL as a fallback, or drop it when Vulkan is ready?
-- **Q20.** Is macOS a target? If so, MoltenVK is required and must be tested there.
+- **Q19.** Keep the GL path as a fallback, or drop it when Vulkan is ready?
+- **Q20.** Is macOS a target? If yes, MoltenVK is required.
 - **Q21.** Bindless textures required, or a texture array?
 - **Q22.** MyGUI: write a Vulkan platform, or render the UI in a separate pass?
-- **Q23.** Which milestone starts first? Recommendation: M0 to M2 in one branch.
+- **Q23.** Which milestone starts first? Recommendation: M0 to M2.
 
 ## 7. Files that will change
 
-- New: `components/rhi/`, `components/framegraph/`, `components/renderer/`, `components/nifrender/` (or a rewrite of `components/nifosg/`).
-- Replaced: `apps/openmw/mwrender/` (rendering part), `components/fx/`, `components/sceneutil/` (rendering part), `components/myguiplatform/`.
+- New: `components/rhi/`, `components/framegraph/`, `components/renderer/`, `components/nifrender/`, `components/uirender/`, and the tools `shaderc` and `packcheck`.
+- Replaced: `apps/openmw/mwrender/` (rendering part), `components/fx/`, `components/sceneutil/` (rendering part), `components/myguiplatform/`, `components/nifosg/`.
 - Changed: `files/shaders/` (entry points, SPIR-V), `files/settings-default.cfg`, `components/settings/categories/`.
 - Unchanged: `components/esm*`, `components/nif` (parser), `components/bsa`, `components/vfs`, `apps/openmw/mwworld`, `mwmechanics`, `mwphysics`, `mwlua`.

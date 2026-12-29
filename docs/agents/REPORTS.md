@@ -45,3 +45,8 @@ See `AGENTS.md`, section 10.
 - Measured in the code: 372 files include OSG headers; 8 files call `gl*` directly.
 - New open questions: Q19 (keep the GL fallback), Q20 (macOS and MoltenVK), Q21 (bindless textures), Q22 (MyGUI platform), Q23 (first milestone).
 - Nothing is implemented or built.
+
+## Design principles for the render stack
+
+- The user asked for modularity and simplicity in the Unix way. The principles are section 0 of `docs/agents/features/render-architecture.md`: one job per module, narrow interfaces, text at the edges and binary inside, small tools that compose, no hidden global state, each layer testable alone, replace rather than patch.
+- Modules and their test programs are listed in section 2 of the same document. Offline tools (`shaderc`, `packcheck`) are separate executables.
