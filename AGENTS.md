@@ -134,8 +134,8 @@ This is the only place that names the current branch. Update it when the branch 
 
 - Base: `feature/global-illumination` (archived; its report is in `docs/agents/feature/global-illumination/REPORTS.md`). It contains GI-lite, the README translations, the build docs and the agent materials.
 - Goal: a custom render stack for OpenMW, in three layers modelled on Minecraft mods: a Sodium-like renderer, an Iris-like shader-pack system that replaces `omwfx`, and Voxy-like distant objects.
-- Status: stage 1 (analysis and documentation). No code changes yet.
-- Builds: `ninja -C build openmw` passes (reported by the branch author, section 17 of `docs/agents/feature/global-illumination/REPORTS.md`). Not checked in the game yet. The sandbox cannot build OpenMW or run it on a GPU.
+- Status: stage 1 (analysis and documentation), plus the GI-lite in-game check and the settings-window default height fix (`files/settings-default.cfg`).
+- Builds: `ninja -C build openmw` passes. GI-lite and the settings window were checked in the game on the user's PC (GTX 1660 SUPER, OpenGL 4.6); Q1, Q2 and Q8 are resolved.
 - Details: `docs/agents/REPORTS.md`.
 
 ## 10. Branch changes: new branch, fork, merge

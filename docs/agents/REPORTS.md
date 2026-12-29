@@ -186,3 +186,11 @@ See `AGENTS.md`, section 10.
 - Verified: height fog (Quilez), cloud approach (Schneider 2015: Perlin-Worley, Worley FBM, curl), SH weights (Ramamoorthi-Hanrahan). `algorithms-and-math.md` 9.1, 9.3, 10 now marked confirmed; the plain-FBM cloud proposal is flagged as simpler than the source.
 - Budget: default preset is Low until measured (Low 6.7 ms of 7.0 ms; Medium 7.5 ms). Rule written in `performance-and-tools.md`, A1.
 - Not done: S1 code, branch `AINO-render-dev`. S1 needs the user's machine for L2.
+
+## GI-lite in-game check and settings window fix (2026-12-29)
+
+- Environment: user's PC, NVIDIA GTX 1660 SUPER (OpenGL 4.6.0), Morrowind data, temp config (user config untouched). GUI checks at 1024x768 run under Xvfb (llvmpipe OpenGL 4.6) via `SDL_VIDEODRIVER=x11`; the NVIDIA OpenGL path was also run.
+- Q1 resolved: GI-lite renders and toggles at runtime. Toggling `global illumination` changed mean scene luminance from 92.7 (off) to 88.7 (on); 60.2% of pixels changed by more than 5/255. No shader errors in the logs.
+- Q2 resolved: settings window opens without MyGUI layout errors; the GI checkbox uses the same `MW_Button` skin as the other checkboxes. Found that at 1024x768 `Shadowed Ambient Strength`, Reset and OK were clipped. Root cause: `SettingsWindow` geometry is set by `WindowManager::trackWindow` from `[Windows] settings x/y/w/h` defaults in `files/settings-default.cfg`, so layout `Window` size and `MinSize` edits had no effect. Fix: `settings y = 0.05`, `settings h = 0.9` (was `0.1`, `0.8`) in `files/settings-default.cfg`; rebuilt `build/defaults.bin` with `ninja -C build openmw`. Verified at 1024x768: GI checkbox, both sliders, Reset and OK are visible. Uncommitted at the time of writing.
+- Q8 resolved: `glslangValidator` on `gi.glsl` exits 0; the game compiles shaders without errors on NVIDIA (OpenGL 4.6.0) and llvmpipe (OpenGL 4.6).
+- Updated `docs/agents/OPEN_QUESTIONS.md` (Q1, Q2, Q8 moved to Resolved), `docs/agents/features/global-illumination.md`, `docs/agents/features/development-plan.md` and `AGENTS.md` section 9.

@@ -1,6 +1,6 @@
 # Feature: Global Illumination (GI-lite)
 
-Status: implemented in the base branch of `AINO-render-init` (archived report: `docs/agents/feature/global-illumination/REPORTS.md`). The build passes (`ninja -C build openmw`, section 17 of that report). Not checked in the game yet (see `docs/agents/OPEN_QUESTIONS.md`, Q1).
+Status: implemented in the base branch of `AINO-render-init` (archived report: `docs/agents/feature/global-illumination/REPORTS.md`). The build passes (`ninja -C build openmw`, section 17 of that report). Checked in the game on 2026-12-29: GI-lite renders, the runtime switch changes the image, and the settings controls work (Q1, Q2, Q8 resolved; see `docs/agents/OPEN_QUESTIONS.md`).
 
 ## 1. What it does
 
@@ -23,7 +23,7 @@ Section `[Shaders]` in `files/settings-default.cfg`, shown in the settings windo
 
 The settings are declared in `components/settings/categories/shaders.hpp`. The two strengths are clamped to [0, 1] by a sanitizer in that file, and again in `LightManager::setGlobalIllumination`.
 
-The settings window controls (layout `files/data/mygui/openmw_settings_window.layout`) bind to the settings by `SettingCategory`, `SettingName` and `SettingType`. No C++ widget code is needed for them. The Reset button resets all three settings (`apps/openmw/mwgui/settingswindow.cpp`).
+The settings window controls (layout `files/data/mygui/openmw_settings_window.layout`) bind to the settings by `SettingCategory`, `SettingName` and `SettingType`. No C++ widget code is needed for them. The Reset button resets all three settings (`apps/openmw/mwgui/settingswindow.cpp`). The settings window's default geometry comes from `[Windows]` in `files/settings-default.cfg` (`settings y = 0.05`, `settings h = 0.9`): the height was raised from `0.8` so the Lights tab controls are not clipped at 1024x768.
 
 Localisation keys in `files/data/l10n/OMWEngine/en.yaml` and `ru.yaml`: `GlobalIllumination`, `GlobalIlluminationTooltip`, `GlobalIlluminationHemisphereStrength`, `GlobalIlluminationHemisphereStrengthValue`, `GlobalIlluminationHemisphereStrengthTooltip`, `GlobalIlluminationShadowStrength`, `GlobalIlluminationShadowStrengthValue`, `GlobalIlluminationShadowStrengthTooltip`.
 
@@ -72,7 +72,7 @@ Point-light ambient is added after the GI step in the per-pixel path, and it is 
 
 ## 7. Known limitations
 
-- The build passes, but the effect has not been checked in the game. The uniform values on screen and the settings window are unverified (Q1, Q2). Shader compilation is covered by the build (Q8).
+- Checked in the game (2026-12-29): the shaders compile, the runtime switch changes the image, and the settings window works after the default settings-window height fix (Q1, Q2, Q8 resolved).
 - The vertex path has no shadow term. Objects lit per vertex do not get shadowed ambient light (Q5).
 - `giUp` assumes the view matrix has no scale. This holds for an ordinary camera. Check it in a rolled or pitched camera view (Q6).
 - `giHemisphereFactor` requires a unit-length normal. All current callers pass one. A new caller must do the same.
@@ -107,4 +107,4 @@ From the code, not measured. About ten arithmetic operations per pixel, no textu
 
 ## 11. Open questions
 
-See `docs/agents/OPEN_QUESTIONS.md`: Q1 (build and run), Q2 (settings window), Q3 (default value), Q4 (strengths), Q5 (vertex shadow), Q6 (`giUp`), Q7 (clang-format), Q8 (shader compile), Q15 (cost).
+See `docs/agents/OPEN_QUESTIONS.md`: Q3 (default value), Q4 (strengths), Q5 (vertex shadow), Q6 (`giUp`), Q7 (clang-format), Q15 (cost). Q1 (game run), Q2 (settings window) and Q8 (shader compile) are resolved.

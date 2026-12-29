@@ -6,18 +6,6 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 
 ## Blocking
 
-### Q1. Does GI-lite work correctly in the game?
-
-- Known: the build passes (`ninja -C build openmw`, reported in `docs/agents/feature/global-illumination/REPORTS.md`, section 17). Unknown: the GI effect and the settings window have not been checked in the game.
-- Why it matters: the branch is not ready until the effect is seen on screen.
-- To settle: run the built game (instructions in `BUILD.md`). Check that the uniforms `giUp`, `giHemisphereStrength` and `giShadowStrength` are set, and the settings window opens.
-- Not possible in the current sandbox: the dependencies (OSG, Bullet, MyGUI, Boost, and others) are missing and there is no root access.
-
-### Q2. Is the settings window still valid after the layout fix?
-
-- Unknown: the layout parses as XML now (the duplicate `name` on `ScriptBox` was removed). It is not known whether MyGUI loads the whole window without errors, or whether the new GI controls use the same check-button skin as the other checkboxes.
-- To settle: open the settings window in the game, go to the Lights sub-tab, and check that the GI checkbox and two sliders appear and work.
-
 ## Design
 
 ### Q4. Are the default strengths right? (hemisphere 0.35, shadow 0.5)
@@ -43,11 +31,6 @@ Updated (user, this stage): the answer is decided inside the `openmw-default` pa
 - To settle: look at the sky/ground contrast in a scene with the camera rolled or pitched. If it looks wrong, normalise `giUp` in the C++ code.
 
 ## Code quality
-
-### Q8. Do the shaders compile?
-
-- Mostly settled: the build compiles the shaders (`docs/agents/feature/global-illumination/REPORTS.md`, section 17). `glslangValidator` and `glslc` are not installed in the sandbox, so no separate check was run.
-- To settle: nothing more is needed unless a shader fails in the game. Otherwise validate `gi.glsl` and the two lighting files with `glslangValidator`.
 
 ## Documentation and process
 
@@ -79,6 +62,18 @@ Updated (user, this stage): the answer is decided inside the `openmw-default` pa
 ## Render architecture (branch `AINO-render-init`)
 
 ## Resolved
+
+### Q1. Does GI-lite work correctly in the game?
+
+Answer (checked on the user's PC, GTX 1660 SUPER, OpenGL 4.6.0, Morrowind data, temp config, 2026-12-29): yes. The game runs, the shaders compile without errors, and toggling `global illumination` in the settings window changes the rendered scene at runtime: mean luminance 88.7 with GI on vs 92.7 with GI off, and 60.2% of pixels change by more than 5/255. This confirms that `giUp`, `giHemisphereStrength` and `giShadowStrength` reach the shaders. Details in `docs/agents/REPORTS.md`.
+
+### Q2. Is the settings window still valid after the layout fix?
+
+Answer (checked, 2026-12-29): yes. The settings window opens without MyGUI layout errors. The GI checkbox uses the same `MW_Button` skin as the other checkboxes, and the Lights tab shows the checkbox and both sliders; the checkbox toggles GI at runtime. A separate problem was found and fixed: at 1024x768 with the old default geometry (`[Windows] settings y = 0.1`, `h = 0.8`), `Shadowed Ambient Strength`, Reset and OK were clipped below the window. `SettingsWindow` geometry is applied by `WindowManager::trackWindow` from `[Windows]` in `files/settings-default.cfg`, so changing the layout's `Window` size or `MinSize` had no effect. Fixed by setting `settings y = 0.05` and `settings h = 0.9` in `files/settings-default.cfg` and rebuilding `defaults.bin` (`ninja -C build openmw`). Verified at 1024x768: the GI checkbox, both sliders, Reset and OK are visible.
+
+### Q8. Do the shaders compile?
+
+Answer (checked, 2026-12-29): yes. `glslangValidator` on `gi.glsl` exits 0, and the game compiles and renders the shaders without errors on the NVIDIA GTX 1660 SUPER (OpenGL 4.6.0) and on llvmpipe (OpenGL 4.6). No shader compilation errors appear in the logs.
 
 ### Q41. Can the game use NTC on the GTX 1660?
 

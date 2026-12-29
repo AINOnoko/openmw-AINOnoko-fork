@@ -194,12 +194,12 @@ This table lists all questions from `OPEN_QUESTIONS.md`. "Document" means the qu
 
 | Question | Status | Closed by | Action |
 |---|---|---|---|
-| Q1 GI-lite works in the game | Open | Machine | Run the game, check uniforms and window (`BUILD.md`). |
-| Q2 Settings window valid | Open | Machine | Open Lights tab in the game. |
+| Q1 GI-lite works in the game | Resolved | Machine | Verified in game on GTX 1660 SUPER (OpenGL 4.6); see `REPORTS.md`. |
+| Q2 Settings window valid | Resolved | Machine | Verified in game; default window height fixed (`settings y = 0.05`, `h = 0.9`); see `REPORTS.md`. |
 | Q4 GI strengths | Open | Machine | Compare screenshots; the user chooses the final values. |
 | Q5 Shadow in vertex path | Decided in principle; the source is decided inside the `openmw-default` pack (user, this stage) | Pack design (S2c) | Not an engine change now. See section 6.1. |
 | Q6 `giUp` for every camera | Open | Machine | Check a rolled or pitched camera. |
-| Q8 Shaders compile | Open | Machine | Run `glslangValidator` on `gi.glsl` and the lighting files, or rely on the game build. |
+| Q8 Shaders compile | Resolved | Machine | Verified with `glslangValidator` and in-game on NVIDIA and llvmpipe OpenGL 4.6. |
 | Q9 Translate `BUILD.md` | Done | Document | This commit. |
 | Q11 Merge target and branch | Resolved | User | Work moves to `AINO-render-dev` after planning, with labels alpha, beta, rc, release, fix. |
 | Q12 Large registers for the model | Open | Machine (model run) | Test task, measure tokens. |
