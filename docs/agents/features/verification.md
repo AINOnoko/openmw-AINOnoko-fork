@@ -157,3 +157,12 @@ Done after the algorithms document was written. Secondary copies are marked as s
 | GTX 1660 memory: 6 GB GDDR5, 8 Gbps, 192-bit, 192 GB/s | performance-audit 0.1 | Confirmed (two sources; one review says GDDR6, wrong) | TechPowerUp GTX 1660 Super review; IGN |
 | OpenMW city frame rates 30–100 FPS; draw calls 5,000–10,000 in cities | performance-audit 0.1 | Reported by users, not measured by us | Reddit r/Morrowind (2025); r/OpenMW (2022); Nexus mod 58277 |
 | 120 FPS on GTX 1660 with OpenMW | performance-and-tools A1 | **No public data** | — |
+
+### 5.2 Remaining items of algorithms-and-math (threshold pass)
+
+| Claim | Where | Status | Source |
+|---|---|---|---|
+| Height fog: `(a/b) exp(-ro.y b)(1 - exp(-t rd.y b))/rd.y` for `d(y)=a e^{-b y}` | algorithms-and-math 9.1 | Confirmed | Inigo Quilez, "Fog" (iquilezles.org/articles/fog) |
+| Cloud approach: Perlin-Worley 128^3, Worley FBM 32^3, curl 2D | algorithms-and-math 9.3 | Confirmed | Schneider 2015 course slides (advances.realtimerendering.com) |
+| SH cosine-lobe weights A0 = pi, A1 = 2.094395, A2 = 0.785398 | algorithms-and-math 10 | Confirmed | Ramamoorthi-Hanrahan 2001 (paper and thesis chapter) |
+| Normal error threshold 3 degrees | algorithms-and-math 11.2 | Project proposal, not a source claim | — |

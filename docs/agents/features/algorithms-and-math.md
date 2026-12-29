@@ -209,7 +209,7 @@ tau(s) = rho0 * exp(-k * h0) * s                                      for dy = 0
 T(s)   = exp(-tau(s))
 ```
 
-Accumulated in-scattering: `L_fog = L_inscatter * (1 - T)`. The closed form is derived from the integral of `rho(h)` along the ray; it is not checked against a source yet (section 12).
+Accumulated in-scattering: `L_fog = L_inscatter * (1 - T)`. Source checked: Inigo Quilez, "Fog" (iquilezles.org/articles/fog). His density `d(y) = a e^{-b y}` gives `fogAmount = (a/b) exp(-ro.y b) (1 - exp(-t rd.y b)) / rd.y`, the same integral as above with `rho0 = a`, `k = b`, `h0 = ro.y`, `dy = rd.y`. The `dy = 0` case is the limit (the `s` form).
 
 ### 9.2 Volumetric fog (S4)
 
@@ -235,7 +235,7 @@ Grid size: 160 x 90 x 64 froxels (proposal, about 0.9 M cells). Memory: 4 channe
 
 Slab cloud layer raymarched in the sky shader. Density from fractal Brownian motion (FBM) of value or Perlin noise: sum of octaves with halved amplitude and doubled frequency. Sampling: 32 steps outside, 8 steps refined near the layer (proposal). Light: one march toward the sun per step, or a precomputed light term (proposal, cheaper).
 
-Source for the approach: Schneider, 2015 (Guerrilla Games, "The Real-time Volumetric Cloudscapes of Horizon Zero Dawn"). Known, not re-checked.
+Source checked: Schneider, 2015 (Guerrilla Games, "The Real-time Volumetric Cloudscapes of Horizon Zero Dawn", SIGGRAPH 2015 course). The paper's base shape is a Perlin-Worley noise in a 128^3 3D texture, detail is Worley FBM in a 32^3 texture, and a 2D curl-noise texture distorts it. Our proposal above describes plain Perlin FBM, which is simpler and costs less to write, but it is not what the source does. The texture-based version is the one to build if the cost allows; choose at S4 by measurement.
 
 ## 10. Global illumination
 
@@ -249,7 +249,7 @@ The next step is a choice between three methods. The decision is recorded here, 
 | Screen-space horizon-based AO (SSAO / GTAO) | medium | contact shadows, local | add with probes |
 | Ray-traced GI (RT cores) | not available: GTX 1660 has no RT cores (Turing without RT, verified in `references.md`) | high | **excluded** for the GTX 1660 target |
 
-Spherical harmonics: order 2 (9 coefficients per colour channel) is the proposal. Irradiance from SH L2 is evaluated with the cosine lobe convolution weights (Ramamoorthi and Hanrahan, 2001, "An Efficient Representation for Irradiance Environment Maps"). Known, not re-checked.
+Spherical harmonics: order 2 (9 coefficients per colour channel) is the proposal. Irradiance from SH L2 is evaluated with the cosine lobe convolution weights (Ramamoorthi and Hanrahan, 2001, "An Efficient Representation for Irradiance Environment Maps"). Source checked: the weights are `A0 = pi`, `A1 = 2 pi / 3` (2.094395), `A2 = pi / 4` (0.785398), applied per band as `E = sum A_l * L_lm * Y_lm`. The paper's numbers were read from the paper and a second copy of the thesis chapter.
 
 Probe update: one probe per frame or a few per frame, filtered in time, to keep cost bounded. Proposal.
 
@@ -290,14 +290,14 @@ Checked in this step (secondary copies where noted; see `verification.md`):
 | 5 | Narkowicz ACES fit (8.1) | Confirmed. Pre-exposure note added (input x 0.6 for the original ACES). |
 | 6 | Karis 2014 TAA clamp (8.2) | Confirmed (slides). |
 | 7 | Jimenez 2014 dual filter (8.3) | Confirmed by two secondary write-ups. |
-| 8 | Height-fog closed form (9.1) | **Not checked.** Derived from the integral; source still missing. |
+| 8 | Height-fog closed form (9.1) | Confirmed (Quilez, "Fog"). |
 | 8b | Hillaire 2015 froxel integral (9.2) | Confirmed (secondary read of the slides). Grid size is a proposal. |
-| 9 | Schneider 2015 cloud approach (9.3) | Not checked in this step. |
-| 10 | Ramamoorthi-Hanrahan 2001 SH weights (10) | Not checked in this step. |
+| 9 | Schneider 2015 cloud approach (9.3) | Confirmed: Perlin-Worley 128^3, Worley FBM 32^3, curl noise. Our plain-FBM proposal is simpler and is flagged as different. |
+| 10 | Ramamoorthi-Hanrahan 2001 SH weights (10) | Confirmed: A0 = pi, A1 = 2.094395, A2 = 0.785398. |
 | 11 | Mean-angle normal error, 3 degree threshold (11.2) | Proposal only. |
 | 12 | 6–8x compression ratio | Not in `texture-compression.md`; block arithmetic gives 4x for BCn. Do not quote 6–8x. |
 
-Still open for the next pass: items 8, 9, 10, 11.
+Still open: item 11 (3 degree threshold) is a project proposal, not a source claim. Keep it as a target to measure.
 
 ## 13. Summary: decisions
 

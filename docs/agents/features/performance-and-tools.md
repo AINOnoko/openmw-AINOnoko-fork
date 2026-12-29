@@ -42,6 +42,8 @@ GPU split (targets, one per pass, reported by the frame graph, see B2):
 
 The sum is above 7.0 ms. This is intentional and shows the problem: the default preset does not fit 120 FPS on paper. Either a row shrinks (SSAO, SSR and clouds run at reduced resolution), or the default preset drops a feature. The choice is recorded in `performance-audit.md` after the first measurement on the GTX 1660. Until then the 120 FPS target is not proven.
 
+Rule until the first measurement (threshold decision, this stage): the default preset is **Low**, because it is the only one whose stated rows sum to the GPU budget (6.7 ms of 7.0 ms). Medium is enabled as default only when its measured sum is at most 7.0 ms. High is not a 120 FPS preset on GTX 1660 unless the measurement says otherwise. Q32 stays open for the exact figures.
+
 If a pass goes over its target, it is listed in the stage report and is not hidden by raising the budget.
 
 ### A2. Memory budget
