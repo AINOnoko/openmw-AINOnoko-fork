@@ -5,7 +5,7 @@ Status: proposal, branch `AINO-render-init`. Nothing is implemented. Decisions m
 Decided by the user:
 - Full replacement, not a layer on top of OSG (Q17).
 - Target API: Vulkan. The whole rendering path is rewritten.
-- Target hardware: mid-range PC, 1080p, 60 FPS (Q18).
+- Target hardware: mid-range PC (GTX 1660), 1080p, 120 FPS (Q18, updated).
 - Look: Photon-like with full features (see `custom-render-stack.md`, section 4).
 - Design: modular and simple, in the Unix tradition (section 0).
 
@@ -173,7 +173,7 @@ M0 to M2 are the first realistic goal. They prove the RHI and the scene path bef
 - **Size.** 372 files depend on OSG. This is a rewrite of the render path. Plan it as a multi-branch project.
 - **No test environment here.** No Vulkan headers, no GPU, no build dependencies. Validation and visuals come from the user's machine.
 - **Regressions.** Stereo, screenshots, water refraction, the transparent bin and the animation paths depend on OSG behaviour today.
-- **Mid-range target.** 1080p at 60 FPS leaves a small budget. Keep the first version simple: CPU culling, batching, no ray tracing.
+- **Mid-range target.** 1080p at 120 FPS (8.33 ms) leaves a very small budget (`performance-and-tools.md`, A1). Keep the first version simple: CPU culling, batching, no ray tracing.
 - **MyGUI.** Its Vulkan support must be checked before M5.
 - **Simplicity cost.** Small modules and text formats add a little overhead. Binary data stays binary on the hot path, and each text format is checked by a tool.
 

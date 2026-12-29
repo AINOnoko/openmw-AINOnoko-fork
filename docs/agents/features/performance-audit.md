@@ -1,6 +1,6 @@
 # Performance audit of the design
 
-Status: review, branch `AINO-render-init`. Question checked: do our decisions, taken together, break the 60 FPS target (Q18) on the reference GPU (GTX 1660, `references.md`, section 7)? Method: read each decision against `performance-and-tools.md`, sum the stated budgets, and estimate the cost of the parts that have no budget. Numbers marked **estimate** are arithmetic from stated assumptions, not measurements.
+Status: review, branch `AINO-render-init`. Note: the target was later changed to 120 FPS; the 60 FPS numbers below are kept as the history of this review, and the current budgets are in `performance-and-tools.md`, A1. Question checked: do our decisions, taken together, break the 60 FPS target (Q18) on the reference GPU (GTX 1660, `references.md`, section 7)? Method: read each decision against `performance-and-tools.md`, sum the stated budgets, and estimate the cost of the parts that have no budget. Numbers marked **estimate** are arithmetic from stated assumptions, not measurements.
 
 ## 1. Short answer
 

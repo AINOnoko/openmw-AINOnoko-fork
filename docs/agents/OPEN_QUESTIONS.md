@@ -158,3 +158,4 @@ Answer (user): no height (parallax) in the first renderer. Height is not extract
 ### Q18. What frame time and hardware are the targets?
 
 - Answer (user): mid-range PC, 1080p, 60 FPS.
+- Updated (user, later): target is 120 FPS on GTX 1660 (8.33 ms per frame). The 60 FPS budgets are withdrawn; see `performance-and-tools.md`, A1.
