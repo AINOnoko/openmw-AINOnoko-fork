@@ -57,11 +57,6 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 
 - Decided (user): translate `BUILD.md` into English. Done: `BUILD.md` is now in English, commands and flags unchanged.
 
-### Q11. What is the merge target, and when?
-
-- Unknown: the target branch for the merge has not been named.
-- Process: section 10.3 of `AGENTS.md`. The merge needs explicit confirmation.
-
 ### Q12. Are the large registers still a problem for the model?
 
 - Current state: `FILES.md` (about 190 KB) and `structure.md` (about 94 KB) are grep-only. The directory registers are small (under 7 KB each).
