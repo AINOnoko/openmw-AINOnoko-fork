@@ -10,6 +10,7 @@ Status: design, branch `AINO-render-init`. This document is the working plan for
 | Texture roles and conversion | `texture-sets.md` |
 | UI on litehtml | `css-ui.md` |
 | GI-lite (current, GL) | `global-illumination.md` |
+| Performance budgets and Unix-style tools | `performance-and-tools.md` |
 | Open questions | `../OPEN_QUESTIONS.md` |
 
 Rule (principle 9 in `render-architecture.md`): a stage adds one capability. Nothing from a later stage is written early.

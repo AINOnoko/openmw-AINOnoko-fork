@@ -98,3 +98,8 @@ See `AGENTS.md`, section 10.
 - Q11: after planning, work moves to `AINO-render-dev`; labels alpha, beta, rc, release, fix. The branch is not created yet.
 - Q16: default GL path needs GL 4.3. Consequence: machines below 4.3 lose the GL default path.
 - Q27: normal maps use the OpenGL convention. Other texture heuristics still need a check on real textures.
+
+## Performance and Unix way (design)
+
+- New `docs/agents/features/performance-and-tools.md`: frame budget 16.67 ms split CPU 6 ms / GPU 12 ms, per-pass GPU targets, VRAM target 3.5 GB of 6 GB on GTX 1660, measures and the reason for each, stage gate on median and 99th percentile, Unix rules for tools and log records, tool list (frametime, passtime, rendercap, drawstat, shaderc, packcheck, texconv).
+- Budgets are targets, not measurements. The first measurement on the reference GPU revises them.
