@@ -144,3 +144,4 @@ See `AGENTS.md`, section 10.
 - Q39 Q5 decided inside the `openmw-default` pack (S2c), not in the engine.
 - Still open and not answerable here: Q1, Q2, Q4, Q6, Q8, Q12, Q13, Q15, Q27 (need the user's machine or a model run).
 - The RTX 30+ scope for NTC (includes RTX 40 and 50) is still unconfirmed.
+- NTC scope confirmed (user): RTX 30 series and newer, including RTX 40 and RTX 50.

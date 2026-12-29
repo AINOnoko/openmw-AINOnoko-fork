@@ -50,7 +50,7 @@ Rules, from the user's decision:
 - **Compression** (`texconv --ntc load`) runs only when the device passes the gate. On any other GPU the option stops with an error and exit code 1. It does not fall back silently.
 - **Runtime:** the game uses NTC data only on a device that passes the gate. On all other devices it uses the BCn data in the same KTX2 set. This is why BCn is always written, even with `--ntc load`.
 - **Gate check:** NVIDIA vendor ID (0x10DE), and a device whitelist for the RTX 30 series and newer. The check is on the device name and the compute capability (Ampere consumer GPUs are compute capability 8.6, from memory; to check on the user's machine in S2a). A name alone is not enough.
-- "30 series and newer" is our reading of "only from the 30 series". RTX 40 and RTX 50 are included. Tell the user if this is not what was meant.
+- "30 series and newer" is confirmed by the user: RTX 40 and RTX 50 are included.
 
 What the gate means in practice:
 - In **Inference on Load** mode the game's runtime texture is BCn in both cases. NTC saves **disk and download size and bus transfer**, not VRAM. The gate limits who gets the smaller files, not the speed. This is the consequence of the mode; it is the user's decision to keep it.

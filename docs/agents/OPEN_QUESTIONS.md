@@ -112,7 +112,7 @@ Answer (user): fall back to `none` and show a notice in the settings window. Rec
 
 Answer (user): add NTC now, as a converter option, in Inference on Load mode only. Inference on Sample is not added. Recorded in `texture-compression.md`, section 6.
 
-Updated (user): NTC works only on NVIDIA RTX 30 series and newer. The converter refuses NTC on other GPUs; the game uses NTC only on those GPUs and BCn elsewhere. Recorded in `texture-compression.md`, section 3a. Open point: this reading includes RTX 40 and RTX 50 ("30 series and newer"), which the user has not yet confirmed.
+Updated (user): NTC works only on NVIDIA RTX 30 series and newer. The converter refuses NTC on other GPUs; the game uses NTC only on those GPUs and BCn elsewhere. Recorded in `texture-compression.md`, section 3a. Confirmed (user): RTX 30 series and newer, including RTX 40 and RTX 50.
 
 ### Q11
 
