@@ -33,7 +33,7 @@ Goal: a cheap approximation of global illumination without ray tracing.
 - **Settings window.** New section in the "Lights" tab with a toggle and two sliders. The "Reset" button restores the new settings.
 - **Localisation.** Strings added to `en.yaml` and `ru.yaml`.
 
-Status: not compiled and not tested in the game. Disabled by default.
+Status: builds (`ninja -C build openmw` passes, section 17). Not checked in the game yet. Disabled by default.
 
 ## 2. README in six languages (`2aca46025d`)
 
@@ -91,17 +91,19 @@ Link to `BUILD.md` added to the build section of every README.
 
 ## Open items
 
-- GI-lite has not been compiled or tested: the environment lacks the OpenMW dependencies.
+- GI-lite is not checked in the game. The build passes (section 17), but the effect and the settings window have not been checked on screen.
 - `BUILD.md` has not been translated into other languages.
 - The default for `global illumination` may change to `true` after testing.
-- `settingswindow.layout` already had a duplicate `name` attribute on `ScriptBox`. It has not been fixed.
+- `settingswindow.layout` had a duplicate `name` attribute on `ScriptBox`. Fixed (section 10).
 - The human-facing files (README, BUILD.md, CONTRIBUTING.md, CODESTYLE.md) are not in English.
 
 ## 8. AGENTS.md for a 64k-context model (`ba3c60537d`)
 
 - `AGENTS.md` rewritten: context budget rules (search registers with grep, never read whole registers), register lookup table, project map, working rules, code rules condensed from `CODESTYLE.md`, check commands, report and language rules, current-branch status.
-- Directory registers added: `docs/agents/registers/tree/<dir>/index.md`, one per directory at every depth (289 registers, the largest under 7 KB). Generated register files are excluded from the registers, so the count is stable: 3900 project files. Earlier counts (3901, 3912, 3913) included generated registers and drifted.. Each lists its subdirectories with links and its files. Category registers are now indexes that link to them. `FILES.md` and `structure.md` stay as large grep-only files.
+- Directory registers added: `docs/agents/registers/tree/<dir>/index.md`, one per directory at every depth (289 registers, the largest under 7 KB). Generated register files are excluded from the registers, so the count is stable: 3900 project files. Earlier counts (3901, 3912, 3913) included generated registers and drifted. Each lists its subdirectories with links and its files. Category registers are now indexes that link to them. `FILES.md` and `structure.md` stay as large grep-only files.
 - Registers sizes noted: `FILES.md` about 190 KB and `structure.md` about 94 KB are too large to load whole. A compact register may be needed later.
+
+## 9. Branch-change procedure (`AGENTS.md`, section 10)
 
 ## 10. Audit of the branch (`feature/global-illumination`, at `ba7ee8a3d4`)
 
@@ -123,7 +125,7 @@ Scope: all 13 commits on top of `master`, 24 files changed, about 1700 lines add
 ### Findings: to fix
 
 1. **Overstated claim about brightness.** `settings-default.cfg` and the GI tooltip say GI keeps the scene's average brightness. That holds only for the hemisphere term. The shadow term lowers ambient light in shadow, so interiors and shadowed areas get darker when `global illumination shadow strength` is above 0. The wording must say so.
-2. **Not compiled, not run in the game.** The GLSL, the C++ and the layout are untested. The first build must check the shader compile, the uniform names and the settings window load.
+2. **Not compiled, not run in the game (at audit time).** The build passes now (section 17). The in-game check of the shader effect, the uniform names and the settings window is still open.
 3. **Settings window XML.** The layout is not strictly valid XML because of the duplicate `name` on `ScriptBox`. MyGUI may reject the whole window at runtime. The GI section makes no difference to this, but a fix may be needed before the GI controls show up.
 4. **Vertex path has no shadow term.** Objects lit per vertex get the hemisphere term but not the shadow term. Objects lit per pixel get both. The difference may be visible on some meshes. This is intended by the code comment, but it is not documented in the settings tooltip.
 5. **`giUp` assumes an unscaled view matrix.** The vertex normal is normalised in the shader, but `giUp` is not. The view matrix of the camera is a rigid transform, so this should hold. It is still worth checking if the sky/ground contrast looks wrong.
@@ -138,22 +140,15 @@ Scope: all 13 commits on top of `master`, 24 files changed, about 1700 lines add
 - Finding 7 (`pip install clang-format`): fixed. `AGENTS.md` refers to the install instructions in `CODESTYLE.md` instead.
 - Checked: `en.yaml` and `ru.yaml` parse and have the same 206 keys.
 
-Still open: findings 2 (not compiled), 4 (vertex path has no shadow term; not yet documented in the tooltip), and 5 (`giUp` relies on an unscaled view matrix).
+Still open: findings 2 (in-game check), 4 (vertex path has no shadow term; not yet documented in the tooltip), and 5 (`giUp` relies on an unscaled view matrix).
 
 ### Open items (unchanged)
 
-- Compile and run GI-lite. Decide whether `global illumination` should default to `true`.
-- Before the next merge: compile and run GI-lite, and check findings 4 and 5.
+- Check GI-lite in the game. Decide whether `global illumination` should default to `true`.
+- Before the next merge: check GI-lite in the game, and check findings 4 and 5.
 - `BUILD.md` is in Russian only.
 
-## 9. Branch-change procedure (`AGENTS.md`, section 10)
-
 New branch, fork and merge each update every place that names a branch: `AGENTS.md` section 9, this report, `registers/reports.md`, the archived report folder, and the "Fork" section of the six READMEs. Generated registers are refreshed with `generate.py`.
-
-## Procedure at merge or fork
-
-1. Move `docs/agents/REPORTS.md` to `docs/agents/<branch-name>/REPORTS.md`.
-2. Create an empty `docs/agents/REPORTS.md`.
 
 ## 11. Fork note in the READMEs
 
@@ -193,7 +188,7 @@ Next step (see `docs/agents/OPEN_QUESTIONS.md`, Q15): measure the frame time wit
 - `before_script.linux.sh` hard-codes the relative prefix `install`. The script reconfigures the project after it, so the final prefix is the requested one.
 - Package lists were checked against BUILD.md: apt (33 packages), dnf (42), pacman (29). All three match exactly, in the same order.
 - Checks done without a real build: `bash -n`; dry runs with fake os-release files for Debian, Ubuntu, Linux Mint, Fedora, Arch, Manjaro and an unsupported system (Alpine); a full non-dry-run flow with stub `cmake` and `sudo` into a temporary prefix; a stale-cache rejection; a rejection of CMake older than 3.28.
-- Not checked: the real builds, the from-source route on a real machine (it runs `before_script.linux.sh`), the sudo path for a non-writable prefix, and the "no sudo available" error. `shellcheck` is not installed here.
+- Not checked: the real builds, the from-source route on a real machine (it runs `before_script.linux.sh`), the sudo path for a non-writable prefix, and the "no sudo available" error. `shellcheck` was run and passes.
 - The generator (`docs/agents/registers/generate.py`) did not know `setup.sh`; it has been added to the build-ci root files.
 - BUILD.md has a new section, "Quick setup: setup.sh", before the Debian/Ubuntu section. README files are not changed.
 

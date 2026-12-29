@@ -133,7 +133,7 @@ After every change, update `docs/agents/REPORTS.md`:
 This is the only place that names the current branch. Update it when the branch changes (section 10).
 
 - Done: GI-lite. Hemispheric ambient light and shadow-modulated ambient light. The shader library is `files/shaders/lib/light/gi.glsl`. Settings are in `files/settings-default.cfg` and in the in-game settings window (Lights tab). The C++ side is in `components/sceneutil/lightmanager.{hpp,cpp}` and `apps/openmw/mwrender/renderingmanager.cpp`.
-- Not compiled. Not tested in the game.
+- Builds: `ninja -C build openmw` passes (reported by the branch author, `docs/agents/REPORTS.md`, section 17). Not checked in the game yet.
 - Fixed in this branch: `files/data/mygui/openmw_settings_window.layout` had a duplicate `name` attribute on `ScriptBox`, which made the file invalid XML. It already existed in `master`. The layout now parses.
 - Done: README in six UN languages (Russian main), build sections, `BUILD.md`.
 - Details: `docs/agents/REPORTS.md`.

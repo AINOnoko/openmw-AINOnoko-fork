@@ -1,6 +1,6 @@
 # Feature: Global Illumination (GI-lite)
 
-Status: implemented in branch `feature/global-illumination`. Not compiled and not run in the game yet (see `docs/agents/OPEN_QUESTIONS.md`, Q1).
+Status: implemented in branch `feature/global-illumination`. The build passes (`ninja -C build openmw`, reported in `docs/agents/REPORTS.md`, section 17). Not checked in the game yet (see `docs/agents/OPEN_QUESTIONS.md`, Q1).
 
 ## 1. What it does
 
@@ -72,7 +72,7 @@ Point-light ambient is added after the GI step in the per-pixel path, and it is 
 
 ## 7. Known limitations
 
-- The code has not been compiled or run in the game. Shader compilation, uniform names and the settings window are unverified (Q1, Q2, Q8).
+- The build passes, but the effect has not been checked in the game. The uniform values on screen and the settings window are unverified (Q1, Q2). Shader compilation is covered by the build (Q8).
 - The vertex path has no shadow term. Objects lit per vertex do not get shadowed ambient light (Q5).
 - `giUp` assumes the view matrix has no scale. This holds for an ordinary camera. Check it in a rolled or pitched camera view (Q6).
 - `giHemisphereFactor` requires a unit-length normal. All current callers pass one. A new caller must do the same.

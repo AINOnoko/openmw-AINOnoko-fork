@@ -6,11 +6,11 @@ Branch: `feature/global-illumination`. Details of the audit: `docs/agents/REPORT
 
 ## Blocking
 
-### Q1. Does GI-lite compile and run?
+### Q1. Does GI-lite work correctly in the game?
 
-- Unknown: the GLSL, C++ and settings-window code has never been compiled or run in the game.
-- Why it matters: the branch is not ready until it builds and the effect is seen on screen.
-- To settle: build OpenMW with the instructions in `BUILD.md` on a machine with the dependencies. Check that the shaders compile, the uniforms `giUp`, `giHemisphereStrength` and `giShadowStrength` are set, and the settings window opens.
+- Known: the build passes (`ninja -C build openmw`, reported in `docs/agents/REPORTS.md`, section 17). Unknown: the GI effect and the settings window have not been checked in the game.
+- Why it matters: the branch is not ready until the effect is seen on screen.
+- To settle: run the built game (instructions in `BUILD.md`). Check that the uniforms `giUp`, `giHemisphereStrength` and `giShadowStrength` are set, and the settings window opens.
 - Not possible in the current sandbox: the dependencies (OSG, Bullet, MyGUI, Boost, and others) are missing and there is no root access.
 
 ### Q2. Is the settings window still valid after the layout fix?
@@ -51,8 +51,8 @@ Branch: `feature/global-illumination`. Details of the audit: `docs/agents/REPORT
 
 ### Q8. Do the shaders compile?
 
-- Unknown: `glslangValidator` and `glslc` are not installed in the sandbox.
-- To settle: compile the shaders in a real build, or validate `gi.glsl` and the two lighting files with `glslangValidator` on a machine that has it.
+- Mostly settled: the build compiles the shaders (`docs/agents/REPORTS.md`, section 17). `glslangValidator` and `glslc` are not installed in the sandbox, so no separate check was run.
+- To settle: nothing more is needed unless a shader fails in the game. Otherwise validate `gi.glsl` and the two lighting files with `glslangValidator`.
 
 ## Documentation and process
 
