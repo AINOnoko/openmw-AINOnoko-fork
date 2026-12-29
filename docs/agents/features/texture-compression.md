@@ -44,6 +44,19 @@ The saving is about 6 to 8 times. This brings a 300-material cell from about 4.7
 - The user chose KTX2 over DDS (this stage). DDS was the alternative: it works, but its BC7 header is less clear and the format is less standard in Vulkan tools.
 - No supercompression in API 1 (Zstandard or Basis). It can be added later as a container option without changing the layout.
 
+## 3a. NTC gate (RTX 30 series and newer)
+
+Rules, from the user's decision:
+- **Compression** (`texconv --ntc load`) runs only when the device passes the gate. On any other GPU the option stops with an error and exit code 1. It does not fall back silently.
+- **Runtime:** the game uses NTC data only on a device that passes the gate. On all other devices it uses the BCn data in the same KTX2 set. This is why BCn is always written, even with `--ntc load`.
+- **Gate check:** NVIDIA vendor ID (0x10DE), and a device whitelist for the RTX 30 series and newer. The check is on the device name and the compute capability (Ampere consumer GPUs are compute capability 8.6, from memory; to check on the user's machine in S2a). A name alone is not enough.
+- "30 series and newer" is our reading of "only from the 30 series". RTX 40 and RTX 50 are included. Tell the user if this is not what was meant.
+
+What the gate means in practice:
+- In **Inference on Load** mode the game's runtime texture is BCn in both cases. NTC saves **disk and download size and bus transfer**, not VRAM. The gate limits who gets the smaller files, not the speed. This is the consequence of the mode; it is the user's decision to keep it.
+- The reference card for performance (GTX 1660) is not an RTX 30 card. It cannot test the NTC path. The NTC test (L2 and L3 in section 5) needs an RTX 30 or newer machine.
+- The NTC library requires its own version and driver; the exact versions are checked in S2a.
+
 ## 4. Tool: `texcomp` and `texconv`
 
 Unix composition (`render-architecture.md`, principle 4):
@@ -56,7 +69,7 @@ Unix composition (`render-architecture.md`, principle 4):
 New options:
 - `--quality fast|normal|best`
 - `--format ktx2|png` (default `ktx2`)
-- `--ntc load` (NTC, Inference on Load: NTC file in, BCn in KTX2 out; needs the NTC library and an SM6 GPU, decided by the user, Q35)
+- `--ntc load` (NTC, Inference on Load: writes NTC data next to the BCn KTX2 files; refuses to run unless the device passes the RTX 30+ gate, section 3a)
 - `--max-size N` (existing)
 
 ## 5. Tests and acceptance
@@ -69,7 +82,7 @@ New options:
 ## 6. Decisions
 
 - Container: KTX2 (decided by the user).
-- Neural compression (decided by the user): NTC is added to the converter now, as an option, in the mode **Inference on Load** only. This mode decodes NTC to BCn when the material is loaded, so the runtime path is the same as BC7/BC5/BC4 and there is no per-frame cost. Its gain is smaller disk size and less transfer over the bus, not less VRAM (`[3]`, `[5]` above). Inference on Sample, which saves VRAM but costs frame time, is not added; it stays a research item after S7.
+- Neural compression (decided by the user): NTC is added to the converter now, as an option, in the mode **Inference on Load** only. **Gate (user, this stage): NTC works only on NVIDIA RTX 30 series and newer.** Older cards, including the GTX 1660 reference card, never use NTC. This mode decodes NTC to BCn when the material is loaded, so the runtime path is the same as BC7/BC5/BC4 and there is no per-frame cost. Its gain is smaller disk size and less transfer over the bus, not less VRAM (`[3]`, `[5]` above). Inference on Sample, which saves VRAM but costs frame time, is not added; it stays a research item after S7.
 - Opacity as a separate BC4 file (proposal, not yet confirmed) or folded into albedo alpha. Still open, not yet recorded as a question.
 
 ## 7. Not in API 1

@@ -130,3 +130,8 @@ See `AGENTS.md`, section 10.
 - Q34: pack failure falls back to `none` with a notice (`shader-packs.md`, section 6).
 - Q35: NTC added to the converter in Inference on Load mode only; Inference on Sample stays out (`texture-compression.md`, section 6).
 - Q32: scope of 120 FPS by preset postponed until the first measurement on the GTX 1660.
+
+## NTC gate
+
+- NTC only on NVIDIA RTX 30 series and newer (`texture-compression.md`, section 3a). Compression refuses on other GPUs; the runtime uses NTC only on passing GPUs and BCn elsewhere.
+- Consequence: the GTX 1660 reference card cannot test NTC. NTC tests need an RTX 30+ machine.
