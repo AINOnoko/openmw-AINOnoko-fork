@@ -195,7 +195,7 @@ This table lists all questions from `OPEN_QUESTIONS.md`. "Document" means the qu
 | Q1 GI-lite works in the game | Open | Machine | Run the game, check uniforms and window (`BUILD.md`). |
 | Q2 Settings window valid | Open | Machine | Open Lights tab in the game. |
 | Q4 GI strengths | Open | Machine | Compare screenshots; the user chooses the final values. |
-| Q5 Shadow in vertex path | Decided, design open | Design + Machine | Decision: add the shadow term. Open: where the vertex-stage value comes from (section 6.1). |
+| Q5 Shadow in vertex path | Decided in principle; the source is decided inside the `openmw-default` pack (user, this stage) | Pack design (S2c) | Not an engine change now. See section 6.1. |
 | Q6 `giUp` for every camera | Open | Machine | Check a rolled or pitched camera. |
 | Q8 Shaders compile | Open | Machine | Run `glslangValidator` on `gi.glsl` and the lighting files, or rely on the game build. |
 | Q9 Translate `BUILD.md` | Done | Document | This commit. |
@@ -214,6 +214,8 @@ No question is closed by a guess. A question that is "Machine" stays open until 
 ## 6. Design decisions written in this stage
 
 ### 6.1 Q5: shadow term in the vertex path
+
+User decision (this stage): the question of where the vertex-path shadow value comes from is decided in the `openmw-default` pack (S2c), not in the engine. The engine provides the same shadow inputs to all packs (`shader-packs.md`, section 3). The analysis below stays as the input to that decision.
 
 Decision (user): add the shadow term to the vertex path.
 
@@ -270,6 +272,6 @@ Proposal: minimum Vulkan 1.2 with descriptor indexing required; Vulkan 1.3 featu
 ## 8. What happens next
 
 1. S0 documentation is complete when the user accepts this plan.
-2. The user answers the open decisions in section 7 and chooses an option for Q5 (section 6.1), and confirms the decisions in `texture-compression.md` (section 6) and `shader-packs.md`.
+2. Q5 is handled in the `openmw-default` pack design (S2c).
 3. S1 starts on the user's machine: the agent writes `rhi` with L1 tests where possible, and the user runs `rhi-test`.
 4. The machine checks in section 5 are run by the user as each stage needs them. Results go to `REPORTS.md`.

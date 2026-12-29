@@ -135,3 +135,12 @@ See `AGENTS.md`, section 10.
 
 - NTC only on NVIDIA RTX 30 series and newer (`texture-compression.md`, section 3a). Compression refuses on other GPUs; the runtime uses NTC only on passing GPUs and BCn elsewhere.
 - Consequence: the GTX 1660 reference card cannot test NTC. NTC tests need an RTX 30+ machine.
+
+## Question round (user answers)
+
+- Q36 Vulkan 1.2 minimum; 1.3 optional.
+- Q37 principles 11–13 added to `render-architecture.md`.
+- Q38 opacity as a separate BC4 file.
+- Q39 Q5 decided inside the `openmw-default` pack (S2c), not in the engine.
+- Still open and not answerable here: Q1, Q2, Q4, Q6, Q8, Q12, Q13, Q15, Q27 (need the user's machine or a model run).
+- The RTX 30+ scope for NTC (includes RTX 40 and 50) is still unconfirmed.

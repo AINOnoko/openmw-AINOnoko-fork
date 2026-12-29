@@ -29,6 +29,8 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 
 ### Q5. Should vertex-lit objects get the shadow term too?
 
+Updated (user, this stage): the answer is decided inside the `openmw-default` pack, not in the engine. Owner: S2c (`shader-packs.md`). Not an engine change now.
+
 - Current behaviour: vertex lighting applies only the hemisphere term. Per-pixel lighting applies both terms.
 - Why it matters: some objects may look different depending on which lighting path they use.
 - Options: leave it as it is and document it in the tooltip, or add a shadow term to the vertex path (it has no shadow input today).
@@ -77,6 +79,22 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 ## Render architecture (branch `AINO-render-init`)
 
 ## Resolved
+
+### Q36. Minimum Vulkan version
+
+Answer (user): Vulkan 1.2 minimum. 1.3 features only when present. Recorded in `render-architecture.md`, section 2.1.
+
+### Q37. Principles 11–13
+
+Answer (user): add all three (silence and repair, least surprise, clarity). Recorded in `render-architecture.md`, section 0.
+
+### Q38. Opacity storage
+
+Answer (user): a separate BC4 file, one role per file. Recorded in `texture-compression.md`, section 2.
+
+### Q39. Where Q5 is decided
+
+Answer (user): inside the `openmw-default` pack design, not in the engine now. Recorded in `development-plan.md`, section 6.1.
 
 ### Q32. Scope of the 120 FPS target by preset
 

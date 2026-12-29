@@ -25,7 +25,7 @@ Findings, with sources:
 | `detail`, `decal` | BC7 (colour) or BC4 (mask) | 1 or 0.5 | chosen by the converter from the source channels |
 
 Notes:
-- `opacity` is a separate BC4 file. Folding it into albedo alpha (BC7) would save a file, but it breaks the one-role-per-file rule (`texture-sets.md`). That rule holds for the runtime format too. This is a proposal; the user can overrule it.
+- `opacity` is a separate BC4 file (decided by the user). Folding it into albedo alpha (BC7) would save a file, but it breaks the one-role-per-file rule (`texture-sets.md`), which holds for the runtime format too.
 - Mipmaps are generated for every role, down to 4×4. Normal maps are re-normalised in each mip. Colour mips are filtered in linear light for `albedo` and `emissive` (proposal, to be checked on real textures, Q27).
 - Compression quality is set per role in the converter (`--quality fast|normal|best`). The default for `albedo` is `best`.
 
@@ -83,7 +83,7 @@ New options:
 
 - Container: KTX2 (decided by the user).
 - Neural compression (decided by the user): NTC is added to the converter now, as an option, in the mode **Inference on Load** only. **Gate (user, this stage): NTC works only on NVIDIA RTX 30 series and newer.** Older cards, including the GTX 1660 reference card, never use NTC. This mode decodes NTC to BCn when the material is loaded, so the runtime path is the same as BC7/BC5/BC4 and there is no per-frame cost. Its gain is smaller disk size and less transfer over the bus, not less VRAM (`[3]`, `[5]` above). Inference on Sample, which saves VRAM but costs frame time, is not added; it stays a research item after S7.
-- Opacity as a separate BC4 file (proposal, not yet confirmed) or folded into albedo alpha. Still open, not yet recorded as a question.
+- Opacity: a separate BC4 file (decided by the user, this stage). It keeps the one-role-per-file rule.
 
 ## 7. Not in API 1
 

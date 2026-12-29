@@ -23,6 +23,9 @@ These rules decide every module boundary below.
 8. **Replace, do not patch.** A module that is wrong is rewritten behind the same interface, not extended with flags.
 9. **Build one thing at a time.** A milestone (section 4) adds one capability. No code is written for a later milestone "in advance".
 10. **Keep the old path until the new one is proven.** The GL path stays until Vulkan reaches parity (Q19).
+11. **Silence and repair.** A tool prints only what the reader needs. An error stops the work and says where, with `file:line` and exit code 1. No silent fallback (decided by the user, this stage).
+12. **Least surprise.** Settings keep their names and meanings across the transition, unless the change is recorded in `OPEN_QUESTIONS.md` (decided by the user, this stage).
+13. **Clarity.** Code and documents are written for the next maintainer (decided by the user, this stage).
 
 ## 1. Scope: what the change touches
 
@@ -63,7 +66,7 @@ Each module has its own tests. A module that fails its test is fixed before anyt
 ### 2.1 RHI (`components/rhi/`)
 
 - A thin C++ layer over Vulkan: device, queue, swapchain, buffer, image, sampler, pipeline, descriptor set, command buffer, fence, semaphore.
-- Vulkan 1.3 core only: dynamic rendering, synchronization2, descriptor indexing (core in 1.2), multiview (core in 1.1).
+- Vulkan 1.2 minimum (decided by the user, this stage). Descriptor indexing (core in 1.2) and multiview (core in 1.1) are required. Vulkan 1.3 features (dynamic rendering, synchronization2) are used only when the device has them; the GTX 1660 driver support for 1.3 is experimental (`references.md`, section 7).
 - Memory through VulkanMemoryAllocator (VMA). Validation layers in debug builds.
 - No Vulkan type leaves the module. Callers use the module's own handles.
 - The window surface comes from SDL2 (`SDL_Vulkan_CreateSurface`, `components/sdlutil`).
