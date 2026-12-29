@@ -111,7 +111,7 @@ Screen space is split into tiles (`16 x 16` pixels, proposal). Depth is split in
 slice(z) = floor( N * log(z / near) / log(far / near) )      for z in [near, far]
 ```
 
-Source: Olsson and Assarsson, 2012 ("Clustered Deferred and Forward Shading"). Known, not re-checked.
+Source checked (formula, via two write-ups that cite Olsson, Billeter and Assarsson 2012: Mmzala's "Clustered Shading" and the Forward+ notes). The paper itself was not opened.
 
 Light assignment: each light's sphere or cone is tested against cluster AABBs on the CPU or in a compute pass. Output: a list per cluster. Cap: 32 lights per cluster (proposal); above that, the lowest-contribution lights are dropped and a warning is logged (`rend.13`).
 
@@ -123,13 +123,13 @@ Inverse-square with a smooth window, so lights end exactly at their radius `r`:
 att(d) = saturate(1 - (d / r)^4)^2 / (d^2 + 1)
 ```
 
-Source: Karis, 2013 (UE4 "Real Shading in Unreal Engine 4"). Known, not re-checked. The `+1` avoids the singularity at `d = 0`; with world units in centimetres the term is small compared to `d^2` for normal lights.
+Source: Karis, 2013 (UE4 "Real Shading in Unreal Engine 4"). Form not re-fetched in this step. The `+1` avoids the singularity at `d = 0`; with world units in centimetres the term is small compared to `d^2` for normal lights.
 
 ## 7. Physically based shading
 
 ### 7.1 BRDF
 
-Cook-Torrance microfacet specular with GGX distribution, Smith height-correlated visibility, and Schlick Fresnel. Diffuse is Lambert, divided by pi. Source: Karis 2013; Heitz 2014 for the height-correlated Smith form ("Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs"). Known, not re-checked.
+Cook-Torrance microfacet specular with GGX distribution, Smith height-correlated visibility, and Schlick Fresnel. Diffuse is Lambert, divided by pi. Source checked: the height-correlated Smith `V` below matches Filament's documentation, which cites Heitz 2014 ("Understanding the Masking-Shadowing Function in Microfacet-Based BRDFs"). GGX `D` is the standard form in the same sources.
 
 ```
 alpha = roughness^2
@@ -156,7 +156,7 @@ Single-scattering GGX loses energy at high roughness. Compensation (multi-scatte
 - Convention: OpenGL, Y up (Q27).
 - Decoding from BC5: `n.xy = 2 * tex.rg - 1`, `n.z = sqrt(max(0, 1 - n.x^2 - n.y^2))`. BC5 stores two channels, so the third is rebuilt.
 - Tangent frame: per-vertex tangent from UV derivatives (per-pixel derivatives are an alternative, cost is higher). Proposal: per-vertex, computed at load time in `nifrender`.
-- Normal mapping after mip filtering: where the normal map averages to a shorter vector, specular must be widened (Toksvig, 2005, "Mipmapping Normal Maps"). Known, not re-checked. Form used in the proposal: with `n_len = |n_avg|` and specular power `p = 2 / alpha^2 - 2`, the scaled power is `p' = p * n_len / (n_len + p * (1 - n_len))`, then `alpha' = sqrt(2 / (p' + 2))`. The exact form is confirmed in the source before S2 (section 12).
+- Normal mapping after mip filtering: where the normal map averages to a shorter vector, specular must be widened (Toksvig, 2004, "Mipmapping Normal Maps"; NVIDIA technical brief, 2006). Source checked: the Toksvig factor is `f_t = |Na| / (|Na| + s (1 - |Na|))`, where `s` is the shininess exponent. Form used in the proposal: with `n_len = |n_avg|` and specular power `p = 2 / alpha^2 - 2`, the scaled power is `p' = p * n_len / (n_len + p * (1 - n_len))`, then `alpha' = sqrt(2 / (p' + 2))`. The energy-normalisation step of the widened highlight is a separate formula in the same brief and is not part of this proposal.
 
 ### 7.5 Material heuristics from Morrowind textures
 
@@ -173,7 +173,7 @@ Morrowind does not provide roughness, metallic, height, subsurface, or porosity 
 ### 8.1 Exposure and tone mapping
 
 - Exposure: automatic exposure from the average luminance of the previous frame, adapted with an exponential moving average: `E_t = E_{t-1} + (E_target - E_{t-1}) * (1 - exp(-dt / tau))`. Proposal: `tau = 1.0 s` (brighter), `tau = 0.3 s` (darker), to match eye adaptation. Average luminance from a log-average (geometric mean) over a downsampled buffer: `L_avg = exp(mean(log(L + eps)))`.
-- Tone mapping: a fitted ACES curve (Narkowicz, 2015). Known, not re-checked:
+- Tone mapping: a fitted ACES curve (Narkowicz, 2016 post; source checked). The fit is pre-exposed: input 1 maps to about 0.8 output. For the original ACES curve, multiply the input by 0.6 first. Set the exposure step accordingly. Fit:
 
 ```
 f(x) = (x * (2.51 x + 0.03)) / (x * (2.43 x + 0.59) + 0.14)
@@ -183,7 +183,7 @@ Reinhard (`x / (1 + x)`) is the fallback for debug output.
 
 ### 8.2 TAA
 
-Temporal accumulation with jittered projection (Halton, section 2), reprojection with the previous frame's motion vectors, and neighbourhood clamping in YCoCg space. Source: Karis, 2014 ("High Quality Temporal Supersampling"). Known, not re-checked.
+Temporal accumulation with jittered projection (Halton, section 2), reprojection with the previous frame's motion vectors, and neighbourhood clamping. Source checked: Karis, 2014 ("High Quality Temporal Supersampling"), slides read: clamp to the min and max of the 3x3 neighbourhood, with the box shaped in YCoCg. Variance clipping (Salvi, 2016) is the alternative, not chosen yet.
 
 ```
 history' = lerp(history_reprojected_clamped, current, alpha)     alpha ≈ 0.1
@@ -195,7 +195,7 @@ TAA is optional at the preset level, and it changes the cost. Its benefit is mea
 
 ### 8.3 Bloom
 
-Dual-filter downsample and upsample chain (Jimenez, 2014, SIGGRAPH "Next Generation Post Processing in Call of Duty: Advanced Warfare"). Known, not re-checked. Five levels, proposal. Cheaper than a gaussian at the same radius.
+Dual-filter downsample and upsample chain (Jimenez, 2014, SIGGRAPH "Next Generation Post Processing in Call of Duty: Advanced Warfare"). Source checked by two secondary write-ups: 13-tap downsample, 9-tap tent upsample, Karis average for anti-flicker on the first level. Five levels, proposal.
 
 ## 9. Atmosphere: fog, volumetric fog, clouds
 
@@ -227,7 +227,7 @@ Phase function: Henyey-Greenstein (`g` ~ 0.3 for haze, proposal):
 p(theta, g) = (1 - g^2) / ( 4 pi (1 + g^2 - 2 g cos(theta))^(3/2) )
 ```
 
-Source: Hillaire, 2015 ("Physically Based and Unified Volumetric Rendering in Frostbite", SIGGRAPH). Known, not re-checked. Note: the Frostbite source is listed as unverified in `references.md`; check before citing.
+Source checked: Hillaire, 2015 ("Physically Based and Unified Volumetric Rendering in Frostbite", SIGGRAPH), slides read through a secondary copy. The energy-conserving integral per slice is `(S - S e^{-sigma_t D}) / sigma_t`, which is the accumulation above. The grid size 160 x 90 x 64 is a project proposal, not from the paper. This is the volumetric paper, not the Frostbite FrameGraph in `references.md` [6], which remains unverified.
 
 Grid size: 160 x 90 x 64 froxels (proposal, about 0.9 M cells). Memory: 4 channels x 16-bit float = 7.4 MB per frame. Cost measured in S4.
 
@@ -277,24 +277,27 @@ Box filter in linear light (section 1). Normal maps: renormalise after averaging
 
 Per 1024 x 1024 texture with full mip chain (about 4/3 of base): uncompressed RGBA8 = 4 MiB base, about 5.3 MiB with mips. BC7 = 1 MiB base, about 1.33 MiB with mips. The reduction from BCn alone is 4x. The figure of 6–8x that appears in earlier working notes is not in `texture-compression.md`, and no source for it is recorded. It may come from removing channels (for example, packing four roles into one BC7 file), which is a different effect. Source for block sizes: section 11.1.
 
-## 12. What to verify next (open items)
+## 12. Verification results and open items
 
-These are items in this document that are not yet checked against a fetched source. The list is the work for the verification pass before S-stages start.
+Checked in this step (secondary copies where noted; see `verification.md`):
 
-1. Gribb-Hartmann plane extraction, including the Vulkan depth-range difference (3.1).
-2. Olsson-Assarsson clustered slicing formula (6.1).
-3. Karis 2013 falloff and GGX form, Heitz 2014 Smith form (6.2, 7.1).
-4. Toksvig 2005 normal-map specular correction, exact form (7.4).
-5. Narkowicz ACES fit (8.1).
-6. Karis 2014 TAA and clamp (8.2).
-7. Jimenez 2014 dual filter (8.3).
-8. Height-fog closed form (9.1, derivation written; not checked against a source); Hillaire 2015 froxel formulas (9.2).
-9. Schneider 2015 cloud approach (9.3).
-10. Ramamoorthi-Hanrahan 2001 SH irradiance weights (10).
-11. Mean-angle normal error and 3-degree threshold: proposal only (11.2).
-12. The 6–8x compression ratio: arithmetic in 11.4 says 4x for BC.
+| # | Item | Result |
+|---|---|---|
+| 1 | Gribb-Hartmann plane extraction (3.1) | Confirmed (secondary copy). Vulkan `near = r2` follows from the [0,1] depth range; spec text not fetched. |
+| 2 | Olsson-Assarsson clustered slicing (6.1) | Confirmed by two write-ups; `Z_k = near (far/near)^(k/N)` and the log form agree. |
+| 3 | Karis 2013 falloff and GGX form, Heitz 2014 Smith (6.2, 7.1) | Smith height-correlated form confirmed (Filament docs). Falloff not re-fetched. |
+| 4 | Toksvig normal-map correction (7.4) | Confirmed: `f_t = |Na| / (|Na| + s (1 - |Na|))` (NVIDIA brief). Year corrected to 2004. |
+| 5 | Narkowicz ACES fit (8.1) | Confirmed. Pre-exposure note added (input x 0.6 for the original ACES). |
+| 6 | Karis 2014 TAA clamp (8.2) | Confirmed (slides). |
+| 7 | Jimenez 2014 dual filter (8.3) | Confirmed by two secondary write-ups. |
+| 8 | Height-fog closed form (9.1) | **Not checked.** Derived from the integral; source still missing. |
+| 8b | Hillaire 2015 froxel integral (9.2) | Confirmed (secondary read of the slides). Grid size is a proposal. |
+| 9 | Schneider 2015 cloud approach (9.3) | Not checked in this step. |
+| 10 | Ramamoorthi-Hanrahan 2001 SH weights (10) | Not checked in this step. |
+| 11 | Mean-angle normal error, 3 degree threshold (11.2) | Proposal only. |
+| 12 | 6–8x compression ratio | Not in `texture-compression.md`; block arithmetic gives 4x for BCn. Do not quote 6–8x. |
 
-Open point: the 6–8x figure is not in `texture-compression.md`; the arithmetic gives 4x for BCn over RGBA8. Do not quote 6–8x until a source or a measurement exists.
+Still open for the next pass: items 8, 9, 10, 11.
 
 ## 13. Summary: decisions
 

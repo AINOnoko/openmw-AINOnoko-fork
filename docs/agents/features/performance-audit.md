@@ -2,7 +2,38 @@
 
 Status: review, branch `AINO-render-init`. Note: the target was later changed to 120 FPS; the 60 FPS numbers below are kept as the history of this review, and the current budgets are in `performance-and-tools.md`, A1. Question checked: do our decisions, taken together, break the 60 FPS target (Q18) on the reference GPU (GTX 1660, `references.md`, section 7)? Method: read each decision against `performance-and-tools.md`, sum the stated budgets, and estimate the cost of the parts that have no budget. Numbers marked **estimate** are arithmetic from stated assumptions, not measurements.
 
-## 1. Short answer
+## 0. Recalculation at 120 FPS (current target)
+
+The sections 1 to 8 below were written for 60 FPS (16.67 ms, GPU 12 ms). They are kept as history. The current target is 120 FPS on GTX 1660 at 1080p (8.33 ms), with the GPU budget of 7.0 ms and the rows of `performance-and-tools.md`, A1. This section redoes the sum with those numbers.
+
+| Pass (A1 row) | Cost, ms | Low | Medium | High |
+|---|---|---|---|---|
+| Depth pre-pass | 0.5 | yes | yes | yes |
+| Shadow maps | 1.2 | yes | yes | yes |
+| Cluster build and cull compute | 0.4 | yes | yes | yes |
+| Opaque (forward) and lights | 2.2 | yes | yes | yes |
+| GI terms | 0.3 | off | yes | yes |
+| Sky, water, transparent | 0.8 | yes | yes | yes |
+| SSAO and SSR | 0.5 | off | yes | yes |
+| Post chain (fog, clouds, tonemap, AA) | 1.0 | yes | yes | yes |
+| UI | 0.2 | yes | yes | yes |
+| Everything else | 0.4 | yes | yes | yes |
+| **GPU sum** | | **6.7** | **7.5** | **above 8.3 (not yet valued)** |
+| GPU budget | | 7.0 | 7.0 | 7.0 |
+| Margin | | 0.3 | **-0.5** | below -1.3 |
+
+Reading (estimate: the sums are the stated A1 costs, not measurements):
+
+- **Low fits, with 0.3 ms margin.** The margin is smaller than the 0.5 ms headroom that A1 asks for. Low runs at 120 FPS only if the rows are measured below their stated cost.
+- **Medium is 0.5 ms over.** Either SSAO or SSR moves to half resolution, or the GI-lite and SSAO rows are reduced. The choice is open until the first measurement (Q32).
+- **High cannot be on the GTX 1660 at 120 FPS** with the rows as stated. The High preset does not get the 120 FPS target. Whether High keeps a lower target is the user's decision (Q32).
+- **The old unbudgeted rows are now in A1.** Depth pre-pass, clusters, SSAO and SSR have their own rows. Culling compute (M6) is still not budgeted.
+- **The CPU render thread target is 2.5 ms, not 6 ms.** The main-thread game budget of 5.0 ms is outside this renderer (A1). Section 5 below still applies to it.
+- **Compression and VRAM** (section 4) matter for bandwidth at 120 FPS as well. The BCn texture path (`texture-compression.md`) is still the first item on the list.
+
+Required follow-up: measure the rows on GTX 1660 at the first milestone that has them (S2 for shadows and opaque, S4 for clusters), then choose the presets. Q32 stays open until then.
+
+## 1. Short answer (60 FPS version, history)
 
 Yes, the design as written puts the frame budget at risk, in three places:
 
@@ -35,7 +66,7 @@ The unbudgeted rows are not small in practice. A depth pre-pass over the whole o
 
 **Conclusion:** the budget must be redone once the passes are fixed, and the headroom is not enough. Until a measurement exists, the budget is a target and the design is not proven to meet it.
 
-## 3. The Photon-like look versus 60 FPS
+## 3. The Photon-like look versus 60 FPS (history; see section 0 for 120 FPS)
 
 `custom-render-stack.md`, section 4 sets Photon-like as the look. The parts of that look that are costly on a GTX 1660 are volumetric fog, volumetric clouds, SSR and GI. Each is a per-pixel or per-step cost:
 - Volumetric clouds are a ray march through a volume; they usually need a reduced resolution and temporal reuse to be cheap.

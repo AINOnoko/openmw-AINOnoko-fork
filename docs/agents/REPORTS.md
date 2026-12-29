@@ -173,3 +173,10 @@ See `AGENTS.md`, section 10.
 - Q43: machines below GL 4.3 keep the vanilla OpenMW rendering path.
 - Q44: LOD far distance 7168 for now; final value by measurement on GTX 1660.
 - Fixes: NTC gate marked as the user's rule (Q35); Vulkan 1.3 on Turing marked experimental; Frostbite source marked NOT VERIFIED; two new documents linked in `development-plan.md`.
+
+## Check pass (this stage)
+
+- `algorithms-and-math.md`: section 12 rewritten as a results table. Confirmed: plane extraction, clustered slicing, Toksvig, Smith visibility, ACES (pre-exposure note added), TAA clamp, bloom chain, froxel integral. Not checked: height fog, clouds, SH weights, normal-error threshold.
+- `performance-audit.md`: section 0 added with the 120 FPS sums. Low 6.7 ms (margin 0.3); Medium 7.5 ms (over by 0.5); High not reachable on GTX 1660 with the stated rows. Estimate only.
+- `verification.md`: section 5 added with this pass's results and two open rows (Frostbite, 6–8x).
+- `references.md`, section 4: NVIDIA recommendations confirmed; MDI bullet not re-checked.

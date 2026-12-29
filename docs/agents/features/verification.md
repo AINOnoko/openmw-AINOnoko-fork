@@ -127,3 +127,24 @@ Status: review, branch `AINO-render-init`. Date of review: this stage. Each clai
 33. https://developer.nvidia.com/blog/vulkan-dos-donts/
 34. https://cscie2x.dce.harvard.edu/hw/ch01s06.html
 35. http://www.catb.org/esr/writings/taoup/html/philosophychapter.html
+
+## 5. Check pass (this stage): results
+
+Done after the algorithms document was written. Secondary copies are marked as such; a claim marked "secondary" is not verified against the primary paper.
+
+| Claim | Where | Status | Source |
+|---|---|---|---|
+| Frustum planes from rows of P*V (Gribb-Hartmann 2001); normalise by the xyz length | algorithms-and-math 3.1 | Confirmed (secondary copy of the paper's formulas) | Gribb-Hartmann PDF as linked from a public code sample |
+| Vulkan clip depth [0,1]: near plane is row 2 alone | algorithms-and-math 3.1 | Known consequence of Vulkan clip space; spec text not fetched | — |
+| Exponential clustered slicing `Z_k = near (far/near)^(k/N)`; log form `floor(N log(z/near)/log(far/near))` | algorithms-and-math 6.1 | Confirmed (two write-ups citing Olsson et al. 2012) | Mmzala "Clustered Shading"; Forward+ notes |
+| Toksvig factor `f_t = |Na| / (|Na| + s(1 - |Na|))` | algorithms-and-math 7.4 | Confirmed; year 2004 (brief dated 2006) | NVIDIA "Mipmapping Normal Maps" |
+| Height-correlated Smith visibility `V = 0.5 / (NoL sqrt(...) + NoV sqrt(...))` | algorithms-and-math 7.1 | Confirmed | Filament documentation citing Heitz 2014 |
+| ACES fit `(x(2.51x+0.03))/(x(2.43x+0.59)+0.14)`; fit is pre-exposed (input x 0.6 for original ACES) | algorithms-and-math 8.1 | Confirmed | Narkowicz 2016 post |
+| TAA neighbourhood clamp, min/max of 3x3, YCoCg box | algorithms-and-math 8.2 | Confirmed | Karis 2014 slides (copy) |
+| Dual-filter bloom: 13-tap down, 9-tap tent up, Karis average | algorithms-and-math 8.3 | Confirmed (secondary) | Jimenez 2014 as cited in two write-ups |
+| Froxel integral `(S - S e^{-sigma_t D}) / sigma_t` | algorithms-and-math 9.2 | Confirmed (secondary read of slides) | Hillaire 2015 slides, via a blog summary |
+| Height-fog closed form | algorithms-and-math 9.1 | **Not checked** | — |
+| Cloud approach (Schneider 2015), SH irradiance weights (Ramamoorthi-Hanrahan 2001) | algorithms-and-math 9.3, 10 | Not checked | — |
+| NVIDIA Vulkan recommendations (submits, pipeline binds, pipeline cache, specialization constants) | references section 4 | Confirmed | NVIDIA technical blog "Vulkan Dos and Don'ts" |
+| Frostbite FrameGraph (GDC 2017) | references 6 | **Not verified** (slides not fetched; the 2015 volumetric paper is a different source) | — |
+| 6–8x texture compression ratio | earlier working notes | **Not supported**: block arithmetic gives 4x for BCn over RGBA8 | — |
