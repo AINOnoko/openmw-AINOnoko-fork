@@ -203,3 +203,17 @@ Answer (user): no height (parallax) in the first renderer. Height is not extract
 
 - Answer (user): mid-range PC, 1080p, 60 FPS.
 - Updated (user, later): target is 120 FPS on GTX 1660 (8.33 ms per frame). The 60 FPS budgets are withdrawn; see `performance-and-tools.md`, A1.
+
+### Q42. Keep MyGUI during the transition?
+
+- Answer (user): yes. The old UI runs beside litehtml until the transition ends (Q28). The removal point is decided at the end of S6 by the settings-window pilot.
+- Consequence: `uirender` and the MyGUI backend both stay in the tree until S6 closes. MyGUI 3.5.2 is not used for new windows.
+
+### Q43. What happens to machines below GL 4.3?
+
+- Answer (user): they keep the vanilla OpenMW rendering path (the existing OSG pipeline). They do not get the new renderer or its features.
+- Consequence: the vanilla OSG path stays in the tree while GL is still a backend. Release notes must say which GPUs get which path. This answer replaces the open point in Q16.
+
+### Q44. Far distance for LOD
+
+- Answer (user): 7168 units for now (as in `settings-default.cfg`). The final value is decided by measurement on GTX 1660 (`algorithms-and-math.md`, 4.3).

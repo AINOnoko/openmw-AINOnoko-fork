@@ -205,7 +205,9 @@ This table lists all questions from `OPEN_QUESTIONS.md`. "Document" means the qu
 | Q12 Large registers for the model | Open | Machine (model run) | Test task, measure tokens. |
 | Q13 `AGENTS.md` correct for the model | Open | Machine (model run) | Small task, check register use. |
 | Q15 GI cost per frame | Open | Machine | Measure frame time with GI off and on. |
-| Q16 Minimum GL version | Resolved | User | GL 4.3 for the default path during transition. |
+| Q16 Minimum GL version | Resolved | User | GL 4.3 for the default path during transition. Below 4.3: vanilla path (Q43). |
+| Q42 MyGUI during transition | Resolved | User | Kept beside litehtml until S6 ends (Q28). |
+| Q44 LOD far distance | Resolved for now | User | 7168; final value by measurement. |
 | Q27 Texture heuristics | Partly resolved | Machine | Normal convention: OpenGL (resolved). Roughness, metallic, AO defaults: check on real textures. |
 | Q17–Q26, Q28–Q31 | Resolved | Earlier commits | Recorded in `OPEN_QUESTIONS.md`. |
 

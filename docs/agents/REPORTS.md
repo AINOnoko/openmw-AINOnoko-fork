@@ -166,3 +166,10 @@ See `AGENTS.md`, section 10.
 - Each entry is marked: source checked, known but not re-checked, or proposal. Only block sizes (BC4/5/7) are source-checked in this session.
 - Section 12 lists 12 items to verify against fetched sources before the matching stage starts.
 - Open point: the "6–8x" compression ratio is not in `texture-compression.md`; the block arithmetic gives 4x for BCn alone.
+
+## Planning decisions (user, this stage)
+
+- Q42: MyGUI kept beside litehtml during the transition; removal decided at the end of S6.
+- Q43: machines below GL 4.3 keep the vanilla OpenMW rendering path.
+- Q44: LOD far distance 7168 for now; final value by measurement on GTX 1660.
+- Fixes: NTC gate marked as the user's rule (Q35); Vulkan 1.3 on Turing marked experimental; Frostbite source marked NOT VERIFIED; two new documents linked in `development-plan.md`.
