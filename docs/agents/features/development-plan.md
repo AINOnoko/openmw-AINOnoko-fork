@@ -24,6 +24,9 @@ Rule (principle 9 in `render-architecture.md`): a stage adds one capability. Not
 | S0 | Documentation and architecture | this set of documents, registers | no |
 | S1 | `rhi` and `rhi-test` (M0) | window with a Vulkan clear, validation clean | yes (GPU, driver) |
 | S2 | `nifrender` and one mesh (M1) | one NIF drawn with one material | yes (Morrowind data) |
+| S2a | Texture compression: `texcomp`, KTX2 writer, `texconv` writes KTX2 (`texture-compression.md`) | compressed materials, sizes in `REPORTS.md` | partly (L2 and L3 on the user's machine) |
+| S2b | Shader pack base: loader, `none` mode, settings tab from the manifest, `packcheck` (`shader-packs.md`) | the `none` pack runs; a test pack loads and falls back on error | yes |
+| S2c | Built-in pack `openmw-default` (our shaders as a pack) | the look is controlled by the pack, settings change it | yes |
 | S3 | Cell without effects (M2) | terrain, statics, actors, basic lighting | yes |
 | S4 | Lighting, shadows, GI terms (M3) | clustered lights, sun shadows, `gi.glsl` terms | yes |
 | S5 | Post chain (M4) | `modern_graphics` as passes | yes |
@@ -179,7 +182,7 @@ A stage is done when all items are true:
 5. The register is regenerated (`docs/agents/registers/generate.py`).
 6. No open question blocks the stage. A question that blocks is resolved first.
 
-Performance gate (Q15, Q18): mid-range PC, 1080p, 60 FPS. The frame time is measured on the user's machine at each milestone from S3 on. For GI-lite, Q15 is the first measurement.
+Performance gate (Q15, Q18, updated): mid-range PC, GTX 1660, 1080p, 120 FPS (8.33 ms per frame). The user set this target after the 60 FPS version of the plan; see `performance-audit.md` and `performance-and-tools.md`, which must be redone for 120 FPS. The frame time is measured on the user's machine at each milestone from S3 on. For GI-lite, Q15 is the first measurement.
 
 ---
 
@@ -267,6 +270,6 @@ Proposal: minimum Vulkan 1.2 with descriptor indexing required; Vulkan 1.3 featu
 ## 8. What happens next
 
 1. S0 documentation is complete when the user accepts this plan.
-2. The user answers the open decisions in section 7 and chooses an option for Q5 (section 6.1).
+2. The user answers the open decisions in section 7 and chooses an option for Q5 (section 6.1), and confirms the decisions in `texture-compression.md` (section 6) and `shader-packs.md`.
 3. S1 starts on the user's machine: the agent writes `rhi` with L1 tests where possible, and the user runs `rhi-test`.
 4. The machine checks in section 5 are run by the user as each stage needs them. Results go to `REPORTS.md`.

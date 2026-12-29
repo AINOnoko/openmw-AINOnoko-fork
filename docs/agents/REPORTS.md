@@ -116,3 +116,10 @@ See `AGENTS.md`, section 10.
 
 - New `docs/agents/features/performance-audit.md`. Finding: the budgeted rows sum to 12.0 ms, but the passes listed in the design (depth pre-pass, cluster and cull compute, SSAO, SSR) have no budget. The Photon-like look has no quality presets. Uncompressed PNG textures without mipmaps are the largest VRAM risk (estimate: one cell with 300 materials at 512² takes about 4.7 GiB without compression). The CPU budget covers rendering only. The far LOD has no limit.
 - Recommended: quality presets, budget rows for every pass, block compression before S3, a total CPU budget. Decisions for the user are listed in section 8 of the audit.
+
+## Shader packs, texture compression, 120 FPS target (design)
+
+- New `docs/agents/features/shader-packs.md`: three modes (`none`, `openmw-default`, third-party), pack format (`pack.toml`, passes, settings with types and defaults), engine resources and uniform names (API 1), loader lifecycle, settings tab generated from the manifest, failure rule (fall back to `none`, report), security.
+- New `docs/agents/features/texture-compression.md`: research with sources (BCn, NTC modes and costs, bc7e and bc7enc), decision per role (BC7, BC5, BC4), KTX2 container (proposal), `texcomp` plus `texconv` composition, tests and acceptance.
+- Target changed to 120 FPS on GTX 1660 (8.33 ms). The GPU rows in `performance-and-tools.md` sum to 7.5 ms against a 7.0 ms target. The default preset does not fit on paper; this is recorded as a known gap.
+- Plan: S2a (texture compression), S2b (pack base), S2c (`openmw-default` as a pack) added.

@@ -10,30 +10,39 @@ Two requirements from the user, treated as equal to image quality:
 
 ## Part A. Performance
 
-### A1. Frame budget at 60 FPS
+### A1. Frame budget at 120 FPS
 
-Frame time at 60 FPS is 16.67 ms. CPU and GPU run in parallel (the GPU works on frame N while the CPU prepares frame N+1), so the two budgets are not added together. The budget is split as follows. These are targets to be measured on the reference machine. They are not measurements yet.
+The target is 120 FPS on the reference GPU (user decision, this stage). A frame is 8.33 ms. The earlier 60 FPS budget (16.67 ms) is withdrawn. Every number below is a target to be measured; none is measured yet.
+
+CPU and GPU run in parallel (the GPU works on frame N while the CPU prepares frame N+1), so the two budgets are not added together.
 
 | Part | Budget | Notes |
 |---|---|---|
-| CPU, main thread (scene description, culling, command recording) | 6 ms | Must not grow with the number of draws; see A3. |
+| CPU, render thread (scene description, culling, command recording) | 2.5 ms | Must not grow with the number of draws; see A3. |
+| CPU, game (AI, physics, scripts, scene update) | 5.0 ms | Not owned by this renderer. Must be measured in OpenMW on the reference cell set. A budget that is not met here is a game problem, but it still stops the 120 FPS target. |
 | CPU, streaming threads | not on the frame | Loaders run in the background (`algorithms.md`, A3). |
-| GPU, total | 12 ms | Includes post chain, UI and present. |
-| Headroom | about 1 ms | Vsync jitter. |
+| GPU, total | 7.0 ms | Includes post chain, UI and present. |
+| Headroom | about 0.5 ms | Vsync jitter and frame pacing. |
 
 GPU split (targets, one per pass, reported by the frame graph, see B2):
 
 | Pass | Target |
 |---|---|
-| Shadow maps | 2.0 ms |
-| Opaque (forward) + clustered lights | 4.0 ms |
-| GI terms | 0.5 ms (the cost measured in Q15 must stay within this) |
-| Sky, water, transparent | 2.0 ms |
-| Post chain (fog, clouds, tonemap, AA) | 2.5 ms |
-| UI | 0.5 ms |
-| Everything else | 0.5 ms |
+| Depth pre-pass | 0.5 ms |
+| Shadow maps | 1.2 ms |
+| Cluster build and cull compute | 0.4 ms |
+| Opaque (forward) + lights | 2.2 ms |
+| GI terms | 0.3 ms |
+| Sky, water, transparent | 0.8 ms |
+| SSAO and SSR (quality presets, `performance-audit.md`, section 3) | 0.5 ms on Medium; off on Low |
+| Post chain (fog, clouds, tonemap, AA) | 1.0 ms |
+| UI | 0.2 ms |
+| Everything else | 0.4 ms |
+| **Sum** | **7.5 ms** |
 
-If a pass goes over its target, it is listed in the report of the stage and is not hidden by raising the budget.
+The sum is above 7.0 ms. This is intentional and shows the problem: the default preset does not fit 120 FPS on paper. Either a row shrinks (SSAO, SSR and clouds run at reduced resolution), or the default preset drops a feature. The choice is recorded in `performance-audit.md` after the first measurement on the GTX 1660. Until then the 120 FPS target is not proven.
+
+If a pass goes over its target, it is listed in the stage report and is not hidden by raising the budget.
 
 ### A2. Memory budget
 
@@ -70,8 +79,8 @@ GTX 1660 has 6 GB of VRAM (the common desktop version). Targets:
 - Statistics (median, 95th and 99th percentile) are computed by the tool `frametime` (B3). Averages are not used for the gate, because they hide stutter.
 
 Gate for each stage from S3 on (`development-plan.md`, section 4):
-- median frame time within the budget of A1;
-- 99th percentile frame time at most 20 ms in a standard scene during the transition (an interior and an exterior, fixed camera path, both listed in the stage report). The release target is 16.7 ms, the 60 FPS target. The gap between the two is deliberate and is closed before release;
+- median frame time within 8.33 ms (120 FPS) for the default preset, or the preset's own target;
+- 99th percentile frame time at most 10 ms in a standard scene during the transition (an interior and an exterior, fixed camera path, both listed in the stage report). The release target is 8.33 ms, the 120 FPS target. The gap is closed before release;
 - no pass over its target without a note in `REPORTS.md`.
 
 ### A5. Current GI cost (Q15)
