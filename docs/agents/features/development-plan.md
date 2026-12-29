@@ -1,0 +1,242 @@
+# Development plan: stages, contracts, acceptance criteria
+
+Status: design, branch `AINO-render-init`. This document is the working plan for the custom render stack, the CSS UI and the texture tools. It ties together the other documents:
+
+| Topic | Document |
+|---|---|
+| Goal, principles, modules, milestones M0–M7 | `render-architecture.md` |
+| Post-processing, shader packs, Photon-like look | `custom-render-stack.md` |
+| Flow schemes (frame, LOD, streaming, graph, UI, texconv) | `algorithms.md` |
+| Texture roles and conversion | `texture-sets.md` |
+| UI on litehtml | `css-ui.md` |
+| GI-lite (current, GL) | `global-illumination.md` |
+| Open questions | `../OPEN_QUESTIONS.md` |
+
+Rule (principle 9 in `render-architecture.md`): a stage adds one capability. Nothing from a later stage is written early.
+
+---
+
+## 1. Stages
+
+| Stage | Content | Output | Needs the user's machine |
+|---|---|---|---|
+| S0 | Documentation and architecture | this set of documents, registers | no |
+| S1 | `rhi` and `rhi-test` (M0) | window with a Vulkan clear, validation clean | yes (GPU, driver) |
+| S2 | `nifrender` and one mesh (M1) | one NIF drawn with one material | yes (Morrowind data) |
+| S3 | Cell without effects (M2) | terrain, statics, actors, basic lighting | yes |
+| S4 | Lighting, shadows, GI terms (M3) | clustered lights, sun shadows, `gi.glsl` terms | yes |
+| S5 | Post chain (M4) | `modern_graphics` as passes | yes |
+| S6 | UI (M5): `uirender`, litehtml, settings window as pilot | settings window on the new UI | yes |
+| S7 | Parity (M6) | water, sky, groundcover, animation, stereo, screenshots | yes |
+| S8 | Distant objects (M7) | simplified far meshes, LOD range replaces `viewing distance` | yes |
+
+Each stage ends with a gate (section 4). A stage that fails its gate is fixed before the next one starts.
+
+S0 is the only stage that the agent can finish alone. Every other stage needs a build on the user's machine, or the user's game data, or both.
+
+---
+
+## 2. Module contracts
+
+The headers below are the contracts. Final signatures are fixed in the stage that creates the module, and any change is recorded in this file.
+
+Conventions (from `render-architecture.md` section 0):
+- No global state. Dependencies are passed in.
+- Plain structs at the boundaries. No inheritance in public headers.
+- Errors are returned as values (`Result<T>` with a message string), not thrown across module boundaries.
+- Logs are one line per event, `key=value`.
+
+### 2.1 `rhi`
+
+```cpp
+namespace rhi {
+    struct DeviceDesc { bool validation = false; bool headless = false; };
+    class Device;                       // owns the Vulkan instance, device and VMA
+    Result<std::unique_ptr<Device>> createDevice(const DeviceDesc&);
+
+    struct SwapchainDesc { void* sdlWindow; uint32_t width, height; bool vsync; };
+    class Swapchain;                    // acquire, present, resize
+    struct BufferDesc { uint64_t size; uint32_t usage; bool hostVisible; };
+    struct ImageDesc { uint32_t width, height, mips, layers; Format format; uint32_t usage; };
+    // Handles are opaque integers wrapped in typed structs; no Vulkan type in the header.
+}
+```
+
+Acceptance (S1): `rhi-test` opens the window, clears to a colour, closes cleanly, with validation layers reporting no errors.
+
+### 2.2 `framegraph`
+
+```cpp
+namespace fg {
+    struct Resource { uint32_t id; };   // created by the graph, or imported
+    struct PassDesc {
+        std::string name;               // unique, used in errors and logs
+        std::vector<Resource> reads;
+        std::vector<Resource> writes;
+    };
+    class Graph;
+    Result<void> build(Graph&);         // topological order, lifetimes, barriers
+    Result<void> execute(Graph&, rhi::CommandBuffer&);
+}
+```
+
+Acceptance: a cycle is reported with the pass names. A graph with three passes runs in the order implied by its reads and writes, verified in a test with no GPU.
+
+### 2.3 `renderer`
+
+```cpp
+namespace render {
+    struct RenderItem {
+        uint32_t meshId, materialId;    // indices into the caller's tables
+        Mat4 transform;
+        Aabb bounds;
+        uint32_t passMask;              // opaque, alphaTest, transparent, sky
+        uint32_t chunkId, lodLevel;     // present from M2, used from M7
+    };
+    struct Light { Vec3 position; float radius; Vec3 colour; uint32_t kind; };
+    struct Frame {
+        Mat4 view, projection;
+        std::span<const RenderItem> items;
+        std::span<const Light> lights;
+    };
+    class Renderer;
+    Result<std::unique_ptr<Renderer>> create(rhi::Device&, const RendererDesc&);
+    Result<void> drawFrame(Renderer&, const Frame&);
+}
+```
+
+Acceptance: the renderer runs without the game. A test feeds a list of items and checks the draw count and the order from A5 (`algorithms.md`).
+
+### 2.4 `nifrender`
+
+```cpp
+namespace nifrender {
+    struct RenderMesh { std::vector<Vertex> vertices; std::vector<uint32_t> indices; };
+    struct Loaded { std::vector<RenderMesh> meshes; std::vector<MaterialRef> materials; };
+    Result<Loaded> loadNif(const vfs::Path&, const LoadOptions&);
+}
+```
+
+Acceptance (S2): one NIF from the user's data produces meshes with the expected vertex and triangle counts, compared with the OSG loader on the same file.
+
+### 2.5 `sceneinput`
+
+Collects `RenderItem` and `Light` values from the game world. This is the only module that reads game objects. Its output is plain arrays (principle 6). It is tested with a fake world in S2.
+
+### 2.6 `uirender`
+
+```cpp
+namespace uirender {
+    struct Quad { float x, y, w, h; float u0, v0, u1, v1; uint32_t colour; uint32_t texture; };
+    struct Clip { float x, y, w, h; };
+    class Batch;                        // collects quads and clips, one call per frame
+}
+```
+
+Used by the UI pass (`algorithms.md` A7). It draws the output of litehtml and of the glyph atlas. MyGUI is removed (Q22, Q28 for the transition).
+
+### 2.7 `packcheck` and `shaderc`
+
+Command-line tools, one file in, one file out (principle 4).
+
+```
+shaderc  <in.glsl> <out.spv> [--stage vert|frag|comp] [-D NAME=VALUE]...   exit 0/1
+packcheck <pack-dir>                                                     exit 0/1
+```
+
+`packcheck` prints `file:line: message`, the same format as `texconv` (section 2.8).
+
+### 2.8 `tools/texconv`
+
+Implemented. Contract (see `texture-sets.md`):
+- One role per file. Reports `level: material: message`. Exit 0 with no errors, 1 otherwise.
+
+---
+
+## 3. Verification levels
+
+Each module is verified at three levels, in this order. A level is not skipped.
+
+| Level | What | Where |
+|---|---|---|
+| L1 | Unit test of the module, no GPU, no game data | agent or CI |
+| L2 | Module test program (`rhi-test`, graph tests, renderer tests with a list of items) | user's machine |
+| L3 | Game check: the stage's acceptance (section 1) on the user's data | user's machine |
+
+L1 for texconv already exists: 16 tests, all passing (`a8c3227e45`).
+
+---
+
+## 4. Stage gates
+
+A stage is done when all items are true:
+
+1. L1 tests of the stage pass.
+2. L2 tests pass on the user's machine, with validation layers clean.
+3. The stage acceptance (section 1) is checked in the game and the result is written to `REPORTS.md`.
+4. clang-format 14.0.6 passes on the changed C++ files (Q7).
+5. The register is regenerated (`docs/agents/registers/generate.py`).
+6. No open question blocks the stage. A question that blocks is resolved first.
+
+Performance gate (Q15, Q18): mid-range PC, 1080p, 60 FPS. The frame time is measured on the user's machine at each milestone from S3 on. For GI-lite, Q15 is the first measurement.
+
+---
+
+## 5. Closure of open questions
+
+This table lists all questions from `OPEN_QUESTIONS.md`. "Document" means the question is closed by a written decision or design here. "Machine" means it can only be closed on the user's machine. "User" means it needs a decision from the user.
+
+| Question | Status | Closed by | Action |
+|---|---|---|---|
+| Q1 GI-lite works in the game | Open | Machine | Run the game, check uniforms and window (`BUILD.md`). |
+| Q2 Settings window valid | Open | Machine | Open Lights tab in the game. |
+| Q4 GI strengths | Open | Machine | Compare screenshots; the user chooses the final values. |
+| Q5 Shadow in vertex path | Design closed | Machine (compile) | Decision: add the shadow term to the vertex path (section 6.1). |
+| Q6 `giUp` for every camera | Open | Machine | Check a rolled or pitched camera. |
+| Q8 Shaders compile | Open | Machine | Run `glslangValidator` on `gi.glsl` and the lighting files, or rely on the game build. |
+| Q9 Translate `BUILD.md` | Done | Document | This commit. |
+| Q11 Merge target | Open | User | See section 7. |
+| Q12 Large registers for the model | Open | Machine (model run) | Test task, measure tokens. |
+| Q13 `AGENTS.md` correct for the model | Open | Machine (model run) | Small task, check register use. |
+| Q15 GI cost per frame | Open | Machine | Measure frame time with GI off and on. |
+| Q16 Minimum GL version | Open | User | See section 7. |
+| Q27 Texture heuristics | Open | Machine + User | Check converted materials; the user chooses defaults and normal convention. |
+| Q17–Q26, Q28–Q31 | Resolved | Earlier commits | Recorded in `OPEN_QUESTIONS.md`. |
+
+No question is closed by a guess. A question that is "Machine" stays open until the result is in `REPORTS.md`.
+
+---
+
+## 6. Design decisions written in this stage
+
+### 6.1 Q5: shadow term in the vertex path
+
+Decision (user): add the shadow term to the vertex path.
+
+Design:
+- The vertex shader gets the same shadow input as the fragment shader, read from the same source (see `global-illumination.md`, section 4, data flow).
+- The formula is the same as in the per-pixel path, so an object gets the same light whichever path it uses.
+- Acceptance: the same object, lit by the vertex path and by the per-pixel path, shows the same shadow in the game (Machine).
+
+### 6.2 Texture set defaults (Q27, pending the user)
+
+Current heuristics are in `texture-sets.md`, section 3. They stay until checked on real textures. The normal map convention (OpenGL or DirectX) is decided after the check. Until then, `normal` is copied unchanged, as the rule in `texture-sets.md` says.
+
+---
+
+## 7. Decisions the user still has to make
+
+These are asked in the chat. The answers are recorded in `OPEN_QUESTIONS.md` as Resolved.
+
+- **Q11. Merge target and timing.** The merge is after S7 (parity), into the branch the user names.
+- **Q16. Minimum GL for the default path.** Needed for the GL path during the transition (Q19). The choice is in the chat.
+- **Q27. Texture defaults and normal convention.** Needed after the first converted materials are seen.
+
+---
+
+## 8. What happens next
+
+1. S0 documentation is complete when the user accepts this plan.
+2. The user answers the open decisions in section 7.
+3. S1 starts on the user's machine: the agent writes `rhi` with L1 tests where possible, and the user runs `rhi-test`.
+4. The machine checks in section 5 are run by the user as each stage needs them. Results go to `REPORTS.md`.

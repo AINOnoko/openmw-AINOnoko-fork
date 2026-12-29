@@ -51,11 +51,11 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 
 ### Q9. Should `BUILD.md` be translated?
 
-- Current state: `BUILD.md` is in Russian only. The README files in six languages link to it.
+- Former state: `BUILD.md` was in Russian only (the Russian text is in git history before this commit). The README files in six languages link to it.
 - Options: keep Russian only, or translate into English first.
 - The user decides.
 
-- Decided (user): translate `BUILD.md` into English. Not done yet.
+- Decided (user): translate `BUILD.md` into English. Done: `BUILD.md` is now in English, commands and flags unchanged.
 
 ### Q11. What is the merge target, and when?
 

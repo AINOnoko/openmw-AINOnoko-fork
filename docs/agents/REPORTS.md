@@ -86,3 +86,9 @@ See `AGENTS.md`, section 10.
 
 - New document `docs/agents/features/algorithms.md`: nine flow schemes in plain text. A1 frame loop, A2 LOD selection with hysteresis, A3 chunk streaming, A4 frame graph build, A5 sorting and batching, A6 shader pack loading, A7 UI load, frame and input, A8 settings propagation, A9 texture conversion (implemented).
 - Every scheme names its owning module and the section of the architecture it follows. Text schemes were chosen so they read in any viewer.
+
+## Stage 0 documentation
+
+- `BUILD.md` translated into English (Q9). Commands, flags and file names are unchanged; the content was checked line by line against the Russian text.
+- New `docs/agents/features/development-plan.md`: stages S0–S8, module contracts (`rhi`, `framegraph`, `renderer`, `nifrender`, `sceneinput`, `uirender`, `packcheck`, `shaderc`, `texconv`), verification levels L1–L3, stage gates, a closure table for every open question, the Q5 design (shadow term in the vertex path).
+- Open after this stage: Q1, Q2, Q4, Q6, Q8, Q12, Q13, Q15, Q27 need the user's machine or model run; Q11 and Q16 need the user's decision.

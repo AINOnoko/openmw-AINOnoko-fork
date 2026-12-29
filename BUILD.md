@@ -1,17 +1,17 @@
-# Сборка OpenMW
+# Building OpenMW
 
-Подробная инструкция по сборке OpenMW из исходного кода для Windows, macOS и Linux (Debian/Ubuntu, Fedora, Arch).
+A detailed guide to building OpenMW from source for Windows, macOS and Linux (Debian/Ubuntu, Fedora, Arch).
 
-Команды взяты из скриптов CI в каталоге `CI/` и из `CMakeLists.txt` этого репозитория, поэтому они соответствуют тому, как проект собирается автоматически.
+The commands come from the CI scripts in the `CI/` directory and from `CMakeLists.txt` of this repository, so they match how the project is built automatically.
 
-Для запуска игры вам понадобятся файлы Morrowind. Сборка их не требует.
+You need the Morrowind data files to run the game. Building does not need them.
 
-## Минимальные версии
+## Minimum versions
 
-| Компонент | Версия |
+| Component | Version |
 |---|---|
 | CMake | 3.28 |
-| Компилятор | С поддержкой C++20 (GCC, Clang или MSVC) |
+| Compiler | With C++20 support (GCC, Clang or MSVC) |
 | Boost | 1.70 |
 | Bullet | 2.87 |
 | OpenSceneGraph | 3.6.5 |
@@ -20,23 +20,23 @@
 | SDL2 | 2.26 |
 | Qt | 6 |
 
-Если системная версия библиотеки старее, можно собрать её из исходников (см. раздел Linux).
+If a system library is older than this, you can build it from source (see the Linux section).
 
 ---
 
 ## Windows
 
-### Требования
+### Requirements
 
-- Windows 10 или новее, 64-битная система.
-- **Visual Studio 2022** с компонентом «Разработка классических приложений на C++» (Desktop development with C++). Скрипт также поддерживает Visual Studio 2026 (`-v 2026`). Visual Studio 2019 и старше не поддерживаются.
-- **Git for Windows**. Он включает Git Bash, в котором выполняются команды ниже.
-- **CMake** 3.28 или новее, добавленный в `PATH`.
-- **7-Zip**, добавленный в `PATH` (нужна команда `7z`).
+- Windows 10 or newer, 64-bit.
+- **Visual Studio 2022** with the "Desktop development with C++" workload. The script also supports Visual Studio 2026 (`-v 2026`). Visual Studio 2019 and older are not supported.
+- **Git for Windows**. It includes Git Bash, which runs the commands below.
+- **CMake** 3.28 or newer, added to `PATH`.
+- **7-Zip**, added to `PATH` (the `7z` command is needed).
 
-### Сборка
+### Build
 
-Откройте **Git Bash** и выполните:
+Open **Git Bash** and run:
 
 ```bash
 git clone https://github.com/OpenMW/openmw.git
@@ -45,46 +45,46 @@ sh CI/before_script.msvc.sh -c RelWithDebInfo -p Win64 -v 2022 -V
 cmake --build MSVC2022_64 --config RelWithDebInfo
 ```
 
-Скрипт `before_script.msvc.sh`:
-- скачивает готовые зависимости (пакеты vcpkg и Qt 6.6.3) из репозитория `openmw-deps`, поэтому нужен интернет;
-- создаёт каталог сборки `MSVC2022_64` и выполняет конфигурацию CMake.
+The script `before_script.msvc.sh`:
+- downloads prebuilt dependencies (vcpkg packages and Qt 6.6.3) from the `openmw-deps` repository, so an internet connection is needed;
+- creates the build directory `MSVC2022_64` and runs the CMake configuration.
 
-Имя каталога сборки зависит от режима:
-- Visual Studio (по умолчанию): `MSVC2022_64`. Команда из примера выше подходит.
-- `-N` (Ninja с поддержкой multi-config в CMake): `MSVC2022_64_Ninja`.
-- Ninja без multi-config или `-n` (NMake): к имени добавляется конфигурация, например `MSVC2022_64_Ninja_RelWithDebInfo`. Тогда в `cmake --build` укажите этот каталог и уберите `--config`.
+The name of the build directory depends on the mode:
+- Visual Studio (default): `MSVC2022_64`. The command in the example above works.
+- `-N` (Ninja with CMake multi-config): `MSVC2022_64_Ninja`.
+- Ninja without multi-config, or `-n` (NMake): the configuration is added to the name, for example `MSVC2022_64_Ninja_RelWithDebInfo`. In that case, use this directory in `cmake --build` and remove `--config`.
 
-Чтобы увидеть точное имя, выполните `dir /b` в корне репозитория и найдите каталог, начинающийся с `MSVC`.
+To see the exact name, run `dir /b` in the repository root and look for a directory that starts with `MSVC`.
 
-### Полезные опции
+### Useful options
 
-| Опция | Значение |
+| Option | Meaning |
 |---|---|
-| `-c Release` / `-c Debug` / `-c RelWithDebInfo` | Конфигурация сборки |
-| `-N` | Генератор Ninja вместо решения Visual Studio |
-| `-t` | Собрать модульные тесты |
-| `-b` | Собрать бенчмарки |
-| `-C` | Использовать ccache |
-| `-E` | Предупреждения как ошибки (`/WX`) |
-| `-h` | Показать все опции |
+| `-c Release` / `-c Debug` / `-c RelWithDebInfo` | Build configuration |
+| `-N` | Ninja generator instead of the Visual Studio solution |
+| `-t` | Build the unit tests |
+| `-b` | Build the benchmarks |
+| `-C` | Use ccache |
+| `-E` | Treat warnings as errors (`/WX`) |
+| `-h` | Show all options |
 
-### Готовые файлы
+### Output
 
-Исполняемые файлы находятся в `MSVC2022_64/RelWithDebInfo/`.
+The executables are in `MSVC2022_64/RelWithDebInfo/`.
 
 ---
 
 ## macOS
 
-### Требования
+### Requirements
 
-- macOS 14.8 или новее.
+- macOS 14.8 or newer.
 - **Xcode Command Line Tools**: `xcode-select --install`.
 - **Homebrew** ([brew.sh](https://brew.sh)).
-- **Python 3** с `pip` (нужен для установки `aqtinstall`, который скачивает Qt).
-- Архитектура: по умолчанию Apple Silicon (arm64). Для сборки под Intel (x86_64) задайте переменную `MACOS_AMD64=1`, как это сделано в CI.
+- **Python 3** with `pip` (needed to install `aqtinstall`, which downloads Qt).
+- Architecture: Apple Silicon (arm64) by default. To build for Intel (x86_64), set the variable `MACOS_AMD64=1`, as CI does.
 
-### Сборка
+### Build
 
 ```bash
 xcode-select --install
@@ -95,19 +95,19 @@ CI/before_script.macos.sh -C
 CI/macos/build.sh
 ```
 
-Что делает каждый шаг:
+What each step does:
 
-1. `CI/before_install.macos.sh`: устанавливает пакеты через Homebrew (`curl`, `p7zip`, `cmake`), скачивает Qt 6.11.2 через `aqtinstall` и готовые зависимости `openmw-deps` в `/tmp`.
-2. `CI/before_script.macos.sh -C`: выполняет конфигурацию CMake в каталоге `build/`. Флаг `-C` включает ccache, он требует `brew install ccache`. Без него уберите `-C`.
-3. `CI/macos/build.sh`: собирает проект и создаёт пакет (`make package`) в `build/`.
+1. `CI/before_install.macos.sh`: installs packages through Homebrew (`curl`, `p7zip`, `cmake`), downloads Qt 6.11.2 through `aqtinstall`, and downloads the prebuilt `openmw-deps` into `/tmp`.
+2. `CI/before_script.macos.sh -C`: runs the CMake configuration in the `build/` directory. The `-C` flag enables ccache, which needs `brew install ccache`. Without it, remove `-C`.
+3. `CI/macos/build.sh`: builds the project and creates the package (`make package`) in `build/`.
 
-Если на шаге 1 `pip install aqtinstall` отказывается работать из-за защиты системного Python (сообщение `externally-managed-environment`), установите `aqtinstall` в виртуальное окружение и повторите шаг.
+If step 1 fails because `pip install aqtinstall` is blocked by the system Python protection (the message `externally-managed-environment`), install `aqtinstall` in a virtual environment and repeat the step.
 
 ---
 
 ## Linux
 
-Во всех дистрибутивах нужны `git`, компилятор C++ и CMake 3.28 или новее. Сборка выполняется так:
+On every distribution you need `git`, a C++ compiler and CMake 3.28 or newer. Build with:
 
 ```bash
 git clone https://github.com/OpenMW/openmw.git
@@ -116,30 +116,30 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
 cmake --build build --parallel
 ```
 
-Исполняемые файлы появятся в каталоге `build/`. Если не уверены, где они, найдите их командой `find build -name openmw -type f`.
+The executables appear in `build/`. If you are not sure where they are, find them with `find build -name openmw -type f`.
 
-### Быстрый способ: setup.sh
+### Quick way: setup.sh
 
-Скрипт `setup.sh` в корне репозитория определяет дистрибутив по `/etc/os-release`, устанавливает пакеты из разделов ниже и собирает OpenMW в каталоге `build/`:
+The script `setup.sh` in the repository root detects the distribution from `/etc/os-release`, installs the packages listed in the sections below, and builds OpenMW in `build/`:
 
 ```bash
-./setup.sh                                # зависимости и сборка
-./setup.sh --install                      # то же и установка в /usr/local (спросит sudo)
-./setup.sh --install --prefix ~/.local    # установка без root
-./setup.sh --dry-run                      # только показать команды, ничего не менять
+./setup.sh                                # dependencies and build
+./setup.sh --install                      # same, and install to /usr/local (asks for sudo)
+./setup.sh --install --prefix ~/.local    # install without root
+./setup.sh --dry-run                      # only print the commands, change nothing
 ```
 
-Поддерживаются Debian, Ubuntu и производные (apt), Fedora (dnf), Arch Linux и производные (pacman). На Fedora Bullet, OpenSceneGraph, MyGUI и recastnavigation собираются из исходников, как в CI.
+Debian, Ubuntu and derivatives (apt), Fedora (dnf), and Arch Linux and derivatives (pacman) are supported. On Fedora, Bullet, OpenSceneGraph, MyGUI and recastnavigation are built from source, as in CI.
 
-Другие полезные флаги: `--from-source` (собрать зависимости из исходников на любом дистрибутиве), `--skip-deps` (не ставить пакеты), `--jobs N`, `--yes` (отвечать «да» на вопросы менеджера пакетов), `--help`.
+Other useful flags: `--from-source` (build the dependencies from source on any distribution), `--skip-deps` (do not install packages), `--jobs N`, `--yes` (answer "yes" to package manager questions), `--help`.
 
-Путь установки задаётся до сборки: пути к данным вшиваются в бинарник. Поэтому, если вы меняете `--prefix`, пересоберите проект: скрипт в этом случае сам перенастроит сборку.
+The install path is set before the build: data paths are compiled into the binary. So if you change `--prefix`, rebuild the project. In that case the script reconfigures the build by itself.
 
-Для игры нужны файлы Morrowind; скрипт их не добавляет. Для других систем установите зависимости вручную по разделам ниже и запустите `./setup.sh --skip-deps`.
+The game needs the Morrowind data files; the script does not add them. For other systems, install the dependencies by hand using the sections below, then run `./setup.sh --skip-deps`.
 
 ### Debian / Ubuntu
 
-Установите зависимости. Список взят из `CI/install_debian_deps.sh`:
+Install the dependencies. The list comes from `CI/install_debian_deps.sh`:
 
 ```bash
 sudo apt-get install build-essential cmake git pkg-config \
@@ -151,13 +151,13 @@ sudo apt-get install build-essential cmake git pkg-config \
   libqt6svg6 libqt6svg6-dev libmygui-dev libopenscenegraph-dev libcollada-dom-dev
 ```
 
-Имена пакетов зависят от версии дистрибутива. Если версия Bullet или OpenSceneGraph в вашем дистрибутиве ниже минимальной, см. раздел «Сборка зависимостей из исходников» ниже.
+Package names depend on the distribution version. If the Bullet or OpenSceneGraph version in your distribution is below the minimum, see "Building dependencies from source" below.
 
-Затем выполните общие команды сборки из раздела Linux выше.
+Then run the general build commands from the Linux section above.
 
 ### Fedora
 
-Команды проверены на Fedora 45, которую использует CI. В других версиях имена пакетов могут отличаться.
+The commands are tested on Fedora 45, which CI uses. Package names may differ in other versions.
 
 ```bash
 sudo dnf install -y --setopt=install_weak_deps=False \
@@ -174,7 +174,7 @@ sudo dnf install -y --setopt=install_weak_deps=False \
   glm-devel
 ```
 
-Затем соберите проект так же, как это делает CI Fedora. Недостающие библиотеки (Bullet, OpenSceneGraph, MyGUI, recastnavigation) собираются из исходников, которые входят в репозиторий:
+Then build the project the same way CI does on Fedora. The missing libraries (Bullet, OpenSceneGraph, MyGUI, recastnavigation) are built from the sources included in the repository:
 
 ```bash
 git clone https://github.com/OpenMW/openmw.git
@@ -186,7 +186,7 @@ cmake --build . -- -j $(nproc)
 
 ### Arch Linux
 
-Имена пакетов `mygui`, `openscenegraph`, `collada-dom`, `unshield`, `tinyxml`, `bullet` и `recastnavigation` проверены по официальной базе пакетов Arch (репозиторий Extra). Остальные имена являются стандартными, но проверить их можно командой `pacman -Si <имя>`.
+The package names `mygui`, `openscenegraph`, `collada-dom`, `unshield`, `tinyxml`, `bullet` and `recastnavigation` were checked against the official Arch package database (the Extra repository). The other names are standard, but you can check them with `pacman -Si <name>`.
 
 ```bash
 sudo pacman -S --needed base-devel git cmake ninja ccache pkgconf \
@@ -195,7 +195,7 @@ sudo pacman -S --needed base-devel git cmake ninja ccache pkgconf \
   libpng libjpeg-turbo freetype2 icu sqlite glm mygui openscenegraph collada-dom
 ```
 
-Затем:
+Then:
 
 ```bash
 git clone https://github.com/OpenMW/openmw.git
@@ -204,9 +204,9 @@ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 cmake --build build --parallel
 ```
 
-### Сборка зависимостей из исходников (Linux)
+### Building dependencies from source (Linux)
 
-Если системные версии Bullet или OpenSceneGraph старее минимальных, или пакетов нет в дистрибутиве, скрипт `CI/before_script.linux.sh` скачает их и соберёт из исходников:
+If the system versions of Bullet or OpenSceneGraph are older than the minimum, or the packages are not in your distribution, the script `CI/before_script.linux.sh` downloads them and builds them from source:
 
 ```bash
 CI/before_script.linux.sh -G Ninja --build-bullet --build-osg --build-mygui --build-recastnavigation --system-glm
@@ -214,13 +214,13 @@ cd build
 cmake --build . -- -j $(nproc)
 ```
 
-Такая сборка занимает заметно больше времени.
+This build takes considerably longer.
 
 ---
 
-## Частые проблемы
+## Common problems
 
-- **`7z` или `cmake` не найдены (Windows).** Установите 7-Zip и CMake и добавьте их в `PATH`, затем откройте Git Bash заново.
-- **`System bullet version too old` (Linux).** Системная Bullet старее 2.87. Соберите её из исходников, добавив `--build-bullet` в `CI/before_script.linux.sh`.
-- **Ошибки загрузки зависимостей (Windows, macOS).** Скрипты скачивают файлы с GitLab и с сайтов Qt. Проверьте интернет или прокси и запустите скрипт заново.
-- **Ошибка `externally-managed-environment` (macOS).** См. примечание в разделе macOS о `aqtinstall`.
+- **`7z` or `cmake` not found (Windows).** Install 7-Zip and CMake, add them to `PATH`, then reopen Git Bash.
+- **`System bullet version too old` (Linux).** The system Bullet is older than 2.87. Build it from source by adding `--build-bullet` to `CI/before_script.linux.sh`.
+- **Dependency download errors (Windows, macOS).** The scripts download files from GitLab and from the Qt websites. Check your internet connection or proxy, and run the script again.
+- **`externally-managed-environment` error (macOS).** See the note about `aqtinstall` in the macOS section.
