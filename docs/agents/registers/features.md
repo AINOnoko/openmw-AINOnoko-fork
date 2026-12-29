@@ -6,5 +6,6 @@ Register of the features that this branch adds or changes. Each feature has its 
 |---|---|---|---|
 | Global Illumination (GI-lite): hemispherical ambient light and shadowed sun ambient | Built, not verified in game | `docs/agents/features/global-illumination.md` | `files/shaders/lib/light/gi.glsl`, `components/sceneutil/lightmanager.cpp`, `apps/openmw/mwrender/renderingmanager.cpp`, `components/settings/categories/shaders.hpp` |
 | Custom render stack: own renderer, shader packs, distant objects (Minecraft-mod analogues: Sodium, Iris, Voxy) | Architecture proposed (Vulkan, full replacement), not started | `docs/agents/features/custom-render-stack.md`, `docs/agents/features/render-architecture.md` | `apps/openmw/mwrender/postprocessor.cpp`, `components/fx/`, `components/shader/shadervisitor.cpp`, `components/sceneutil/lightmanager.cpp` |
+| Role-based texture sets (one folder per material, one file per role) with a converter from Morrowind-style textures | Proposed v1, converter written and tested on generated images | `docs/agents/features/texture-sets.md` | `tools/texconv/texconv.py`, `tools/texconv/test_texconv.py` |
 
 Status values: `Planned`, `Architecture proposed`, `Implemented, not compiled`, `Built, not verified in game`, `Verified`, `Removed`.

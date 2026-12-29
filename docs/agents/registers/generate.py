@@ -105,6 +105,7 @@ TOOL_DIRS = (
     "apps/launcher/", "apps/wizard/", "apps/mwiniimporter/", "apps/essimporter/",
     "apps/esmtool/", "apps/bsatool/", "apps/niftest/", "apps/navmeshtool/",
     "apps/bulletobjecttool/", "apps/doc.hpp",
+    "tools/",
 )
 
 

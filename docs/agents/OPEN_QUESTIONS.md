@@ -146,6 +146,13 @@ Branch: `AINO-render-init` (base: `feature/global-illumination`). Details of the
 - Why it matters: it is in the user's settings window, and it sets fog and the far plane.
 - The user decides.
 
+### Q27. Texture-set heuristics: which defaults and which meanings?
+
+- Unknown: Morrowind has no metallic or roughness data. The converter uses roughness = 1 - gloss, roughness 0.8 when no gloss map exists, metallic 0, and treats the dark map as ambient occlusion. Dark maps may be lightmaps.
+- Unknown: whether the bump maps use the OpenGL or the DirectX normal convention. The converter copies them unchanged.
+- To settle: look at a few converted materials in the game (or a viewer) and compare with the current shader. Choose the defaults and the convention, then update `tools/texconv/texconv.py` and the feature document.
+- The user decides the defaults.
+
 ## Resolved
 
 ### Q17. Does the renderer layer replace OSG's draw path or sit in front of it?

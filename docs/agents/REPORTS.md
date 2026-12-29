@@ -57,3 +57,12 @@ See `AGENTS.md`, section 10.
 - Found in code: terrain already has a quadtree LOD (`components/terrain`), and objects already have chunks (`apps/openmw/mwrender/objectpaging.cpp`, 1234 lines). The proposal unifies them: one chunk model, LOD by screen-space error, streaming, render-only LOD.
 - Added to `docs/agents/features/render-architecture.md`, section 2.8. Render items get `chunkId` and `lodLevel` from M2. Object chunks with dynamic LOD are part of M7.
 - New open questions: Q24 (chunk grid), Q25 (simplified meshes or impostors), Q26 (whether `viewing distance` stays).
+
+## Role-based texture sets and converter
+
+- Specification: `docs/agents/features/texture-sets.md`. One folder per material: `albedo.png`, `normal.png`, `orm.png` (AO, roughness, metallic), `emissive.png`, `detail.png`, `decal.png`, and `material.toml`.
+- Converter: `tools/texconv/texconv.py` (Python, Pillow). Maps Morrowind slots (base, bump `_n`, dark, gloss, glow, detail, decal) to roles. Optional mapping file for non-standard names. `--dry-run`, `--max-size`. Output lines are `level: material: message`.
+- Tests: `python3 -m unittest tools/texconv/test_texconv.py`, 13 tests, all pass. They use generated images. No game assets were used, because the sandbox has none.
+- Registers: `tools/` added to the tools category in `generate.py`, which previously had no rule for it.
+- Not checked: the normal-map convention (OpenGL or DirectX) against the shader; the roughness and metallic defaults; whether the dark map is an ambient-occlusion map. Open as Q27 in the feature document.
+- Not in v1: NIF-based slot mapping, block compression, mipmaps.
