@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="710" height="1029" viewBox="0 0 710 1029" font-family="sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="42" font-size="16" font-weight="bold" fill="#111">A6. Shader pack loading (all checks before any GPU work)</text>
+<path d="M 185.0,105.0 L 185.0,139.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,206.0 L 185.0,240.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="223.0" font-size="12" fill="#555">yes</text>
+<path d="M 30.0,172.5 L 6.0,172.5 L 6.0,172.5 L 390.0,172.5" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="166.5" font-size="12" fill="#555">no</text>
+<path d="M 185.0,296.0 L 185.0,330.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,403.0 L 185.0,437.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,493.0 L 185.0,527.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,594.0 L 185.0,628.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="611.0" font-size="12" fill="#555">yes</text>
+<path d="M 30.0,560.5 L 6.0,560.5 L 6.0,560.5 L 390.0,560.5" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="554.5" font-size="12" fill="#555">no</text>
+<path d="M 185.0,684.0 L 185.0,718.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,785.0 L 185.0,819.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="802.0" font-size="12" fill="#555">no</text>
+<path d="M 30.0,751.5 L 6.0,751.5 L 6.0,751.5 L 390.0,751.5" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="745.5" font-size="12" fill="#555">yes</text>
+<path d="M 185.0,875.0 L 185.0,909.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 60.0,937.0 L 36.0,937.0 L 36.0,85.5 L 60.0,85.5" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="66.0" y="931.0" font-size="12" fill="#555">change</text>
+<rect x="60.0" y="66.0" width="250.0" height="39.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="91.0" font-size="13" text-anchor="middle" fill="#111">Read pack.toml</text>
+<polygon points="185.0,139.0 340.0,172.5 185.0,206.0 30.0,172.5" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="178.0" font-size="13" text-anchor="middle" fill="#111">Manifest parses?</text>
+<rect x="390.0" y="153.0" width="250.0" height="39.0" rx="19.5" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="515.0" y="178.0" font-size="13" text-anchor="middle" fill="#111">Report file:line; stop</text>
+<rect x="60.0" y="240.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="265.0" font-size="13" text-anchor="middle" fill="#111">Check that each pass's shader</text>
+<text x="185.0" y="282.0" font-size="13" text-anchor="middle" fill="#111">files exist</text>
+<rect x="60.0" y="330.0" width="250.0" height="73.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="355.0" font-size="13" text-anchor="middle" fill="#111">Check inputs: written by an</text>
+<text x="185.0" y="372.0" font-size="13" text-anchor="middle" fill="#111">earlier pass or a known engine</text>
+<text x="185.0" y="389.0" font-size="13" text-anchor="middle" fill="#111">resource</text>
+<rect x="60.0" y="437.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="462.0" font-size="13" text-anchor="middle" fill="#111">Check uniforms: name exists and</text>
+<text x="185.0" y="479.0" font-size="13" text-anchor="middle" fill="#111">type matches</text>
+<polygon points="185.0,527.0 340.0,560.5 185.0,594.0 30.0,560.5" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="566.0" font-size="13" text-anchor="middle" fill="#111">All checks pass?</text>
+<rect x="390.0" y="541.0" width="250.0" height="39.0" rx="19.5" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="515.0" y="566.0" font-size="13" text-anchor="middle" fill="#111">Report every error; stop</text>
+<rect x="60.0" y="628.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="653.0" font-size="13" text-anchor="middle" fill="#111">Compile with shaderc (GLSL to</text>
+<text x="185.0" y="670.0" font-size="13" text-anchor="middle" fill="#111">SPIR-V); cache by source hash</text>
+<polygon points="185.0,718.0 340.0,751.5 185.0,785.0 30.0,751.5" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="757.0" font-size="13" text-anchor="middle" fill="#111">Compile error?</text>
+<rect x="390.0" y="732.0" width="250.0" height="39.0" rx="19.5" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="515.0" y="757.0" font-size="13" text-anchor="middle" fill="#111">Report file:line; stop</text>
+<rect x="60.0" y="819.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="844.0" font-size="13" text-anchor="middle" fill="#111">Create pipelines; register pack as</text>
+<text x="185.0" y="861.0" font-size="13" text-anchor="middle" fill="#111">active</text>
+<rect x="60.0" y="909.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="934.0" font-size="13" text-anchor="middle" fill="#111">Debug build only: watch files; on</text>
+<text x="185.0" y="951.0" font-size="13" text-anchor="middle" fill="#111">change, start again</text>
+</svg>

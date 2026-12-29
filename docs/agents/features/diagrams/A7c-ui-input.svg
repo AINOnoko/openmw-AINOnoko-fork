@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="710" height="591" viewBox="0 0 710 591" font-family="sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="42" font-size="16" font-weight="bold" fill="#111">A7c. UI: input</text>
+<path d="M 185.0,105.0 L 185.0,139.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,246.0 L 185.0,280.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,336.0 L 185.0,370.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,437.0 L 185.0,471.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="454.0" font-size="12" fill="#555">yes</text>
+<path d="M 30.0,403.5 L 6.0,403.5 L 6.0,403.5 L 390.0,403.5" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="397.5" font-size="12" fill="#555">no</text>
+<rect x="60.0" y="66.0" width="250.0" height="39.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="91.0" font-size="13" text-anchor="middle" fill="#111">Mouse or key event from the window</text>
+<rect x="60.0" y="139.0" width="250.0" height="107.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="164.0" font-size="13" text-anchor="middle" fill="#111">litehtml on_mouse_over /</text>
+<text x="185.0" y="181.0" font-size="13" text-anchor="middle" fill="#111">on_lbutton_down / on_lbutton_up /</text>
+<text x="185.0" y="198.0" font-size="13" text-anchor="middle" fill="#111">on_lbutton_double_click /</text>
+<text x="185.0" y="215.0" font-size="13" text-anchor="middle" fill="#111">on_mouse_leave (each returns a</text>
+<text x="185.0" y="232.0" font-size="13" text-anchor="middle" fill="#111">redraw flag)</text>
+<rect x="60.0" y="280.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="305.0" font-size="13" text-anchor="middle" fill="#111">Hit test in our code (litehtml has</text>
+<text x="185.0" y="322.0" font-size="13" text-anchor="middle" fill="#111">no findElementAt)</text>
+<polygon points="185.0,370.0 340.0,403.5 185.0,437.0 30.0,403.5" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="409.0" font-size="13" text-anchor="middle" fill="#111">Element found?</text>
+<rect x="390.0" y="375.5" width="250.0" height="56.0" rx="28.0" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="515.0" y="400.5" font-size="13" text-anchor="middle" fill="#111">Pass event to the game (camera,</text>
+<text x="515.0" y="417.5" font-size="13" text-anchor="middle" fill="#111">world)</text>
+<rect x="60.0" y="471.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="496.0" font-size="13" text-anchor="middle" fill="#111">Focus or activate; controller</text>
+<text x="185.0" y="513.0" font-size="13" text-anchor="middle" fill="#111">handles the action</text>
+</svg>

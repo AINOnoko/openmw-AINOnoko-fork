@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="731" viewBox="0 0 1040 731" font-family="sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="42" font-size="16" font-weight="bold" fill="#111">A2. LOD selection per chunk (every visible chunk, every frame)</text>
+<path d="M 185.0,122.0 L 185.0,156.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,223.0 L 185.0,257.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="240.0" font-size="12" fill="#555">no</text>
+<path d="M 30.0,189.5 L 6.0,189.5 L 6.0,189.5 L 390.0,189.5" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="183.5" font-size="12" fill="#555">yes</text>
+<path d="M 185.0,313.0 L 185.0,347.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,403.0 L 185.0,437.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,504.0 L 185.0,521.0 L 515.0,521.0 L 515.0,538.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="498.0" font-size="12" fill="#555">yes</text>
+<path d="M 185.0,504.0 L 185.0,521.0 L 845.0,521.0 L 845.0,538.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="498.0" font-size="12" fill="#555">no</text>
+<path d="M 515.0,594.0 L 515.0,611.0 L 185.0,611.0 L 185.0,628.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 845.0,594.0 L 845.0,611.0 L 185.0,611.0 L 185.0,628.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="60.0" y="66.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="91.0" font-size="13" text-anchor="middle" fill="#111">Distance d from camera to chunk</text>
+<text x="185.0" y="108.0" font-size="13" text-anchor="middle" fill="#111">bounds</text>
+<polygon points="185.0,156.0 340.0,189.5 185.0,223.0 30.0,189.5" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="195.0" font-size="13" text-anchor="middle" fill="#111">Camera inside chunk (d &lt;= 0)?</text>
+<rect x="390.0" y="170.0" width="250.0" height="39.0" rx="19.5" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="515.0" y="195.0" font-size="13" text-anchor="middle" fill="#111">Level 0; store as L_prev</text>
+<rect x="60.0" y="257.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="282.0" font-size="13" text-anchor="middle" fill="#111">error_px = e * H / (2 d</text>
+<text x="185.0" y="299.0" font-size="13" text-anchor="middle" fill="#111">tan(fov/2))</text>
+<rect x="60.0" y="347.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="372.0" font-size="13" text-anchor="middle" fill="#111">Target = coarsest level with</text>
+<text x="185.0" y="389.0" font-size="13" text-anchor="middle" fill="#111">error_px &lt;= T_fine</text>
+<polygon points="185.0,437.0 340.0,470.5 185.0,504.0 30.0,470.5" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="476.0" font-size="13" text-anchor="middle" fill="#111">Target finer than L_prev?</text>
+<rect x="390.0" y="538.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="515.0" y="563.0" font-size="13" text-anchor="middle" fill="#111">Go finer only if error_px(L_prev)</text>
+<text x="515.0" y="580.0" font-size="13" text-anchor="middle" fill="#111">&gt; T_fine (1 + h)</text>
+<rect x="720.0" y="538.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="845.0" y="563.0" font-size="13" text-anchor="middle" fill="#111">Go coarser only if</text>
+<text x="845.0" y="580.0" font-size="13" text-anchor="middle" fill="#111">error_px(L_prev) &lt; T_coarse</text>
+<rect x="60.0" y="628.0" width="250.0" height="39.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="653.0" font-size="13" text-anchor="middle" fill="#111">L = chosen level; store as L_prev</text>
+</svg>

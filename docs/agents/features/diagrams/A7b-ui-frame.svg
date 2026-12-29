@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="710" height="501" viewBox="0 0 710 501" font-family="sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="42" font-size="16" font-weight="bold" fill="#111">A7b. UI: each frame</text>
+<path d="M 185.0,150.0 L 185.0,184.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="191.0" y="167.0" font-size="12" fill="#555">no</text>
+<path d="M 30.0,108.0 L 6.0,108.0 L 6.0,108.0 L 390.0,108.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="36.0" y="102.0" font-size="12" fill="#555">yes</text>
+<path d="M 515.0,136.0 L 515.0,160.0 L 185.0,160.0 L 185.0,184.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,257.0 L 185.0,291.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 185.0,347.0 L 185.0,381.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ah)"/>
+<polygon points="185.0,66.0 340.0,108.0 185.0,150.0 30.0,108.0" fill="#fff7e0" stroke="#8a6d00" stroke-width="1.4"/>
+<text x="185.0" y="105.0" font-size="13" text-anchor="middle" fill="#111">Window dirty (data or size</text>
+<text x="185.0" y="122.0" font-size="13" text-anchor="middle" fill="#111">changed)?</text>
+<rect x="390.0" y="80.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="515.0" y="105.0" font-size="13" text-anchor="middle" fill="#111">Bind changed values; render()</text>
+<text x="515.0" y="122.0" font-size="13" text-anchor="middle" fill="#111">again</text>
+<rect x="60.0" y="184.0" width="250.0" height="73.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="209.0" font-size="13" text-anchor="middle" fill="#111">draw(): litehtml calls</text>
+<text x="185.0" y="226.0" font-size="13" text-anchor="middle" fill="#111">document_container per box, text</text>
+<text x="185.0" y="243.0" font-size="13" text-anchor="middle" fill="#111">run and image</text>
+<rect x="60.0" y="291.0" width="250.0" height="56.0" rx="6" fill="#f7f7f7" stroke="#555" stroke-width="1.2"/>
+<text x="185.0" y="316.0" font-size="13" text-anchor="middle" fill="#111">uirender: boxes to quads; text</text>
+<text x="185.0" y="333.0" font-size="13" text-anchor="middle" fill="#111">runs to glyph quads from the atlas</text>
+<rect x="60.0" y="381.0" width="250.0" height="56.0" rx="28.0" fill="#e8f1ff" stroke="#2f5d9e" stroke-width="1.4"/>
+<text x="185.0" y="406.0" font-size="13" text-anchor="middle" fill="#111">UI pass in the frame graph:</text>
+<text x="185.0" y="423.0" font-size="13" text-anchor="middle" fill="#111">clipped, blended quads</text>
+</svg>

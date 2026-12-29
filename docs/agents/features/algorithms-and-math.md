@@ -87,7 +87,7 @@ D_far = e_max * H / (2 * 1 * tan(fov_v / 2))
 
 ### 4.4 Streaming priority (A3)
 
-Score per chunk: `score = error_px / (1 + age_frames / 60)`. Load the highest score first, evict the lowest score with an LRU tie-break. Proposal; tuned in S3.
+Priority of a request is `error_px` (A3 in `algorithms.md`). Proposal for tie-breaks and eviction: an age decay `score = error_px / (1 + age_frames / 60)`, with LRU as the final tie-break. Tuned in S3.
 
 ## 5. Sorting and batching (A5)
 
@@ -164,7 +164,7 @@ Morrowind does not provide roughness, metallic, height, subsurface, or porosity 
 
 | Role | Heuristic (proposal) | Check |
 |---|---|---|
-| roughness | `1 - gloss`, if a gloss map exists; otherwise `0.7` constant from the mapping file | visual, per material class |
+| roughness | `1 - gloss`, if a gloss map exists; otherwise `0.8` (the constant `DEFAULT_ROUGHNESS` in `texconv.py`, as in the code) | visual, per material class |
 | metallic | `0` by default; `1` only for names in the mapping file | list of matches |
 | ao | from the texture's own dark regions, only if the mapping says so; else `1` | visual |
 
